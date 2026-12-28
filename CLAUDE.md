@@ -42,3 +42,11 @@ branch, commit, push it and open a pull request. Do all of it without asking aga
 - Never commit patient images, model weights, account databases or secrets.
 - Mammo-CLIP is licensed for non-commercial use. Read `docs/licences.md` before adding a model or a dataset, or giving
   anything to someone outside the project.
+
+## Agentic workflow
+
+SCRUM & Agile project management agents live in `.claude/agents/` (`scrum-master`, `agile-analyst`), paired with the
+`scrum`, `project-report`, and `check-ticket-reports` skills (see `docs/agentic-workflow.md`). Other agents answer to them,
+and they answer to the human product manager. Every agent thinks from first principles: if a foundational question cannot be
+answered from verified facts, stop and ask for clarification instead of guessing.
+

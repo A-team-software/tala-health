@@ -1,0 +1,53 @@
+name: PM guidance / agent escalation
+description: Ask the human product manager for clarification on an unanswered first-principles question or blocker.
+title: "[PM] "
+labels: ["needs-pm-guidance", "agent:escalation"]
+body:
+  - type: dropdown
+    id: urgency
+    attributes:
+      label: Urgency
+      options:
+        - normal
+        - high
+        - blocker
+    validations:
+      required: true
+  - type: input
+    id: source_agent
+    attributes:
+      label: Source agent
+      placeholder: scrum-master | agile-analyst | other-agent
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Question needing PM guidance
+      description: State one clear, decision-ready question.
+    validations:
+      required: true
+  - type: textarea
+    id: first_principles
+    attributes:
+      label: Why it matters (first principles)
+      description: What breaks, changes, or remains risky depending on the answer?
+    validations:
+      required: true
+  - type: textarea
+    id: verified_facts
+    attributes:
+      label: Verified facts checked so far
+      description: Link relevant files, issues, PRs, or docs (`docs/architecture.md`, `docs/licences.md`, model cards).
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Options, trade-offs & tentative recommendation
+  - type: textarea
+    id: blocked
+    attributes:
+      label: What is blocked until answered
+    validations:
+      required: true

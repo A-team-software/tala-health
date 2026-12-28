@@ -54,4 +54,5 @@ reproduce it: [research/README.md](research/README.md).
 - [docs/updates.md](docs/updates.md): how a new version reaches hospitals, signed
 - [docs/going-back.md](docs/going-back.md): when a new version does not work at a hospital
 - [docs/licences.md](docs/licences.md): what may be used commercially
+- [docs/agentic-workflow.md](docs/agentic-workflow.md): SCRUM & Agile agents, business-to-technical gate, and PM escalation
 - [research/README.md](research/README.md): evaluation and model experiments

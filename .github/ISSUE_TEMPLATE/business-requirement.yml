@@ -1,0 +1,38 @@
+name: Business requirement
+description: Submit a business, clinical, or hospital-operations requirement for the Agile Analyst to turn into technical challenges.
+title: "[REQ] "
+labels: ["type:business-req"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form triggers the **Agile Analyst** agent (`.claude/agents/agile-analyst.md`) to turn the business need into first-principles technical challenges, vertical slices, and open questions before implementation starts.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Underlying problem & who benefits
+      description: What real problem happens today for clinicians, hospital admins, or the TALA team? Avoid jumping straight to a UI solution.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired business outcome & success measure
+      description: How will we know this actually solved the problem?
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Known constraints (clinical, legal, licensing, offline, budget)
+      description: Note anything relevant to `docs/licences.md`, patient privacy, offline hospitals, hardware limits, or deadlines.
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: Explicitly out of scope
+      description: What should the first slice leave out?
+  - type: textarea
+    id: open_questions
+    attributes:
+      label: Unanswered first-principles questions (if any)
+      description: List any unknowns the PM or clinical partners still need to decide.

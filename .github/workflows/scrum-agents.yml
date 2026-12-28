@@ -1,0 +1,106 @@
+# SCRUM & Agile agentic workflow:
+# - Turns business requirements into technical challenges (@agile-agent, /decompose, type:business-req)
+# - Reports Project board state & blockers when tagged (@scrum-agent, /scrum, /report, agent:scrum)
+# - Checks ticket comments for unhandled tags or structured agent reports (/check-reports, check-reports)
+# - Escalates unresolved first-principles questions to the PM via GitHub tag and optional SMTP email.
+# See docs/agentic-workflow.md for variables, secrets, and user-vs-org Project v2 webhook details.
+name: SCRUM & Agile Agents
+
+on:
+  issues:
+    types: [opened, labeled]
+  issue_comment:
+    types: [created]
+  pull_request:
+    types: [opened, synchronize, labeled]
+  projects_v2_item:
+    types: [created, edited, converted, restored]
+  schedule:
+    # Weekday morning digest (07:00 UTC / 08:00 Kinshasa WAT).
+    - cron: "0 7 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Agent action to run"
+        type: choice
+        default: board-report
+        options:
+          - board-report
+          - decompose
+          - escalate-pm
+          - check-reports
+          - project-sync
+      issue_number:
+        description: "Optional issue or PR number to target"
+        type: string
+        required: false
+      urgency:
+        description: "Escalation urgency"
+        type: choice
+        default: normal
+        options:
+          - low
+          - normal
+          - high
+          - blocker
+      reason:
+        description: "Short context or question"
+        type: string
+        required: false
+
+concurrency:
+  group: scrum-agents-${{ github.event.issue.number || github.event.pull_request.number || github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  test-agent-workflow:
+    name: Agent workflow tests
+    if: github.event_name == 'pull_request' && (github.event.action == 'opened' || github.event.action == 'synchronize')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run agent workflow unit tests
+        run: python3 -m unittest discover -s scripts/agents/tests -v
+
+  run-agent:
+    name: Run SCRUM / Agile agent
+    if: |
+      github.event_name != 'pull_request' ||
+      github.event.action == 'labeled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Execute SCRUM & Agile workflow
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROJECTS_TOKEN: ${{ secrets.PROJECTS_TOKEN }}
+          PROJECT_OWNER: ${{ vars.PROJECT_OWNER }}
+          PROJECT_NUMBER: ${{ vars.PROJECT_NUMBER }}
+          PM_GITHUB_HANDLE: ${{ vars.PM_GITHUB_HANDLE || 'ANORAK-MATTFLY' }}
+          PM_EMAIL: ${{ secrets.PM_EMAIL }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ vars.SMTP_PORT || '587' }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_FROM: ${{ vars.SMTP_FROM }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
+          STALE_DAYS: ${{ vars.STALE_DAYS || '7' }}
+        run: python3 scripts/agents/scrum_workflow.py
