@@ -42,3 +42,8 @@ branch, commit, push it and open a pull request. Do all of it without asking aga
 - Never commit patient images, model weights, account databases or secrets.
 - Mammo-CLIP is licensed for non-commercial use. Read `docs/licences.md` before adding a model or a dataset, or giving
   anything to someone outside the project.
+
+## Agents and tickets
+
+The agents in `.claude/agents/` work together through tickets: `docs/agent-workflow.md` has their order and the form of a ticket. Every agent thinks from
+the eight points of the `thinking-base` skill. A point that is not answered stays `Not completed`: never fill it with a guess.
