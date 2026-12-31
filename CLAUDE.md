@@ -42,3 +42,8 @@ branch, commit, push it and open a pull request. Do all of it without asking aga
 - Never commit patient images, model weights, account databases or secrets.
 - Mammo-CLIP is licensed for non-commercial use. Read `docs/licences.md` before adding a model or a dataset, or giving
   anything to someone outside the project.
+
+## Agents
+
+The agents in `.claude/agents/` work in layers, described in `docs/agent-workflow.md`. In the first one, Agile turns a business requirement into technical
+challenges and Scrum manages the project; the product manager chooses which challenge is planned. Only Scrum tags the product manager on GitHub; the others report to it.

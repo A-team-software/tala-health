@@ -1,0 +1,158 @@
+# The agents' workflow
+
+[Claude Code agents](https://code.claude.com/docs/en/sub-agents) that take a business requirement to a delivered version. The product manager decides at each gate.
+
+## The product goal
+
+**The first pilot hospital uses TALA Health safely.**
+
+Set by the product manager on 31 December 2026; only they change it. The work is ordered by what brings this goal closer.
+
+## The layers
+
+```mermaid
+flowchart TD
+    BR[Business requirement] --> SCRUM
+    subgraph SA [Scrum & Agile layer]
+        SCRUM[Scrum: manages the project] -->|requirement, remarks, answers| AGILE[Agile: the eight questions]
+        AGILE -->|challenges, questions| SCRUM
+    end
+    SCRUM -->|a question has no answer| ASK[Product manager tagged on the board]
+    ASK -->|answer| SCRUM
+    SA --> TC[Technical challenges, in the backlog]
+    TC --> PM{Product manager chooses the task}
+    PM --> TP[Task planner: full plan and subtasks]
+    TP --> OK{Product manager approves the plan}
+    OK --> NEXT[Coding, Code review, UML, Design patterns, Deployment]
+    NEXT -->|reports, blockers and questions| SCRUM
+```
+
+| Layer | What it does | Agent |
+|---|---|---|
+| Scrum & Agile | Manages the project, the board and the questions to the product manager | [`scrum`](../.claude/agents/scrum.md) |
+| | Turns requirements into technical challenges | [`agile`](../.claude/agents/agile.md) |
+| Task planner | Plans the chosen task and cuts it into subtasks | Not yet: #82 |
+| Coding | Writes the code and its tests | Not yet: #72 |
+| Code review | Looks for bugs and broken rules | Not yet: #73 |
+| UML | Makes the diagrams match the code | Not yet: #74 |
+| Design patterns | Checks the structure of the code | Not yet: #75 |
+| Deployment | Prepares the version | Not yet: #76 |
+
+## Use it
+
+In Claude Code, in a session started after the agents were last changed:
+
+- "Ask the scrum agent to start on this requirement: ..."
+- "Ask the scrum agent what is waiting for me."
+- "Ask the scrum agent to prepare the next sprint", or "... to review this sprint".
+
+Start with `scrum`: it calls `agile` and the others.
+
+## How Scrum and Agile work together
+
+| Step | Agile | Scrum |
+|---|---|---|
+| 1. Start | | Calls `agile` with the requirement |
+| 2. Study | Answers the eight questions and writes the challenges | |
+| 3. Check | Corrects, or explains with a source | Checks the facts, the solution and each challenge; accepts, or sends back with remarks |
+| 4. Questions | Says what is missing and proposes answers | Answers from past decisions, or tags the product manager |
+| 5. Backlog | Creates the tickets of the accepted challenges | Presents the choice to the product manager |
+| 6. Later | Answers what the other agents ask about the requirement | Follows their work |
+
+Agile knows why the work is done; Scrum knows where it is. Neither corrects the other's work: they send it back. If they still disagree after two returns, the
+product manager gets both views.
+
+## Sprints
+
+A sprint lasts one or two weeks and has one goal, which is a step towards the product goal. On GitHub it is a milestone: "Sprint 1", with its goal, its last day and
+its tickets.
+
+1. **Prepare**: Scrum proposes a goal and a few tickets. The product manager chooses them, and the length.
+2. **Work**: at most **two tasks at the same time**, counting the cards in "In progress" and "In review". A ticket and its subtasks count as one. Something new waits for the
+   next sprint, unless a patient, their data or a hospital's work is at risk.
+3. **Review**: Scrum shows what works now and how to see it, then what was not finished and why. What is not finished goes back to the backlog, to be chosen again.
+
+## How much study
+
+Every requirement goes through the eight questions, in one of two ways. In doubt, the full one.
+
+| | Full | Brief |
+|---|---|---|
+| **For** | Anything that touches a patient, their data, the model or its results, an update or data at a hospital, a licence, or something given outside the team | The rest: a wording, a page of documentation, a small defect without these effects |
+| **Agile** | Each question answered with its sources | One line for each question; one challenge can be enough |
+| **Scrum** | Opens the sources, and sends back what does not hold | Checks that it is really a brief one, and that the result can be checked |
+
+## How the layers work together
+
+- Every agent thinks from [the eight questions](../.claude/skills/eight-questions/SKILL.md). What is not known stays `Not completed`.
+- The ticket is their shared memory. Each layer ends with [a report](../.claude/skills/agent-report/SKILL.md) to Scrum.
+- Only Scrum tags the product manager, on [the board](../.claude/skills/project-board/SKILL.md). The other layers bring it their questions.
+
+## The ticket of a business requirement
+
+Its title is the result wanted. The text:
+
+```markdown
+**When:** before what, or after which ticket
+
+One or two sentences: who needs what.
+
+## 1. Problem definition
+Not completed
+
+## 2. Fundamental truths
+Not completed
+
+## 3. Root causes
+Not completed
+
+## 4. Requirements
+Not completed
+
+## 5. Possible solutions
+Not completed
+
+## 6. Trade-offs
+Not completed
+
+## 7. Failure analysis
+Not completed
+
+## 8. Validation
+Not completed
+
+## Technical challenges
+Not completed
+
+**Done when**
+- [ ] A result that can be checked
+```
+
+## The ticket of a technical challenge
+
+Its title is the difficulty to overcome. It is attached to its requirement, which holds the eight answers:
+
+```markdown
+**Requirement:** #<number>
+
+**Challenge:** what is technically difficult, and why
+**Part of the system:** folders and programs concerned
+**Value:** what becomes possible once it is solved
+**Risks:** what can go wrong, from question 7
+**Depends on:** other challenges, tickets or decisions
+**Validation:** how we will know that it is solved, from question 8
+
+## Plan
+Not completed
+
+## Subtasks
+Not completed
+```
+
+The task planner completes the last two, once the product manager has chosen the challenge.
+
+## Add a layer
+
+1. Its agent in `.claude/agents/`, with `eight-questions` and `agent-report` under `skills`, and only the tools it needs.
+2. What it receives, what it leaves on the ticket, and when it sends the work back.
+3. Its line in the table above.
