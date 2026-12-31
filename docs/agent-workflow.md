@@ -31,7 +31,7 @@ flowchart TD
 |---|---|---|
 | Scrum & Agile | Manages the project, the board and the questions to the product manager | [`scrum`](../.claude/agents/scrum.md) |
 | | Turns requirements into technical challenges | [`agile`](../.claude/agents/agile.md) |
-| Task planner | Plans the chosen task and cuts it into subtasks | Not yet: #82 |
+| Task planner | Plans the chosen task and cuts it into subtasks | [`planner`](../.claude/agents/planner.md) |
 | Coding | Writes the code and its tests | Not yet: #72 |
 | Code review | Looks for bugs and broken rules | Not yet: #73 |
 | UML | Makes the diagrams match the code | Not yet: #74 |
@@ -149,7 +149,64 @@ Not completed
 Not completed
 ```
 
-The task planner completes the last two, once the product manager has chosen the challenge.
+When the product manager chooses the challenge, and not before, Scrum adds `**Chosen:** <date>, by the product manager` under "Requirement". The task planner then completes the last two parts.
+
+## The plan
+
+| Step | Who |
+|---|---|
+| 1. Writes the plan and proposes the subtasks, on the ticket of the challenge | Planner |
+| 2. Checks it, and sends it back or removes its "Draft" line | Scrum |
+| 3. Approves it, asks for a change, or refuses it | Product manager |
+| 4. Writes the decision on the ticket | Scrum |
+| 5. Creates the tickets of the subtasks, or writes the next plan | Planner |
+
+Under "Plan":
+
+```markdown
+**Refused:** Plan 1, <date>: <reason>
+**Approved:** Plan 2, <date>, by the product manager
+
+**Plan 2**, <date>, made from commit `<commit>`
+
+**Changes from Plan 1:** what is different, and what happens to the tickets that exist
+
+**Result:** what will exist at the end
+
+### Choices made
+- **<choice>**, because <reason>
+
+### Steps
+1. **<what changes>**, in <where>. *Check:* <a check that could fail>
+
+### Risks
+| Risk | Covered by |
+|---|---|
+
+### Needed from a person
+### Not in this plan
+```
+
+- **An approval is for one number.** Any change after Scrum's check gives a new number, to approve again. The lines of earlier plans stay, as a history; each new one goes
+  below, and the last one counts.
+- **A refused plan** gives a new one. If the reason concerns the need or the solution, Agile first corrects the requirement and the challenge. If the task is given up, Scrum removes
+  "Chosen" and refuses the present plan, so that its approval cannot be used later.
+- **A plan that changes when subtasks exist** says for each ticket: kept, rewritten, added or ended. No other subtask starts, and no ticket changes, before the approval.
+  Work already started or finished is not rewritten: its correction is a new subtask.
+- The agents use the product manager's GitHub account, so these lines do not prove who decided. Only Scrum writes them, after the product manager's own words.
+
+"Subtasks" lists them in order, with their numbers once they exist. The ticket of a subtask, attached to the challenge, has a result as its title:
+
+```markdown
+**Part of:** #<challenge>
+**Plan:** Plan <number> of #<challenge>, steps <numbers>
+**After:** the subtasks or decisions it waits for
+
+What it does, in one or two sentences.
+
+**Done when**
+- [ ] A result that can be checked
+```
 
 ## Add a layer
 
