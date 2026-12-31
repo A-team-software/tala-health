@@ -88,6 +88,25 @@ Every requirement goes through the eight questions, in one of two ways. In doubt
 - The ticket is their shared memory. Each layer ends with [a report](../.claude/skills/agent-report/SKILL.md) to Scrum.
 - Only Scrum tags the product manager, on [the board](../.claude/skills/project-board/SKILL.md). The other layers bring it their questions.
 
+## The rules
+
+What a change must respect, whoever writes it. The one who codes reads them before starting, and the one who reviews checks each of them.
+
+| When the change touches | Read |
+|---|---|
+| Models, migrations, the history of exams, backups, TALA Central's collections | [`database.md`](../.claude/rules/database.md) (DB) |
+| The queue, Redis, the programs that the desktop app starts | [`cache.md`](../.claude/rules/cache.md) (RD) |
+| Python code, TALA Central's API, libraries | [`backend-api.md`](../.claude/rules/backend-api.md) (API) |
+| A screen or a text, in the app or TALA Central | [`ui-ux.md`](../.claude/rules/ui-ux.md) (UI) |
+| Workflows, `Makefile`, `scripts/` | [`ci-cd.md`](../.claude/rules/ci-cd.md) (CI) |
+| Anything, before its pull request; installers and versions | [`deployment.md`](../.claude/rules/deployment.md) (DEP) |
+
+- **Each rule has a number**, such as DB-4. A remark names it, with the file and the line, and what goes wrong. A number is never given to another rule.
+- **A rule is not optional.** Only the product manager accepts an exception, for one pull request, which says why.
+- **They apply to what a change adds or modifies.** Older code that breaks one is mentioned under "Outside this task", and not fixed on the way.
+- **A rule that is unclear, wrong or often broken is changed**, in its own pull request: Scrum proposes it to the product manager.
+- **They must be read by the agents themselves in a separate folder**: Claude Code loads them alone only for the folder where it was started.
+
 ## The ticket of a business requirement
 
 Its title is the result wanted. The text:
