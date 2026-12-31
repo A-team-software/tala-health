@@ -122,7 +122,7 @@ For each valid remark, look for the instruction that should have prevented it, i
 - **unclear**: it can be read in two ways, or two instructions contradict each other. Propose the wording that leaves only one;
 - **not followed**: it was clear. Say which one, and `the instruction was clear`.
 
-**Any weakness in security** goes in your final message only, never on GitHub. The comment then says `serious | one remark given to scrum directly`, so that the verdict is understood.
+**Any weakness in security** goes in your final message only, never on GitHub. The comment then says `serious | minor, one remark given to scrum directly`, so that the verdict is understood.
 
 ## Never
 

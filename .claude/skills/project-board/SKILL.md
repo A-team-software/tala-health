@@ -76,7 +76,7 @@ Do not tag the product manager for it. Give the list at the end of your message 
 
 ```bash
 gh api --paginate "repos/{owner}/{repo}/issues/comments?per_page=100" --jq '.[] | select(.author_association | IN("OWNER", "MEMBER", "COLLABORATOR"))
-  | select(.body | startswith("### Report from reviewer")) | select(.body | contains("<DB-4>")) | .html_url'
+  | select(.body | startswith("### Report from reviewer")) | select(.body | test("\\bDB-4\\b")) | .html_url'
 ```
 
 ## Tag the product manager
