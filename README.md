@@ -53,5 +53,6 @@ reproduce it: [research/README.md](research/README.md).
 - [docs/releasing.md](docs/releasing.md): publishing a version, what to check, history of releases
 - [docs/updates.md](docs/updates.md): how a new version reaches hospitals, signed
 - [docs/going-back.md](docs/going-back.md): when a new version does not work at a hospital
+- [docs/agent-workflow.md](docs/agent-workflow.md): the Claude Code agents, from a business requirement to a version
 - [docs/licences.md](docs/licences.md): what may be used commercially
 - [research/README.md](research/README.md): evaluation and model experiments
