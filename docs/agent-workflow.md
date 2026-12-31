@@ -32,8 +32,8 @@ flowchart TD
 | Scrum & Agile | Manages the project, the board and the questions to the product manager | [`scrum`](../.claude/agents/scrum.md) |
 | | Turns requirements into technical challenges | [`agile`](../.claude/agents/agile.md) |
 | Task planner | Plans the chosen task and cuts it into subtasks | [`planner`](../.claude/agents/planner.md) |
-| Coding | Writes the code and its tests | Not yet: #72 |
-| Code review | Looks for bugs and broken rules | Not yet: #73 |
+| Coding | Changes the code, tests it and builds it, for one approved subtask | [`coder`](../.claude/agents/coder.md) |
+| Code review | Judges the change before its pull request | Not yet: #93 |
 | UML | Makes the diagrams match the code | Not yet: #74 |
 | Design patterns | Checks the structure of the code | Not yet: #75 |
 | Deployment | Prepares the version | Not yet: #76 |
@@ -219,13 +219,47 @@ Under "Plan":
 ```markdown
 **Part of:** #<challenge>
 **Plan:** Plan <number> of #<challenge>, steps <numbers>
-**After:** the subtasks or decisions it waits for
+**After:** nothing | #<subtask> merged | #<subtask> finished | `<line>` on #<ticket>
 
 What it does, in one or two sentences.
 
 **Done when**
 - [ ] A result that can be checked
 ```
+
+"After" uses only these four forms, one for each condition, so that `coder` can check them. `merged` needs a pull request with `Closes #<subtask>` in its description; `finished` is for a subtask that may have none;
+the last one waits for a line written on a ticket, such as a decision or a result.
+
+## The work on a subtask
+
+The one who judges did not write the code, and nothing reaches GitHub before it passed. The steps in italics wait for `reviewer` (#93): until then, the work stops at step 2.
+
+1. Scrum checks that the plan is approved and that what is under "After" is finished, then calls `coder` with the number of the subtask.
+2. `coder` works in `.claude/worktrees/<subtask>`, runs the checks, commits without pushing, and leaves its report on the subtask. If the code contradicts the plan, it stops, and Scrum calls the planner.
+3. *Scrum calls `reviewer` with that commit. It opens exactly that commit in a new folder, runs the checks again, judges the change, and leaves its report.*
+4. *Refused: `coder` corrects in a new commit, or answers with a source. Back to 3. A third refusal stops the work, and the product manager gets both views.*
+5. *Passed: `coder` opens the pull request, on exactly that commit, and follows GitHub's jobs. A later correction is reviewed before it is pushed.*
+6. The product manager decides the merge. The `sync` skill then removes the folder and the branch.
+
+The report of `coder` is the one of the `agent-report` skill, with these lines after "Status":
+
+```markdown
+**Commit:** <full number>, on <branch>, in .claude/worktrees/<subtask>
+**Plan:** Plan <number> of #<challenge>, steps <numbers>
+**Checks:** one line each: command, passed | failed | not run, with the reason
+**Done when:** each one: met and how it was seen, or not
+**Rules read:** the files
+**Small choices:** those that the plan did not settle
+```
+
+The report of `reviewer` has the heading `### Report from reviewer to Scrum`, and these two lines, which `coder` reads:
+
+```markdown
+**Commit:** <full number>
+**Verdict:** passed | refused
+```
+
+These are instructions, not a lock: the agents use the product manager's GitHub account, so GitHub cannot stop one that does not follow them. Comparing the commits shows it.
 
 ## Add a layer
 

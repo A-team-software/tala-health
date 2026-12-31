@@ -27,6 +27,7 @@ branch, commit, push it and open a pull request. Do all of it without asking aga
 5. **Stop there.** Merge only when the user asks; then use the `sync` skill.
 
 - One request, one branch, one pull request. Corrections to an open one go on its branch; a new subject gets a new one.
+- Each subtask of an approved plan counts as one request. The `coder` agent commits it without pushing: its push and its pull request wait for the review.
 - Questions, reviews and investigations change nothing: no branch.
 - If the user asks for something else ("directly on master", "don't push"), do that.
 - This also covers the docs change at the end of the `release` skill. Only its version tag is pushed directly, after the
@@ -51,4 +52,4 @@ worktree**: read them there yourself, from the table in `docs/agent-workflow.md`
 ## Agents
 
 The agents in `.claude/agents/` work in layers, described in `docs/agent-workflow.md`. In the first one, Agile turns a business requirement into technical
-challenges and Scrum manages the project; the product manager chooses which challenge is planned. Only Scrum tags the product manager on GitHub; the others report to it.
+challenges and Scrum manages the project; the product manager chooses which challenge is planned. `coder` carries out the approved subtasks. Only Scrum tags the product manager on GitHub; the others report to it.
