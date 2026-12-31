@@ -33,7 +33,7 @@ flowchart TD
 | | Turns requirements into technical challenges | [`agile`](../.claude/agents/agile.md) |
 | Task planner | Plans the chosen task and cuts it into subtasks | [`planner`](../.claude/agents/planner.md) |
 | Coding | Changes the code, tests it and builds it, for one approved subtask | [`coder`](../.claude/agents/coder.md) |
-| Code review | Judges the change before its pull request | Not yet: #93 |
+| Code review | Judges each commit of `coder` before its pull request, with the eight questions | [`reviewer`](../.claude/agents/reviewer.md) |
 | UML | Makes the diagrams match the code | Not yet: #74 |
 | Design patterns | Checks the structure of the code | Not yet: #75 |
 | Deployment | Prepares the version | Not yet: #76 |
@@ -232,14 +232,19 @@ the last one waits for a line written on a ticket, such as a decision or a resul
 
 ## The work on a subtask
 
-The one who judges did not write the code, and nothing reaches GitHub before it passed. The steps in italics wait for `reviewer` (#93): until then, the work stops at step 2.
+The one who judges did not write the code, and nothing reaches GitHub before it passed.
 
 1. Scrum checks that the plan is approved and that what is under "After" is finished, then calls `coder` with the number of the subtask.
 2. `coder` works in `.claude/worktrees/<subtask>`, runs the checks, commits without pushing, and leaves its report on the subtask. If the code contradicts the plan, it stops, and Scrum calls the planner.
-3. *Scrum calls `reviewer` with that commit. It opens exactly that commit in a new folder, runs the checks again, judges the change, and leaves its report.*
-4. *Refused: `coder` corrects in a new commit, or answers with a source. Back to 3. A third refusal stops the work, and the product manager gets both views.*
-5. *Passed: `coder` opens the pull request, on exactly that commit, and follows GitHub's jobs. A later correction is reviewed before it is pushed.*
+3. Scrum calls `reviewer` with that commit. It opens exactly that commit in a new folder, runs the checks again, judges the change with the eight questions, and leaves its report.
+4. **Refused**: Scrum counts the refusal and puts the label `changes-needed` on the subtask. `coder` corrects in a new commit, or answers with a source. Back to 3. A third refusal stops the work, and the product manager gets both views.
+5. **Passed**: Scrum removes the label. `coder` opens the pull request, on exactly that commit, and follows GitHub's jobs. A later correction makes it a draft until the new commit has passed and is pushed.
 6. The product manager decides the merge. The `sync` skill then removes the folder and the branch.
+
+**What the board shows:** the label `changes-needed`, from a refusal, or a GitHub job that the change makes fail, until the next pass; and a card "Instruction to clarify: ..." in "Needs answer" for each instruction to the coding agents that
+a remark shows as missing or unclear, with the wording proposed. The product manager decides each one.
+
+This is for the work of `coder`. The pull request of an ordinary session is reviewed by someone who did not write it (DEP-3).
 
 The report of `coder` is the one of the `agent-report` skill, with these lines after "Status":
 
@@ -252,12 +257,23 @@ The report of `coder` is the one of the `agent-report` skill, with these lines a
 **Small choices:** those that the plan did not settle
 ```
 
-The report of `reviewer` has the heading `### Report from reviewer to Scrum`, and these two lines, which `coder` reads:
+The report of `reviewer` has the heading `### Report from reviewer to Scrum`, and these lines after "Status". `coder` reads the first two:
 
 ```markdown
 **Commit:** <full number>
 **Verdict:** passed | refused
+**Checks:** one line each, run by `reviewer`: command, passed | failed | not run, with the reason
+**The eight questions:** one short line each, with its source (file:line or command); or `Not completed: <question>`; or, for a very small change, why it does not apply
+1. Problem definition: ...
+4. Requirements: each "Done when" and each rule concerned, met or not
+7. Failure analysis: also what was not tried: offline, Windows, an old computer
+8. Validation: the result of the new tests without the change
+**Findings:** serious | minor, question <n>, file:line, what goes wrong, the rule or the reason
+  - Instruction: missing | unclear | not followed, and which one
+  - Wording proposed: "<text>", and where | the instruction was clear
 ```
+
+"Verdict" is there only after a judgement. The other questions have their line too.
 
 These are instructions, not a lock: the agents use the product manager's GitHub account, so GitHub cannot stop one that does not follow them. Comparing the commits shows it.
 
