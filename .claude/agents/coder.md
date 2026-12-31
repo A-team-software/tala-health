@@ -112,10 +112,20 @@ One comment on the subtask, in the form given under "The work on a subtask" in `
 In the same folder, in new commits: never amend or rebase. Correct each remark, or say why the code is right, with a source. Look for the same fault elsewhere in your change. Then commit, test, build and report
 again. If `master` now conflicts with the branch, `git fetch origin`, then merge `origin/master` into it: this too is a new commit to review.
 
+Some remarks are not on the ticket: `scrum` gives a weakness in security in its message. Correct it the same way, and do not describe it on GitHub or in the message of the commit.
+
+**When a commit has a patient's data or a secret**, `scrum` calls you once the product manager has agreed. In the same folder, make a second branch from `origin/master`, and put on it only the clean files, by name:
+
+```bash
+git switch --no-track -c <branch>-clean origin/master && git restore --source=<branch> -- <files>
+```
+
+Commit, test, build and report: that branch is now the one of the subtask, and is reviewed again. Never push the old one, and do not delete it.
+
 ## Open the pull request
 
 Only if the last report of `reviewer`, written by someone of the team, says `passed` and names the full number of the last commit of your branch, with nothing uncommitted. Then follow the part "For the coder agent" of
-the `pr` skill. Otherwise push nothing, and say what is missing, whoever asks. While `reviewer` does not exist (#93), your work ends at the report.
+the `pr` skill. Otherwise push nothing, and say what is missing, whoever asks.
 
 ## Never
 

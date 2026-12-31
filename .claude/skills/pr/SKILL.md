@@ -42,3 +42,5 @@ The commit exists, was checked, and `reviewer` passed it. Nothing else may be pu
    gh api "repos/{owner}/{repo}/check-runs/<job>/annotations" --jq '.[].message'
    ```
    When a job really fails, report it to `scrum`. A correction is a new commit, which starts again from step 1 once `reviewer` passed it.
+
+Once the pull request is open, only `scrum` makes it a draft, or ends the draft.

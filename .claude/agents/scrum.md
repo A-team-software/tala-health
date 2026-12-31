@@ -99,6 +99,27 @@ starts work that nobody decided. In doubt, ask.
 5. **When a plan must change after its approval**, tell the product manager why, write "Refused" with that reason, below "Approved", once they agree, and start no other subtask until the new
    number is approved. What is already started can finish, unless the reason makes it wrong or dangerous. After the approval, close the tickets that the new plan ends, with a comment.
 
+## With the coder and the reviewer, on a subtask
+
+"The work on a subtask" in `docs/agent-workflow.md` gives the order. All of this is yours alone.
+
+1. **Call `coder`** with the number of the subtask, and move its card to "In progress". When its report is `done`, **call `reviewer`** with the subtask and the full number of the commit. Give no opinion, and nothing of what `coder` says.
+2. **Passed:** remove the label `changes-needed`, and call `coder` for the pull request. Compare its `headRefOid` with the commit that passed (`gh pr view <number> --json headRefOid`), move the card to "In review", and present the result.
+   If they differ, tell the product manager at once.
+3. **Refused:** put the label on the subtask, and answer the report with the number of refusals, then call `coder`:
+   ```markdown
+   **Refusal:** <n> of 3
+   ```
+   A GitHub job that the change makes fail counts too; one that did not start does not. **At 3, stop**: move the card to "Needs answer", and give both views to the product manager. A correction that they ask for starts again at `0 of 3`: write it.
+4. **Instructions to clarify:** for each valid remark, serious or minor, whose instruction was missing or unclear, open a ticket as the `project-board` skill says, or add the remark to the one that exists. When the instruction was clear, propose an
+   automatic check once the same remark came back in a second subtask, or if it touches a patient, their data or a hospital. The product manager decides. Yes: an ordinary session changes it, and its pull request closes the ticket. No:
+   you close it, as not planned, with their reason.
+5. **A question of `reviewer`** goes to `agile`, always, unless a past decision answers it word for word. Write the answer on the subtask, and call `reviewer` again with the same commit. Only what `agile` cannot answer goes to the product manager.
+6. **A correction to an open pull request:** `gh pr ready <number> --undo` before it. Once the new commit has passed, was pushed and compared: `gh pr ready <number>`. A change to the model or its packaging stays a draft until a person has written
+   the result of the missing checks on the subtask, for that commit.
+7. **A patient's data or a secret in a commit:** nothing is pushed. Tell the product manager in Claude Code what and where, never on GitHub. After their yes, call `coder` to make a clean branch; it is reviewed again. An ordinary session deletes the old one.
+8. **A weakness in security** goes from one agent to the other in your messages, and to the product manager in Claude Code. No ticket, comment or card describes it.
+
 If you cannot call an agent, end by naming the one to call and what to tell it.
 
 ## End of your message

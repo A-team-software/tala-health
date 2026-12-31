@@ -39,6 +39,34 @@ If it answers `INSUFFICIENT_SCOPES`, the user must run `gh auth refresh -s proje
 
 It prints the column before and after.
 
+## Show what a review found
+
+The label `changes-needed`, on the ticket of the subtask, says that its last review refused it, or that it makes a GitHub job fail. It goes at the next pass:
+
+```bash
+gh api "repos/{owner}/{repo}/issues/<subtask>/labels" -f "labels[]=changes-needed" --jq '.[].name'
+gh api -X DELETE "repos/{owner}/{repo}/issues/<subtask>/labels/changes-needed" --jq '.[].name'
+```
+
+**An instruction to clarify** has its own ticket. Look first for one on the same instruction, open or closed:
+
+```bash
+gh api --paginate "repos/{owner}/{repo}/issues?state=all&per_page=100" --jq '.[] | select(.title | startswith("Instruction to clarify:")) | [.number, .state, .title] | @tsv'
+```
+
+An open one receives the new remark as a comment. One that the product manager refused is opened again only if a patient, their data or a hospital is concerned, or if they ask. Otherwise create it, with the title
+`Instruction to clarify: <subject>`, the label `documentation`, and this text, then move its card to "Needs answer":
+
+```markdown
+**Instruction:** <file, and the rule or the sentence; or "missing", and where it would go>
+**Now:** "<the present text>"
+**Proposed:** "<the wording that leaves only one reading>", or an automatic check: <which one>
+**Remarks:** <link to each review, with what went wrong in a few words>
+**Decision:** waits for the product manager
+```
+
+Do not tag the product manager for it. Give the list at the end of your message in Claude Code. Never a weakness in security, a patient or a hospital in it.
+
 ## Tag the product manager
 
 Only when a question cannot be answered from the code, the documentation or the tickets. One comment holds all the questions of a ticket:
