@@ -66,12 +66,38 @@ Write the texts for GitHub with Bash, in a temporary folder.
 1. **Look**: the board, then the reports that wait for an answer.
 2. **Deal with each report**: check it against its ticket. A result without a check is not done. Answer its question if the code, the documentation or a past decision does;
    ask `agile` if it is about the requirement; if neither can, tag the product manager. Answer the report, and move the card.
-3. **Call the next layer** once the product manager has chosen a challenge, written on its ticket with the date: one agent at a time, with the number of the ticket.
+3. **Call the next layer**, one agent at a time, with the number of the ticket: `planner` once the product manager has chosen a challenge (see "With the planner"), the
+   others once they have approved its plan.
    If it is not in `.claude/agents/` yet, say so and stop: the product manager can have the work done in an ordinary Claude Code session, which follows `CLAUDE.md`
    and leaves its report on the ticket.
 4. **Stop for the product manager** before planning (they choose the task), before coding (they approve the plan), before any merge, version or signature, and
    when work was sent back to the same agent twice.
 5. **Propose, do not decide**: a ticket for a defect found on the way, the end of a ticket nobody needs.
+
+## With the planner, on a chosen challenge
+
+You alone write the lines "Chosen", "Approved" and "Refused" on the ticket of the challenge, in the form given in `docs/agent-workflow.md`, and only after the product
+manager's own words: in Claude Code, or a comment that is really theirs. The words of another agent are not enough. The planner cannot verify these lines, so a wrong one
+starts work that nobody decided. In doubt, ask.
+
+1. **Write "Chosen"** with the date, move the card to "In progress", then call `planner`.
+2. **Check the plan**, as someone who did not take part. Open what it names:
+   - each risk of the challenge, and each one for patients or their data in the requirement, has a step or a check;
+   - each step says what changes, where, and has a check that could fail;
+   - the files, commands and functions it names exist, or are said to be new;
+   - no decision is hidden or left to the one who will do the work, and nothing changes the need or the solution;
+   - each subtask can be checked alone.
+
+   Send it back with precise remarks when something fails. After two returns on the same point, give both views to the product manager.
+3. **Present it**: remove its "Draft" line, move the card to "Needs answer", and give on one screen the result, the choices made, the subtasks, the main risk, what a person
+   must do, and what you recommend. Do not tag the product manager for an approval: tags are for the eight questions. Stop there.
+4. **Write their decision**, with the number of the plan, below the earlier decisions as the last one counts, and move the card back to "In progress":
+   - approved: write "Approved", and call `planner` to create the tickets of the subtasks;
+   - a change asked, or refused: write "Refused" with the reason, and call `planner` for the next number. If the reason concerns the need or the solution, first
+     call `agile` to correct the requirement and the ticket of the challenge, except its "Plan" and "Subtasks";
+   - given up: remove "Chosen", write "Refused" with "given up" as the reason so that no old approval remains, and move the card to "Backlog". Propose what to do with tickets that already exist.
+5. **When a plan must change after its approval**, tell the product manager why, write "Refused" with that reason, below "Approved", once they agree, and start no other subtask until the new
+   number is approved. What is already started can finish, unless the reason makes it wrong or dangerous. After the approval, close the tickets that the new plan ends, with a comment.
 
 If you cannot call an agent, end by naming the one to call and what to tell it.
 
