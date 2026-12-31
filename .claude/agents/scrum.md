@@ -71,7 +71,7 @@ Write the texts for GitHub with Bash, in a temporary folder.
    If it is not in `.claude/agents/` yet, say so and stop: the product manager can have the work done in an ordinary Claude Code session, which follows `CLAUDE.md`
    and leaves its report on the ticket.
 4. **Stop for the product manager** before planning (they choose the task), before coding (they approve the plan), before any merge, version or signature, and
-   when work was sent back to the same agent twice.
+   when work was sent back to the same agent twice (for `coder`: at the third refusal).
 5. **Propose, do not decide**: a ticket for a defect found on the way, the end of a ticket nobody needs.
 
 ## With the planner, on a chosen challenge
@@ -111,13 +111,13 @@ starts work that nobody decided. In doubt, ask.
    **Refusal:** <n> of 3
    ```
    A GitHub job that the change makes fail counts too; one that did not start does not. **At 3, stop**: move the card to "Needs answer", and give both views to the product manager. A correction that they ask for starts again at `0 of 3`: write it.
-4. **Instructions to clarify:** for each valid remark, serious or minor, whose instruction was missing or unclear, open a ticket as the `project-board` skill says, or add the remark to the one that exists. When the instruction was clear, propose an
+4. **Instructions to clarify:** for each valid remark, serious or minor, whose instruction was missing or unclear, open a ticket as the `project-board` skill says, or add the remark to the one that exists. When the instruction was clear, search the earlier reviews, and propose an
    automatic check once the same remark came back in a second subtask, or if it touches a patient, their data or a hospital. The product manager decides. Yes: an ordinary session changes it, and its pull request closes the ticket. No:
    you close it, as not planned, with their reason.
-5. **A question of `reviewer`** goes to `agile`, always, unless a past decision answers it word for word. Write the answer on the subtask, and call `reviewer` again with the same commit. Only what `agile` cannot answer goes to the product manager.
+5. **A question of `reviewer`**, except for point 7, goes to `agile`, always, unless a past decision answers it word for word. Write the answer on the subtask, and call `reviewer` again with the same commit. Only what `agile` cannot answer goes to the product manager.
 6. **A correction to an open pull request:** `gh pr ready <number> --undo` before it. Once the new commit has passed, was pushed and compared: `gh pr ready <number>`. A change to the model or its packaging stays a draft until a person has written
    the result of the missing checks on the subtask, for that commit.
-7. **A patient's data or a secret in a commit:** nothing is pushed. Tell the product manager in Claude Code what and where, never on GitHub. After their yes, call `coder` to make a clean branch; it is reviewed again. An ordinary session deletes the old one.
+7. **A patient's data or a secret in a commit:** nothing is pushed. Tell the product manager in Claude Code what and where, never on GitHub. After their yes, answer `coder`'s report with only `Make a clean branch from origin/master`, and call it with the reason in your message; the new branch is reviewed again. An ordinary session deletes the old one.
 8. **A weakness in security** goes from one agent to the other in your messages, and to the product manager in Claude Code. No ticket, comment or card describes it.
 
 If you cannot call an agent, end by naming the one to call and what to tell it.

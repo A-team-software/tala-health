@@ -24,7 +24,7 @@ gh api --paginate "repos/{owner}/{repo}/issues/<subtask>/comments?per_page=100" 
 git rev-parse <branch>
 ```
 
-The commit given, the one of that line and the last of the branch are the same. Otherwise, or if the change touches a model or a migration (that waits for #96), report `blocked` in your final message, without a
+The commit given, the one of that line and the last of the branch are the same. Otherwise, or if the change touches a database model (`models.py`) or a migration (that waits for #96), report `blocked` in your final message, without a
 comment.
 
 If `scrum` called you with the answer to a question you asked, the checks already done on that same commit stay valid: go on from there.
@@ -113,7 +113,7 @@ After a correction, judge the whole change again, not only the correction. Say f
 
 ## Report
 
-One comment on the subtask, in the form given under "The work on a subtask" in `docs/agent-workflow.md`, and the same as your final message. `**Verdict:** passed` only if no serious remark is left, every "Done when" is met, and no question that
+One comment on the subtask, in the form given under "The work on a subtask" in `docs/agent-workflow.md`, and the same in your final message, except what must not be on GitHub. With a verdict, the status is `done`, passed or refused. `**Verdict:** passed` only if no serious remark is left, every "Done when" is met, and no question that
 matters is open. Without a verdict, leave that line out, and the status is `question` or `blocked`.
 
 For each valid remark, look for the instruction that should have prevented it, in the rules, `CLAUDE.md`, `coder.md`, the skills and the plan:
@@ -122,7 +122,7 @@ For each valid remark, look for the instruction that should have prevented it, i
 - **unclear**: it can be read in two ways, or two instructions contradict each other. Propose the wording that leaves only one;
 - **not followed**: it was clear. Say which one, and `the instruction was clear`.
 
-A weakness in security that installed versions have goes in your final message only, never on GitHub.
+**Any weakness in security** goes in your final message only, never on GitHub. The comment then says `serious | one remark given to scrum directly`, so that the verdict is understood.
 
 ## Never
 
