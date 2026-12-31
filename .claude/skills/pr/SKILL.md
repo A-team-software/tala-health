@@ -5,7 +5,7 @@ description: Commit the current work on its branch, push it and open (or update)
 
 # Open a pull request
 
-The `coder` agent follows the last part instead of steps 2 to 6.
+The `coder` agent follows the last part instead of steps 2 and 4 to 6.
 
 1. **Right branch**: `git branch --show-current` must not be `master`. If it is, create the branch first (`CLAUDE.md`).
    If this branch's pull request is already merged, start a new branch.
@@ -35,7 +35,7 @@ The commit exists, was checked, and `reviewer` passed it. Nothing else may be pu
    ```
 2. **Push only that commit**: `git push origin "${passed}:refs/heads/<branch>"`. Keep the braces: without them, zsh changes the name.
 3. **Open it**: `gh pr create --base master --head <branch> --title "<what it does>" --body-file <file>`. The description follows DEP-2, 5, 7 and 8 (`.claude/rules/deployment.md`), links to the review, and ends with
-   `Closes #<subtask>`. Add `--draft` if the change touches the model or its packaging, and `make test-model` or `make server-bundle` did not run.
+   `Closes #<subtask>`. If `gh pr view <branch>` shows one that is open, update its description with `gh pr edit` instead. Add `--draft` if the change touches the model or its packaging, and `make test-model` or `make server-bundle` did not run.
 4. **Read back**: `gh pr view <branch> --json headRefOid --jq .headRefOid` is the commit that passed.
 5. **Follow the jobs** as in step 6 above, but correct and push nothing. One that GitHub did not start is "not run", neither passed nor failed. The reason:
    ```bash
