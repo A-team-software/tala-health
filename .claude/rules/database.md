@@ -51,6 +51,30 @@ team there. Accounts, exams and the access log exist nowhere else. TALA Central 
 - **DB-16. No patient's name, number, birth date or exam time**, in any collection. A new field from hospitals is checked in `intake.ts`, and described in `db.ts`.
 - **DB-17. MongoDB has no migrations**: code reads documents written before a field existed. A new field is optional, or a script fills it and is tried on a copy.
 
+## Data that stays right
+
+- **DB-18. A power cut at any moment leaves a database that opens, and the next start finishes the update.** Migrations keep Django's transaction: no `atomic = False`. Work done outside
+  the database is repeatable, or written under another name then renamed, as `copy_database` does.
+  *Check:* kill `migrate` at several moments on a copy, run it again, and compare the rows.
+- **DB-19. One line of migrations.** Two branches that each add one to the same app make two ends, and `migrate` stops. The second to merge deletes its own, not yet published, and
+  makes it again on top of `master`. No `makemigrations --merge`.
+- **DB-20. A migration never imports the app's code** (`tala.…`): that code changes later, and the migration would change with it. It uses `apps.get_model`, and keeps its own copy of what it needs.
+- **DB-21. The length of a text is checked before it is saved.** SQLite accepts one that is too long, PostgreSQL refuses it: the fault would only show in a hospital. What a person typed is
+  refused with a message; a copied name or address may be cut, as in `exams/service.py`.
+  *Check:* a test saves a text longer than its column.
+- **DB-22. The database itself refuses impossible data**: `unique` for what exists once, a foreign key for a link, a `CheckConstraint` for a new column with few possible values. A check in Python is not
+  enough when two requests arrive together. On a table already in use, the migration first deals with the rows that break it (DB-5).
+- **DB-23. Receiving the same data twice changes nothing**, for the history and for TALA Central: the network cuts, and computers send again. What is sent has an identifier made by the sender, and one bad item
+  does not block the others.
+  *Check:* a test sends the same batch twice, then one with a bad item in the middle.
+- **DB-24. What grows with the hospital is read in parts**: a page, or a limit. A column used often to filter or sort has an index. An encrypted column cannot have one: searching for a patient reads the whole
+  history, so nothing else may do that during an analysis.
+- **DB-25. Dates keep their time zone**: `timezone.now()`, never `datetime.now()`, for what goes in the database. "Today" is the hospital's day (`timezone.localdate()`).
+- **DB-26. A backup counts once it was restored.** A change of the backup or of a table it holds is tried by restoring, on another server and over an older version.
+  *Check:* `test_a_backup_restores_everything_on_another_server`, `test_an_old_backup_restored_on_the_same_server_is_converted`.
+- **DB-27. At TALA Central, a request never becomes a query as it is.** Each value is first checked to be the expected type (zod, or `text`): an object such as `{"$ne": null}` would match everything. In a `$regex`,
+  only characters that were filtered.
+
 ## Before a change is accepted
 
 All of these, in this order. The pull request gives the result of each one, or says "not run" and why:
@@ -60,5 +84,7 @@ All of these, in this order. The pull request gives the result of each one, or s
 3. SQLite: a database with rows, as the last published version leaves it, is converted, and the same rows are read.
 4. PostgreSQL: the same. `make test` runs the migrations on it, but on an empty database.
 5. The last published version reads **and writes** the converted database (DB-3, DB-4).
-6. `make test` passes, with the new tests.
-7. The product manager was told what can be lost, and if going back needs the copy. That answer is for the history in `docs/releasing.md`.
+6. The conversion was interrupted, then started again (DB-18).
+7. With a long history (20,000 exams), the time and the disk space of the conversion were measured. A slow computer takes several times longer: more than a few seconds here goes in the pull request.
+8. `make test` passes, with the new tests.
+9. The product manager was told what can be lost, and if going back needs the copy. That answer is for the history in `docs/releasing.md`.
