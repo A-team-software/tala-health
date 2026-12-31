@@ -1,18 +1,18 @@
 ---
 name: project-board
-description: Read TALA Health's GitHub Project, move a card, and tag the product manager when one of the eight questions has no answer. For the Scrum & Agile layer only; use it to know the state of the work or to follow a decision that waits.
+description: Read TALA Health's GitHub Project, move a card, and tag the product manager when one of the eight questions has no answer. For the scrum agent only; use it to know the state of the work or to follow a decision that waits.
 ---
 
 # The board
 
-https://github.com/orgs/A-team-software/projects/2. Only the Scrum & Agile layer moves cards and tags the product manager.
+https://github.com/orgs/A-team-software/projects/2. Only Scrum moves cards and tags the product manager.
 
 | Column | Meaning |
 |---|---|
 | Backlog | Not chosen yet |
 | Ready | Chosen by the product manager |
 | Needs answer | Waits for an answer of the product manager |
-| In progress | A layer is working on it |
+| In progress | An agent is working on it |
 | In review | Its pull request is open |
 | Done | Finished: the board also closes the ticket |
 
@@ -52,6 +52,8 @@ Only when a question cannot be answered from the code, the documentation or the 
 - **Possible answers:** A. <answer and what it changes> B. <answer and what it changes>
 - **Recommended:** A, because <reason>
 ```
+
+Repeat the block, from its title, for each other question.
 
 1. On the ticket, the question says `Not completed: <the precise question>`.
 2. Look first for a tag that already asks it: never ask twice.

@@ -4,20 +4,25 @@
 
 ```mermaid
 flowchart TD
-    BR[Business requirement] --> SA[Scrum & Agile: the eight questions]
-    SA -->|a question has no answer| ASK[Product manager tagged on the board]
-    ASK -->|answer| SA
+    BR[Business requirement] --> SCRUM
+    subgraph SA [Scrum & Agile layer]
+        SCRUM[Scrum: manages the project] -->|requirement, remarks, answers| AGILE[Agile: the eight questions]
+        AGILE -->|challenges, questions| SCRUM
+    end
+    SCRUM -->|a question has no answer| ASK[Product manager tagged on the board]
+    ASK -->|answer| SCRUM
     SA --> TC[Technical challenges, in the backlog]
     TC --> PM{Product manager chooses the task}
     PM --> TP[Task planner: full plan and subtasks]
     TP --> OK{Product manager approves the plan}
     OK --> NEXT[Coding, Code review, UML, Design patterns, Deployment]
-    NEXT -->|reports, blockers and questions| SA
+    NEXT -->|reports, blockers and questions| SCRUM
 ```
 
 | Layer | What it does | Agent |
 |---|---|---|
-| Scrum & Agile | Turns requirements into technical challenges, and manages the project | [`scrum-agile`](../.claude/agents/scrum-agile.md) |
+| Scrum & Agile | Manages the project, the board and the questions to the product manager | [`scrum`](../.claude/agents/scrum.md) |
+| | Turns requirements into technical challenges | [`agile`](../.claude/agents/agile.md) |
 | Task planner | Plans the chosen task and cuts it into subtasks | Not yet: #82 |
 | Coding | Writes the code and its tests | Not yet: #72 |
 | Code review | Looks for bugs and broken rules | Not yet: #73 |
@@ -29,14 +34,30 @@ flowchart TD
 
 In Claude Code, in a session started after the agents were last changed:
 
-- "Ask the scrum-agile agent to study this requirement: ..."
-- "Ask the scrum-agile agent what is waiting for me."
+- "Ask the scrum agent to start on this requirement: ..."
+- "Ask the scrum agent what is waiting for me."
+
+Start with `scrum`: it calls `agile` and the others.
+
+## How Scrum and Agile work together
+
+| Step | Agile | Scrum |
+|---|---|---|
+| 1. Start | | Calls `agile` with the requirement |
+| 2. Study | Answers the eight questions and writes the challenges | |
+| 3. Check | Corrects, or explains with a source | Checks the facts, the solution and each challenge; accepts, or sends back with remarks |
+| 4. Questions | Says what is missing and proposes answers | Answers from past decisions, or tags the product manager |
+| 5. Backlog | Creates the tickets of the accepted challenges | Presents the choice to the product manager |
+| 6. Later | Answers what the other agents ask about the requirement | Follows their work |
+
+Agile knows why the work is done; Scrum knows where it is. Neither corrects the other's work: they send it back. If they still disagree after two returns, the
+product manager gets both views.
 
 ## How the layers work together
 
 - Every agent thinks from [the eight questions](../.claude/skills/eight-questions/SKILL.md). What is not known stays `Not completed`.
-- The ticket is their shared memory. Each layer ends with [a report](../.claude/skills/agent-report/SKILL.md) to Scrum & Agile.
-- Only Scrum & Agile tags the product manager, on [the board](../.claude/skills/project-board/SKILL.md). The other layers bring it their questions.
+- The ticket is their shared memory. Each layer ends with [a report](../.claude/skills/agent-report/SKILL.md) to Scrum.
+- Only Scrum tags the product manager, on [the board](../.claude/skills/project-board/SKILL.md). The other layers bring it their questions.
 
 ## The ticket of a business requirement
 
@@ -69,6 +90,9 @@ Not completed
 Not completed
 
 ## 8. Validation
+Not completed
+
+## Technical challenges
 Not completed
 
 **Done when**

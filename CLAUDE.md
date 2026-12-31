@@ -45,5 +45,5 @@ branch, commit, push it and open a pull request. Do all of it without asking aga
 
 ## Agents
 
-The agents in `.claude/agents/` work in layers, described in `docs/agent-workflow.md`. Scrum & Agile turns a business requirement into technical challenges, and the
-product manager chooses which one is planned. Only that layer tags the product manager on GitHub; the others report to it.
+The agents in `.claude/agents/` work in layers, described in `docs/agent-workflow.md`. In the first one, Agile turns a business requirement into technical
+challenges and Scrum manages the project; the product manager chooses which challenge is planned. Only Scrum tags the product manager on GitHub; the others report to it.

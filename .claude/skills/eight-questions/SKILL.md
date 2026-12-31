@@ -19,9 +19,10 @@ Answer them in order. Each answer rests on those before it; when a later one pro
 | **8. Validation** | How will we know that it works? | It is a test, a measurement or a trial that could fail |
 
 - A question starts as `Not completed`. It stays so until it is answered, followed by what is missing: `Not completed: <the precise question>`. Never fill it with
-  a guess or a general sentence. When only a part is missing, put that line first, then what is known.
+  a guess or a general sentence. When only a part is missing, put that line first, then what is known; use a
+  list for several.
 - A choice that follows from the facts and is easy to change later does not need a question: write it as `Proposed: <choice>, because <reason>`. When it changes what
-  users get, what it costs or a risk for patients, it is a question.
+  users get, what it costs or a risk for patients, it is a question, even if it is easy to change.
 - A need that nobody confirmed is an assumption: say so in question 1, and how it can be confirmed.
 - Before saying that an answer is missing, look in the code, in `docs/` and in the tickets, open and closed.
 - Write plainly and briefly. One line can be a complete answer.
