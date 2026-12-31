@@ -24,7 +24,7 @@ temporary folder.
 
 - **Never tag the product manager** or ask them directly on GitHub: only Scrum does. No `@` before a name in a report.
 - **sent back**: say what is wrong, where, and which agent must take it again.
-- The repository is public: no name of a patient or a hospital, no secret, and no security weakness that installed versions still have. Tell the user about
+- Write as if anyone could read the ticket, as the repository can be public: no name of a patient or a hospital, no secret, and no security weakness that installed versions still have. Tell the user about
   those in Claude Code.
 
 ## Find the reports that wait

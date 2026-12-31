@@ -2,6 +2,14 @@
 
 [Claude Code agents](https://code.claude.com/docs/en/sub-agents) that take a business requirement to a delivered version. The product manager decides at each gate.
 
+## The product goal
+
+**The first pilot hospital uses TALA Health safely.**
+
+Set by the product manager on 31 December 2026; only they change it. The work is ordered by what brings this goal closer.
+
+## The layers
+
 ```mermaid
 flowchart TD
     BR[Business requirement] --> SCRUM
@@ -36,6 +44,7 @@ In Claude Code, in a session started after the agents were last changed:
 
 - "Ask the scrum agent to start on this requirement: ..."
 - "Ask the scrum agent what is waiting for me."
+- "Ask the scrum agent to prepare the next sprint", or "... to review this sprint".
 
 Start with `scrum`: it calls `agile` and the others.
 
@@ -52,6 +61,26 @@ Start with `scrum`: it calls `agile` and the others.
 
 Agile knows why the work is done; Scrum knows where it is. Neither corrects the other's work: they send it back. If they still disagree after two returns, the
 product manager gets both views.
+
+## Sprints
+
+A sprint lasts one or two weeks and has one goal, which is a step towards the product goal. On GitHub it is a milestone: "Sprint 1", with its goal, its last day and
+its tickets.
+
+1. **Prepare**: Scrum proposes a goal and a few tickets. The product manager chooses them, and the length.
+2. **Work**: at most **two tasks at the same time**, counting the cards in "In progress" and "In review". A ticket and its subtasks count as one. Something new waits for the
+   next sprint, unless a patient, their data or a hospital's work is at risk.
+3. **Review**: Scrum shows what works now and how to see it, then what was not finished and why. What is not finished goes back to the backlog, to be chosen again.
+
+## How much study
+
+Every requirement goes through the eight questions, in one of two ways. In doubt, the full one.
+
+| | Full | Brief |
+|---|---|---|
+| **For** | Anything that touches a patient, their data, the model or its results, an update or data at a hospital, a licence, or something given outside the team | The rest: a wording, a page of documentation, a small defect without these effects |
+| **Agile** | Each question answered with its sources | One line for each question; one challenge can be enough |
+| **Scrum** | Opens the sources, and sends back what does not hold | Checks that it is really a brief one, and that the result can be checked |
 
 ## How the layers work together
 

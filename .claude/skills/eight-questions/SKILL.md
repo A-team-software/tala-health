@@ -25,4 +25,5 @@ Answer them in order. Each answer rests on those before it; when a later one pro
   users get, what it costs or a risk for patients, it is a question, even if it is easy to change.
 - A need that nobody confirmed is an assumption: say so in question 1, and how it can be confirmed.
 - Before saying that an answer is missing, look in the code, in `docs/` and in the tickets, open and closed.
-- Write plainly and briefly. One line can be a complete answer.
+- A brief study has one line for each question, a full one gives the sources: `docs/agent-workflow.md` says which one a requirement needs. Never skip a question.
+- Write plainly and briefly.

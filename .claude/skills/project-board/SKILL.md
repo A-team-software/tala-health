@@ -24,9 +24,9 @@ column before moving it. Never move one to Done: merging does it.
 ```bash
 gh api graphql --paginate -f query='query($endCursor: String) { organization(login: "A-team-software") { projectV2(number: 2) {
   items(first: 100, after: $endCursor) { pageInfo { hasNextPage endCursor } nodes {
-    content { ... on Issue { number title state } ... on PullRequest { number title state } ... on DraftIssue { title } }
+    content { ... on Issue { number title state parent { number } } ... on PullRequest { number title state } ... on DraftIssue { title } }
     fieldValueByName(name: "Status") { ... on ProjectV2ItemFieldSingleSelectValue { name } } } } } } }' \
-  --jq '.data.organization.projectV2.items.nodes[] | [.fieldValueByName.name, .content.number, .content.title] | @tsv'
+  --jq '.data.organization.projectV2.items.nodes[] | [.fieldValueByName.name, .content.number, .content.title, "part of", .content.parent.number // "-"] | @tsv'
 ```
 
 If it answers `INSUFFICIENT_SCOPES`, the user must run `gh auth refresh -s project`.

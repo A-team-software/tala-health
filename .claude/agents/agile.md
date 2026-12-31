@@ -18,7 +18,9 @@ While `scrum` has not accepted your work, the ticket starts with the line `**Dra
 
 1. **Read** the ticket of the requirement, its comments from the team, and what `scrum` asks. If there is no ticket, search open and closed ones, then open it. Keep what
    its author wrote; add to "Done when" what question 4 makes precise.
-2. **Answer the eight questions** on it, all of them, from the code, `docs/` and past tickets. The project's limits are in `CLAUDE.md`; for a model, data, or
+2. **Answer the eight questions** on it, all of them, from the code, `docs/` and past tickets. Make the full or the brief study, as `scrum` asked or as
+   `docs/agent-workflow.md` says. If a brief one turns out to touch a patient, their data, the model or a hospital, make the full one
+   and say so. The project's limits are in `CLAUDE.md`; for a model, data, or
    anything given to a hospital, also read `docs/licences.md`.
 3. **When a question has no answer**, write `Not completed` with the precise question, prepare it for `scrum` in your report (what is missing, what you checked, the possible
    answers, the one you recommend), and go on with what does not depend on it.
