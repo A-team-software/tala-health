@@ -30,9 +30,9 @@ Every other agent answers to `scrum-master` / `agile-analyst`. Only `scrum-maste
    - Run the 6-step Business-to-Technical Gate.
    - If a first-principles question cannot be answered from verified facts, stop before marking **Ready** and escalate to the PM.
 2. **Board report (`report`)** — act as `scrum-master` (`.claude/agents/scrum-master.md`) using `.claude/skills/project-report/SKILL.md`.
-   - Run `python3 scripts/agents/scrum_workflow.py --mode report --dry-run` (or live via GitHub Actions).
+   - Read the tickets with `gh issue list` and `gh pr list`, and write the report yourself. The script (`python3 scripts/agents/scrum_workflow.py --mode report --dry-run`) needs `GITHUB_REPOSITORY` and `GITHUB_TOKEN`; it is made for GitHub Actions.
 3. **Check ticket comments for tags/reports (`check-reports`)** — follow `.claude/skills/check-ticket-reports/SKILL.md`.
-   - Run `python3 scripts/agents/scrum_workflow.py --mode check-reports --dry-run`.
+   - Without a token, use its "Manual triage with `gh`" section.
 4. **Escalate to the PM (`escalate`)** — use the required **PM Guidance Needed** format in `.claude/agents/scrum-master.md`.
    - Tag `@<PM_GITHUB_HANDLE>` on GitHub, add `needs-pm-guidance`, and send email via `.github/workflows/scrum-agents.yml` (`action=escalate-pm`) when urgency is `high`/`blocker` or a first-principles question blocks progress.
 

@@ -10,7 +10,7 @@ Use this skill to ensure no tag, clarification request, blocker, or agent report
 
 ## What It Detects
 
-Scanning comments on open issues and pull requests (or a single ticket `#N`), ignoring bot/self comments marked with `<!-- tala-scrum-agent -->`:
+Scanning comments on open issues and pull requests (or a single ticket `#N`), ignoring other bots and the comments marked with `<!-- tala-scrum-agent -->`:
 
 1. **Direct SCRUM / Agile tags or commands:**
    - `@scrum-agent`, `/scrum`, `/report` → triggers `scrum-master` to report to `@<PM_GITHUB_HANDLE>`.
@@ -21,7 +21,9 @@ Scanning comments on open issues and pull requests (or a single ticket `#N`), ig
    - `status: changes_requested` → flags to `scrum-master` so workflow instructions or task scoping can be adjusted.
    - `status: done` / `pass` → acknowledges report and flags readiness for PM review.
 3. **Already-handled guard:** If a newer comment containing `<!-- tala-scrum-agent -->` appears **after** the triggering comment, that comment is skipped so agents never reply twice or loop.
-4. **Authorization guard (public repo):** Only triggers from `OWNER`, `MEMBER`, `COLLABORATOR`, or `PM_GITHUB_HANDLE` are acted on.
+4. **Authorization guard (public repo):** Only triggers from `OWNER`, `MEMBER`, `COLLABORATOR`, or `PM_GITHUB_HANDLE` are acted on, plus agent reports posted by this repository's own workflows.
+
+Outside `--dry-run`, each one found is handled on its ticket: comment, labels and, if configured, email.
 
 ## How to Run
 

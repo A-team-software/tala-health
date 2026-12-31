@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import datetime as dt
+import re
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 AGENTS_SCRIPTS_DIR = Path(__file__).resolve().parents[1]
 REPO_ROOT = AGENTS_SCRIPTS_DIR.parents[1]
@@ -182,6 +184,74 @@ class CommentScannerTests(unittest.TestCase):
         self.assertIn("#42", summary)
 
 
+class CooperationTests(unittest.TestCase):
+    """Reports of the other agents, which GitHub does not announce when a workflow posts them."""
+
+    cfg = sw.Config(repo="team/repo", github_token="t", pm_handle="pm")
+
+    def comment(self, body: str, login: str = sw.WORKFLOW_BOT, kind: str = "Bot") -> dict:
+        return {"id": 1, "body": body, "author_association": "NONE", "user": {"login": login, "type": kind}}
+
+    report = (
+        "### Agent Report — `coding`\n- **Status:** `done`\n- **Summary:** Built.\n- **Next:** `code-review`\n"
+    )
+
+    def test_accepts_reports_from_own_workflows_only(self) -> None:
+        def found(comment: dict) -> int:
+            return len(sw.scan_ticket_comments(5, [comment], self.cfg))
+
+        self.assertEqual(found(self.comment(self.report)), 1)
+        self.assertEqual(found(self.comment(self.report, login="other-app[bot]")), 0)
+        self.assertEqual(found(self.comment(self.report, login="stranger", kind="User")), 0)
+        self.assertEqual(found(self.comment("/escalate")), 0)
+        self.assertEqual(found(self.comment(sw.AGENT_MARKER + self.report)), 0)
+
+    def check(self, comments: list[dict]) -> tuple[int, list[str]]:
+        posted: list[str] = []
+        with (
+            mock.patch.object(sw, "fetch_issue_comments", return_value=comments),
+            mock.patch.object(sw, "fetch_issue", return_value={"number": 5, "title": "T"}),
+            mock.patch.object(sw, "ensure_and_add_labels"),
+            mock.patch.object(sw, "post_comment", side_effect=lambda cfg, number, body: posted.append(body)),
+        ):
+            return sw.run_check_reports(self.cfg, 5), posted
+
+    def test_check_reports_answers_each_report_once(self) -> None:
+        code, posted = self.check([self.comment(self.report), self.comment(self.report)])
+        self.assertEqual(code, 0)
+        self.assertEqual(len(posted), 1)
+        self.assertIn("Proposed next agent: `code-review`", posted[0])
+        self.assertEqual(self.check([self.comment(self.report), self.comment(posted[0])])[1], [])
+
+    def test_check_reports_command_does_not_call_itself(self) -> None:
+        payload = self.comment("/check-reports", login="pm", kind="User")
+        self.assertEqual(self.check([payload]), (0, []))
+
+    def test_local_run_without_token_does_not_report_an_empty_board(self) -> None:
+        with mock.patch.dict(sw.os.environ, {"GITHUB_TOKEN": "", "GITHUB_REPOSITORY": ""}):
+            self.assertEqual(sw.main(["--mode", "report", "--dry-run"]), 2)
+
+    def test_every_other_agent_knows_how_to_report(self) -> None:
+        for path in (REPO_ROOT / ".claude" / "agents").glob("*.md"):
+            if path.stem not in {"scrum-master", "agile-analyst"}:
+                self.assertIn("project-report", path.read_text(encoding="utf-8"), path.name)
+
+
+class ModelAnswerTests(unittest.TestCase):
+    def answer(self, stop_reason: str) -> str | None:
+        response = mock.MagicMock()
+        response.__enter__.return_value.read.return_value = (
+            '{"stop_reason": "%s", "content": [{"type": "text", "text": "Brief"}]}' % stop_reason
+        ).encode()
+        with mock.patch.object(sw.urllib.request, "urlopen", return_value=response):
+            return sw.call_anthropic(sw.Config(anthropic_api_key="k"), "agile-analyst", "x")
+
+    def test_incomplete_answer_is_not_posted(self) -> None:
+        self.assertIn("Brief", self.answer("end_turn") or "")
+        self.assertIsNone(self.answer("max_tokens"))
+        self.assertIsNone(self.answer("refusal"))
+
+
 class BoardAndEmailTests(unittest.TestCase):
     def test_gate_detection_and_decomposition_fallback(self) -> None:
         cfg = sw.Config(pm_handle="ANORAK-MATTFLY")
@@ -247,6 +317,14 @@ class BoardAndEmailTests(unittest.TestCase):
 
 
 class RepoContractTests(unittest.TestCase):
+    def test_workflow_uses_only_triggers_that_github_actions_accepts(self) -> None:
+        # One unknown trigger and GitHub refuses the whole file.
+        text = (REPO_ROOT / ".github" / "workflows" / "scrum-agents.yml").read_text(encoding="utf-8")
+        block = re.search(r"^on:\n(.*?)^\S", text, re.MULTILINE | re.DOTALL)
+        assert block
+        triggers = set(re.findall(r"^  (\w+):", block.group(1), re.MULTILINE))
+        self.assertEqual(triggers, {"issues", "issue_comment", "pull_request", "schedule", "workflow_dispatch"})
+
     def test_agent_and_skill_files_have_frontmatter_and_first_principles(self) -> None:
         for agent_file in ("scrum-master.md", "agile-analyst.md"):
             text = (REPO_ROOT / ".claude" / "agents" / agent_file).read_text(encoding="utf-8")

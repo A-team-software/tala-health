@@ -65,7 +65,24 @@ Use the **PM Guidance Needed** format from [`.claude/agents/scrum-master.md`](..
 - **Summary:** <1–3 concise lines>
 - **Verified Facts / Checks:** <commands, results, or file links>
 - **First-Principles Questions (if `needs_clarification`):** <exact question, why it matters, options, what is blocked>
+- **Next:** `<agent that should continue>` (only when `done` or `pass`)
 - **Report To:** @scrum-agent
+```
+
+### 4. Handoff (`scrum-master` → another agent)
+
+Only for a slice that the PM said is **Ready**. The agent has not seen the conversation: everything it needs is here or linked.
+
+```markdown
+<!-- tala-scrum-agent -->
+### Handoff — `<agent-name>`
+
+- **Slice:** <title and issue>
+- **Goal:** <the outcome, one sentence>
+- **Acceptance criteria:** <Given / When / Then, or a link to them>
+- **Start from:** <files, docs, pull request, report of the previous agent>
+- **Limits:** <out of scope, hard gates that apply>
+- **Decisions of the PM:** <links to the answers>
 ```
 
 ## Posting

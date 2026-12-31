@@ -6,9 +6,10 @@ without extra dependencies.
 
 Handles:
 - Routing GitHub events (mentions, slash commands, labels, structured agent
-  reports, scheduled digests, manual dispatch, and org Projects v2 item events).
+  reports, scheduled digests, and manual dispatch).
 - Checking ticket/PR comment sections (`check-reports`) for unhandled tags or
-  reports from other agents so SCRUM & Agile agents get triggered.
+  reports from other agents, and handling each one. This is how a report posted
+  by another workflow is picked up: GitHub starts no run for its comments.
 - Bot-loop prevention (`<!-- tala-scrum-agent -->`) and public-repo
   collaborator authorization guards.
 - Reading repo issues/PRs and (optionally) GitHub Projects v2 via GraphQL.
@@ -39,11 +40,13 @@ from typing import Any
 AGENT_MARKER = "<!-- tala-scrum-agent -->"
 DEFAULT_PM_HANDLE = "ANORAK-MATTFLY"
 DEFAULT_STALE_DAYS = 7
-DEFAULT_ANTHROPIC_MODEL = "claude-sonnet-4-20250514"
+DEFAULT_ANTHROPIC_MODEL = "claude-opus-5-6"
 REPO_ROOT = Path(__file__).resolve().parents[2]
 AGENTS_DIR = REPO_ROOT / ".claude" / "agents"
 
 TRUSTED_ASSOCIATIONS = {"OWNER", "MEMBER", "COLLABORATOR"}
+# Comments made with the GITHUB_TOKEN of this repository's own workflows.
+WORKFLOW_BOT = "github-actions[bot]"
 
 WORKFLOW_LABELS: dict[str, tuple[str, str]] = {
     "agent:scrum": ("1d76db", "Handled by the SCRUM Master agent"),
@@ -283,9 +286,11 @@ def parse_agent_report(body: str) -> dict[str, str] | None:
     questions_match = re.search(
         r"-\s+\*\*First-Principles Questions[^*]*:\*\*\s*(.+)", body, re.IGNORECASE
     )
+    next_match = re.search(r"-\s+\*\*Next:\*\*\s+`?([a-z0-9-]+)`?", body, re.IGNORECASE)
     return {
         "agent": agent_name,
         "status": status,
+        "next": next_match.group(1).lower() if next_match else "",
         "summary": summary_match.group(1).strip() if summary_match else "",
         "questions": questions_match.group(1).strip() if questions_match else "",
     }
@@ -388,12 +393,16 @@ def scan_ticket_comments(
     for comment in comments[last_agent_idx + 1 :]:
         body = str(comment.get("body") or "")
         user = comment.get("user") or {}
-        if _is_bot_or_self(user, body):
-            continue
-        assoc = str(comment.get("author_association") or "")
         login = str(user.get("login") or "")
-        if not _is_authorized_actor(assoc, login, cfg):
-            continue
+        if login.lower() == WORKFLOW_BOT:
+            # Another agent of this repository. Only its reports count, never its commands.
+            if AGENT_MARKER in body or not parse_agent_report(body):
+                continue
+        else:
+            if _is_bot_or_self(user, body):
+                continue
+            if not _is_authorized_actor(str(comment.get("author_association") or ""), login, cfg):
+                continue
         decision = _classify_comment(body, issue_number)
         if decision.action != "ignore":
             pending.append(
@@ -402,6 +411,7 @@ def scan_ticket_comments(
                     "comment_id": comment.get("id"),
                     "author": login,
                     "url": comment.get("html_url") or "",
+                    "body": body,
                     "decision": decision,
                 }
             )
@@ -440,19 +450,6 @@ def route_event(event_name: str, payload: dict[str, Any], cfg: Config) -> RouteD
             urgency=urgency,
             tags_pm=tags_pm,
             labels_to_add=labels,
-        )
-
-    if event_name == "projects_v2_item":
-        item = payload.get("projects_v2_item") or {}
-        item_action = str(payload.get("action") or "")
-        if item_action in {"deleted", "archived"}:
-            return RouteDecision(action="ignore", reason=f"Ignoring project item {item_action}")
-        return RouteDecision(
-            action="project-sync",
-            agent="scrum-master",
-            reason=f"GitHub Project item {item_action} (node {item.get('node_id', 'unknown')})",
-            urgency="normal",
-            tags_pm=False,
         )
 
     if event_name == "issue_comment":
@@ -811,6 +808,8 @@ def render_report_ack(decision: RouteDecision, cfg: Config, body: str) -> str:
         next_step = f"@{cfg.pm_handle} — `{source}` reported `{status}`. Ready for your review or decision."
     else:
         next_step = f"`scrum-master` logged `{source}` status `{status}` and is tracking the next handoff."
+    if parsed.get("next"):
+        next_step += f" Proposed next agent: `{parsed['next']}`."
     return "\n".join(
         [
             AGENT_MARKER,
@@ -856,7 +855,7 @@ def call_anthropic(cfg: Config, agent_name: str, user_prompt: str) -> str | None
         return None
     payload = {
         "model": cfg.anthropic_model,
-        "max_tokens": 1400,
+        "max_tokens": 16000,  # includes the model's thinking
         "system": _load_agent_system_prompt(agent_name),
         "messages": [{"role": "user", "content": user_prompt}],
     }
@@ -871,8 +870,11 @@ def call_anthropic(cfg: Config, agent_name: str, user_prompt: str) -> str | None
         },
     )
     try:
-        with urllib.request.urlopen(req, timeout=45) as resp:
+        with urllib.request.urlopen(req, timeout=300) as resp:
             data = json.loads(resp.read().decode("utf-8"))
+        if data.get("stop_reason") != "end_turn":
+            print(f"[warn] Incomplete answer ({data.get('stop_reason')}), using deterministic fallback", file=sys.stderr)
+            return None
         blocks = data.get("content") or []
         text = "\n".join(b.get("text", "") for b in blocks if b.get("type") == "text").strip()
         if text:
@@ -923,7 +925,14 @@ def fetch_issue_comments(cfg: Config, issue_number: int) -> list[dict[str, Any]]
     if not cfg.repo or not cfg.github_token:
         return []
     url = f"https://api.github.com/repos/{cfg.repo}/issues/{issue_number}/comments?per_page=100"
-    return _github_request("GET", url, cfg.github_token) or []
+    comments: list[dict[str, Any]] = []
+    page = 1
+    while True:  # oldest first: the comments to handle are on the last page
+        batch = _github_request("GET", f"{url}&page={page}", cfg.github_token) or []
+        comments.extend(batch)
+        if len(batch) < 100:
+            return comments
+        page += 1
 
 
 def fetch_project_v2_items(cfg: Config) -> tuple[list[dict[str, Any]], str]:
@@ -1089,6 +1098,7 @@ def _write_step_summary(markdown: str) -> None:
 
 
 def run_check_reports(cfg: Config, issue_number: int | None = None) -> int:
+    """Find the unhandled tags and reports, then handle each one on its ticket."""
     targets: list[int]
     if issue_number is not None:
         targets = [issue_number]
@@ -1099,12 +1109,22 @@ def run_check_reports(cfg: Config, issue_number: int | None = None) -> int:
     pending: list[dict[str, Any]] = []
     for num in targets:
         comments = fetch_issue_comments(cfg, num)
-        pending.extend(scan_ticket_comments(num, comments, cfg))
+        found = [e for e in scan_ticket_comments(num, comments, cfg) if e["decision"].action != "check-reports"]
+        # Asked twice for the same thing: answer once, to the latest.
+        latest = {(e["decision"].action, e["decision"].source_agent): e for e in found}
+        pending.extend(latest.values())
 
     summary_md = render_check_reports_summary(pending, cfg)
     print(summary_md)
     _write_step_summary(summary_md)
-    return 0
+    failures = 0
+    for entry in pending:
+        try:
+            run_decision(entry["decision"], cfg, fetch_issue(cfg, entry["issue_number"]), entry["body"])
+        except urllib.error.URLError as exc:  # one ticket must not stop the others
+            failures += 1
+            print(f"[error] #{entry['issue_number']} was not handled: {exc}", file=sys.stderr)
+    return 1 if failures else 0
 
 
 def run_event(event_name: str, payload: dict[str, Any], cfg: Config) -> int:
@@ -1122,6 +1142,12 @@ def run_event(event_name: str, payload: dict[str, Any], cfg: Config) -> int:
     if decision.issue_number and not issue:
         issue = fetch_issue(cfg, decision.issue_number)
 
+    # The weekday run also picks up what no event announced.
+    checked = run_check_reports(cfg) if event_name == "schedule" else 0
+    return run_decision(decision, cfg, issue, comment_body) or checked
+
+
+def run_decision(decision: RouteDecision, cfg: Config, issue: dict[str, Any] | None, comment_body: str) -> int:
     email_sent = False
     email_note = "not required"
 
@@ -1215,6 +1241,10 @@ def main(argv: list[str] | None = None) -> int:
 
     cfg = Config.from_env(dry_run=args.dry_run)
     if args.mode:
+        if not (cfg.repo and cfg.github_token):
+            # Going on would report an empty board as if it were true.
+            print("Set GITHUB_REPOSITORY and GITHUB_TOKEN, or read the tickets with `gh`.", file=sys.stderr)
+            return 2
         event_name = "workflow_dispatch"
         payload = {
             "inputs": {
