@@ -219,13 +219,16 @@ Under "Plan":
 ```markdown
 **Part of:** #<challenge>
 **Plan:** Plan <number> of #<challenge>, steps <numbers>
-**After:** the subtasks or decisions it waits for
+**After:** nothing | #<subtask> merged | #<subtask> finished | `<line>` on #<ticket>
 
 What it does, in one or two sentences.
 
 **Done when**
 - [ ] A result that can be checked
 ```
+
+"After" uses only these four forms, one for each condition, so that `coder` can check them. `merged` needs a pull request with `Closes #<subtask>` in its description; `finished` is for a subtask that may have none;
+the last one waits for a line written on a ticket, such as a decision or a result.
 
 ## The work on a subtask
 

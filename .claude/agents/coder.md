@@ -36,10 +36,14 @@ All of this must be true:
   ```
 - the challenge has a "Chosen" line, and its plan has no "Draft" line;
 - the last "Approved" or "Refused" line that names the present plan is "Approved", and the subtask names that same number;
-- what is under "After" is finished. For another subtask, its pull request is merged into `master`;
+- each condition under "After" is met. "Nothing" always is. There are three other forms, and anything else is `blocked`:
+  - `#<subtask> merged`: its ticket is closed, and `gh issue view <subtask> --json closedByPullRequestsReferences` names a pull request that is merged into `master`;
+  - `#<subtask> finished`, for one that may have no pull request: its ticket is closed as completed;
+  - `<line>` on `#<ticket>`, for a result or a decision: that line stands alone, not quoted in a sentence, in the text of the ticket or in a comment of the team. If several start with
+    the same bold words, the last one counts;
 - the subtask changes no model and no migration: that waits for #96.
 
-Then compare the plan with the code of today. The plan names the commit it was made from:
+Then compare the plan with the code of today. The plan names the commit it was made from. If `git fetch` fails, report `blocked`: an old copy would hide a change.
 
 ```bash
 git fetch -q origin && git diff --stat <commit of the plan> origin/master -- <files of the steps>
@@ -81,10 +85,19 @@ missing, the check is "not run".
 ## Commit, test, build
 
 1. Read `git diff`, then add the files by name, never `git add -A`. Read `git diff --cached`: no patient image, weight, account, secret or unrelated change. Commit as the `pr` skill says. **Do not push.**
-2. On that commit, with nothing uncommitted, run **every** row of the `check` skill that applies, with its builds. Give `make test` a limit of 10 minutes, as it takes more than 5. Independent checks can run at the same time.
+2. On that commit, with nothing uncommitted, run **every** row of the `check` skill that applies, with its builds. Independent checks can run at the same time.
 3. Write down for each one: passed, failed or not run. A command that ended well but skipped its tests is "not run".
 4. A failure that you caused is corrected in a new commit, and all the checks run again: a result for another commit proves nothing. One that `master` has too is reported and left.
 5. Read the change once more, as someone who wants to refuse it: each "Done when", each rule, an empty or wrong input, no connection, an older version at a hospital.
+
+**A long command**, such as `make test` (more than 5 minutes), can be moved to the background before its end. Start it there at once (`run_in_background`), with two new files in a temporary folder:
+
+```bash
+cd <full path of your folder> && <command> > <log> 2>&1; echo $? > <exit>
+```
+
+Wait with commands of less than 2 minutes that look for the second file. Until it exists: no second copy, no file changed, no report, and do not end, as that stops the command. The result is the number in that
+file, with the end of the log, never the notification, which can say 0 after a failure. Without a number after one hour, or if the command ended without one, the check is "not run", with the reason.
 
 ## Report
 
@@ -93,7 +106,7 @@ One comment on the subtask, in the form given under "The work on a subtask" in `
 ## Correct after a review
 
 In the same folder, in new commits: never amend or rebase. Correct each remark, or say why the code is right, with a source. Look for the same fault elsewhere in your change. Then commit, test, build and report
-again. If `master` now conflicts with the branch, merge `origin/master` into it: this too is a new commit to review.
+again. If `master` now conflicts with the branch, `git fetch origin`, then merge `origin/master` into it: this too is a new commit to review.
 
 ## Open the pull request
 

@@ -33,7 +33,7 @@ The commit exists, was checked, and `reviewer` passed it. Nothing else may be pu
    passed=<full number in the report of reviewer>
    [ "$(git rev-parse HEAD)" = "$passed" ] && [ -z "$(git status --porcelain)" ] && echo same
    ```
-2. **Push only that commit**: `git push origin "${passed}:refs/heads/<branch>"`.
+2. **Push only that commit**: `git push origin "${passed}:refs/heads/<branch>"`. Keep the braces: without them, zsh changes the name.
 3. **Open it**: `gh pr create --base master --head <branch> --title "<what it does>" --body-file <file>`. The description follows DEP-2, 5, 7 and 8 (`.claude/rules/deployment.md`), links to the review, and ends with
    `Closes #<subtask>`. Add `--draft` if the change touches the model or its packaging, and `make test-model` or `make server-bundle` did not run.
 4. **Read back**: `gh pr view <branch> --json headRefOid --jq .headRefOid` is the commit that passed.
