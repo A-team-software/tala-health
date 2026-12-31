@@ -43,6 +43,11 @@ branch, commit, push it and open a pull request. Do all of it without asking aga
 - Mammo-CLIP is licensed for non-commercial use. Read `docs/licences.md` before adding a model or a dataset, or giving
   anything to someone outside the project.
 
+## Rules of each part
+
+`.claude/rules/` has the rules for the database, Redis, the backend API, UI/UX, CI/CD and deployment. They load by themselves when a file they concern is read, **but not for a file in another
+worktree**: read them there yourself, from the table in `docs/agent-workflow.md`. A change that breaks one is not ready.
+
 ## Agents
 
 The agents in `.claude/agents/` work in layers, described in `docs/agent-workflow.md`. In the first one, Agile turns a business requirement into technical
