@@ -15,7 +15,7 @@ de-identified DICOM files of a hospital: see site_data.py.
 A good result here is not a clinical validation: it says that the new layer ranks these patients better. It must then be
 tried on other patients of the same hospital, whose diagnosis is found without it.
 
-Licence: a layer trained on Mammo-CLIP's features inherits CC BY-NC-SA 4.0 (docs/licences.md).
+Licence: a layer trained on Mammo-CLIP's features inherits CC BY-NC-SA 4.0 (docs/legal/licences.md).
 """
 
 from __future__ import annotations

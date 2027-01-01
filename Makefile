@@ -13,7 +13,7 @@ help:  ## List tasks
 hooks:  ## Install the git hook that refuses a push to master (changes go through a pull request)
 	install -m 755 .githooks/pre-push "$$(git rev-parse --git-path hooks)/pre-push"
 
-setup: hooks  ## Fetch third-party code and create the backend environment (weights: see docs/setup.md)
+setup: hooks  ## Fetch third-party code and create the backend environment (weights: see docs/development/setup.md)
 	./scripts/fetch_third_party.sh
 	cd backend && uv sync --extra research
 

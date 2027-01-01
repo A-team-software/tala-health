@@ -11,7 +11,7 @@ When a new version does not work at a hospital. Try first to restart the compute
 | v1.2.0 | v1.1.0 | Works directly: nothing is lost (steps 1 to 3) |
 | v1.1.0 | v1.0.0 | **Not possible with the data**: v1.0.0 cannot read it, and v1.1.0 made no copy. The accounts must be created again |
 
-For each release, the [history](releasing.md#history) says whether the previous version can read its data. If it cannot, do step 4 too.
+For each release, the [history](../development/releasing.md#history) says whether the previous version can read its data. If it cannot, do step 4 too.
 
 ## The hospital server
 
@@ -31,7 +31,7 @@ The computers can stay on the new version, unless the app asks to update one of 
 2. Install the previous version over the new one.
 3. Open the app and sign in. If it works, it is done.
 4. Only if the previous version cannot read the data: close the app, and open its data folder
-   ([where it is](../client/README.md#on-a-hospitals-computer)). Rename `tala.sqlite3` to `tala-nouveau.sqlite3`. Copy the file of
+   ([where it is](../../client/README.md#on-a-hospitals-computer)). Rename `tala.sqlite3` to `tala-nouveau.sqlite3`. Copy the file of
    `backups` whose name starts with `tala-` and ends with `-avant-mise-a-jour.sqlite3`, the most recent one, next to it, and name it
    `tala.sqlite3`. Open the app.
 

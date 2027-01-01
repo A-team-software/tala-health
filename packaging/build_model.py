@@ -7,7 +7,7 @@
         --patients "patientes de Goma" --african
 
 The first one is inside the full installers, for computers that have none. The zip file is for hospitals that already
-have one: sign_release.py signs it, after its evaluation was approved (docs/updates.md). Its version is in
+have one: sign_release.py signs it, after its evaluation was approved (docs/hospitals/updates.md). Its version is in
 backend/config/models/VERSION: raise it with each change of the weights or of the card.
 """
 from __future__ import annotations
@@ -37,7 +37,7 @@ def build(target: Path, version: str, head: Path | None = None, card: Path = CON
     for task in ("cancer", "mass", "calcification"):
         found = list((weights / task).glob("*.pth"))
         if len(found) != 1:
-            raise SystemExit(f"Expected one .pth in {weights / task}, found {len(found)}. See docs/setup.md.")
+            raise SystemExit(f"Expected one .pth in {weights / task}, found {len(found)}. See docs/development/setup.md.")
         files[f"weights/{task}/{found[0].name}"] = found[0]
     licence = REPO / "third_party/Mammo-CLIP/LICENSE.txt"
     files["LICENSE.txt"] = licence

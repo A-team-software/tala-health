@@ -10,7 +10,7 @@ TALA team: signs ──▶ TALA Central: announces ──▶ hospital server: do
 
 **The signature.** Each release comes with a small file, `tala-1.2.0.talaupdate`, signed with a key that only the team has. It holds
 the fingerprint of each installer. Every computer checks it again: neither TALA Central, nor the hospital server, nor a USB stick is
-trusted. This is not Windows' own signature ([releasing.md](releasing.md)): Windows still shows its warning.
+trusted. This is not Windows' own signature ([releasing.md](../development/releasing.md)): Windows still shows its warning.
 
 **The app and the model have separate versions.** The model takes half of the app's installer, and changes rarely. It lives in the data
 folder of each computer, so replacing the app leaves it there. A new one has its own signed file (`tala-model-1.1.0.talaupdate`), and
@@ -35,7 +35,7 @@ uv run python ../packaging/sign_release.py key ~/tala-update.key
 
 The quickest way is to ask Claude Code to publish the version (`/release`): it does this, and asks before signing.
 
-1. Publish it ([releasing.md](releasing.md)).
+1. Publish it ([releasing.md](../development/releasing.md)).
 2. On the computer that has the key:
    ```bash
    make sign-release VERSION=1.2.0 NOTES="Ce qui change, en français : les hôpitaux le lisent"
@@ -45,20 +45,20 @@ The quickest way is to ask Claude Code to publish the version (`/release`): it d
    `client/assets/release_notes/1.2.0.md`, and refuses to sign without them.
 3. In TALA Central, Versions: announce it, with that file. TALA Central checks that GitHub has the files that were signed. Without
    the file, hospitals only learn that the version exists. **The installers contain Mammo-CLIP**: not before its authors agree
-   ([licences.md](licences.md)).
+   ([licences.md](../legal/licences.md)).
 
 **Without internet**: copy that whole folder to a USB stick instead of 3.
 
 **Where hospitals download from.** The private GitHub release. The hospital server asks TALA Central, which only answers a connected
 hospital, for an announced version. It gives a link made by GitHub that stops working within the hour; after a long cut, the
 server asks for another one and continues. Nothing is public, and nothing is copied. TALA Central needs a key that can read that
-repository: [central/README.md](../central/README.md).
+repository: [central/README.md](../../central/README.md).
 
 ## For a new model
 
 Not with each version of the app: only when the weights, the last layer or the threshold change.
 
-1. **Evaluate it**: `make evaluate`, or `adapt_to_site.py` for a hospital ([research/README.md](../research/README.md)). A person responsible
+1. **Evaluate it**: `make evaluate`, or `adapt_to_site.py` for a hospital ([research/README.md](../../research/README.md)). A person responsible
    for the clinical side must agree to the figures: hospitals decide on them.
 2. **Package it**, with a new number, and publish it as its own GitHub release:
    ```bash

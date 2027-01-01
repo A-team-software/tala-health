@@ -1,4 +1,4 @@
-"""Which package may use which: docs/architecture.md. Without this, they end up all using each other."""
+"""Which package may use which: docs/development/architecture.md. Without this, they end up all using each other."""
 import ast
 import re
 from pathlib import Path

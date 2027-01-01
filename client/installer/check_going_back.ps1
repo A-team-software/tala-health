@@ -1,5 +1,5 @@
 # Update the published app, then go back to it, with accounts made before and after: for GitHub's machines. Needs PowerShell 7.
-# The procedure is in docs/going-back.md.
+# The procedure is in docs/hospitals/going-back.md.
 param([Parameter(Mandatory)][string]$Installer, [Parameter(Mandatory)][string]$Previous)
 $ErrorActionPreference = "Stop"
 $folder = Join-Path $env:RUNNER_TEMP "tala-going-back"

@@ -37,7 +37,7 @@ class UploadFile {
   final List<int> bytes;
 }
 
-/// HTTP client for the TALA server (see docs/architecture.md, "API").
+/// HTTP client for the TALA server (see docs/development/architecture.md, "API").
 class TalaApi {
   TalaApi(this.baseUrl, {http.Client? client}) : _client = client ?? http.Client();
 

@@ -20,7 +20,7 @@ team there. Accounts, exams and the access log exist nowhere else. TALA Central 
 - **DB-2. A migration that a published version contains is never edited, renamed or deleted.** Computers have already run it: add another one.
   *Check:* `git diff --name-only --diff-filter=a <last v* tag> -- 'backend/src/tala/*/migrations/*'` prints nothing.
 - **DB-3. Add now, remove in a later version.** Never rename or remove a table or a column that the last published version uses: it could no longer read the data
-  (`docs/going-back.md`).
+  (`docs/hospitals/going-back.md`).
 - **DB-4. Code that does not know a new column can still write**: the last published version after going back, and the restore of an older backup. Its inserts leave the column out. In every table, even
   one that is not published yet, the column accepts null, or has a default in the
   database itself (`db_default`). Django's `default` is not enough, as the database does not keep it.
@@ -87,4 +87,4 @@ All of these, in this order. The pull request gives the result of each one, or s
 6. The conversion was interrupted, then started again (DB-18).
 7. With a long history (20,000 exams), the time and the disk space of the conversion were measured. A slow computer takes several times longer: more than a few seconds here goes in the pull request.
 8. `make test` passes, with the new tests.
-9. The product manager was told what can be lost, and if going back needs the copy. That answer is for the history in `docs/releasing.md`.
+9. The product manager was told what can be lost, and if going back needs the copy. That answer is for the history in `docs/development/releasing.md`.

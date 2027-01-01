@@ -34,13 +34,13 @@ flowchart TD
 
 | Layer | What it does | Agent |
 |---|---|---|
-| Scrum & Agile | Manages the project, the board and the questions to the product manager | [`scrum`](../.claude/agents/scrum.md) |
-| | Turns requirements into technical challenges | [`agile`](../.claude/agents/agile.md) |
-| Task planner | Plans the chosen task and cuts it into subtasks | [`planner`](../.claude/agents/planner.md) |
-| Coding | Changes the code, tests it and builds it, for one approved subtask | [`coder`](../.claude/agents/coder.md) |
-| Code review | Judges each commit of `coder` before its pull request, with the eight questions | [`reviewer`](../.claude/agents/reviewer.md) |
-| UML | Maps the codebase in class diagrams, keeps every diagram true to the code, and keeps the words shared with the product manager | [`uml`](../.claude/agents/uml.md) |
-| Design patterns | Judges how the parts work together, from the diagrams and the code | [`design-patterns`](../.claude/agents/design-patterns.md) |
+| Scrum & Agile | Manages the project, the board and the questions to the product manager | [`scrum`](../../.claude/agents/scrum.md) |
+| | Turns requirements into technical challenges | [`agile`](../../.claude/agents/agile.md) |
+| Task planner | Plans the chosen task and cuts it into subtasks | [`planner`](../../.claude/agents/planner.md) |
+| Coding | Changes the code, tests it and builds it, for one approved subtask | [`coder`](../../.claude/agents/coder.md) |
+| Code review | Judges each commit of `coder` before its pull request, with the eight questions | [`reviewer`](../../.claude/agents/reviewer.md) |
+| UML | Maps the codebase in class diagrams, keeps every diagram true to the code, and keeps the words shared with the product manager | [`uml`](../../.claude/agents/uml.md) |
+| Design patterns | Judges how the parts work together, from the diagrams and the code | [`design-patterns`](../../.claude/agents/design-patterns.md) |
 | Deployment | Prepares the version | Not yet: #76 |
 
 ## Use it
@@ -93,9 +93,9 @@ Every requirement goes through the eight questions, in one of two ways. In doubt
 
 ## How the layers work together
 
-- Every agent thinks from [the eight questions](../.claude/skills/eight-questions/SKILL.md). What is not known stays `Not completed`.
-- The ticket is their shared memory. Each layer ends with [a report](../.claude/skills/agent-report/SKILL.md) to Scrum.
-- Only Scrum tags the product manager, on [the board](../.claude/skills/project-board/SKILL.md). The other layers bring it their questions.
+- Every agent thinks from [the eight questions](../../.claude/skills/eight-questions/SKILL.md). What is not known stays `Not completed`.
+- The ticket is their shared memory. Each layer ends with [a report](../../.claude/skills/agent-report/SKILL.md) to Scrum.
+- Only Scrum tags the product manager, on [the board](../../.claude/skills/project-board/SKILL.md). The other layers bring it their questions.
 
 ## The rules
 
@@ -103,13 +103,13 @@ What a change must respect, whoever writes it. The one who codes reads them befo
 
 | When the change touches | Read |
 |---|---|
-| Models, migrations, the history of exams, backups, TALA Central's collections | [`database.md`](../.claude/rules/database.md) (DB) |
-| The queue, Redis, the programs that the desktop app starts | [`cache.md`](../.claude/rules/cache.md) (RD) |
-| Python code, TALA Central's API, libraries | [`backend-api.md`](../.claude/rules/backend-api.md) (API) |
-| A screen or a text, in the app or TALA Central | [`ui-ux.md`](../.claude/rules/ui-ux.md) (UI) |
-| Workflows, `Makefile`, `scripts/` | [`ci-cd.md`](../.claude/rules/ci-cd.md) (CI) |
-| A diagram | [`UML_DESIGN_RULES.md`](../.claude/rules/UML_DESIGN_RULES.md), named by its section, as its rules have no number |
-| Anything, before its pull request; installers and versions | [`deployment.md`](../.claude/rules/deployment.md) (DEP) |
+| Models, migrations, the history of exams, backups, TALA Central's collections | [`database.md`](../../.claude/rules/database.md) (DB) |
+| The queue, Redis, the programs that the desktop app starts | [`cache.md`](../../.claude/rules/cache.md) (RD) |
+| Python code, TALA Central's API, libraries | [`backend-api.md`](../../.claude/rules/backend-api.md) (API) |
+| A screen or a text, in the app or TALA Central | [`ui-ux.md`](../../.claude/rules/ui-ux.md) (UI) |
+| Workflows, `Makefile`, `scripts/` | [`ci-cd.md`](../../.claude/rules/ci-cd.md) (CI) |
+| A diagram | [`UML_DESIGN_RULES.md`](../../.claude/rules/UML_DESIGN_RULES.md), named by its section, as its rules have no number |
+| Anything, before its pull request; installers and versions | [`deployment.md`](../../.claude/rules/deployment.md) (DEP) |
 
 - **Each rule has a number**, such as DB-4, except those for diagrams. A remark names it, with the file and the line, and what goes wrong. A number is never given to another rule.
 - **A rule is not optional.** Only the product manager accepts an exception, for one pull request, which says why.
@@ -289,7 +289,7 @@ These are instructions, not a lock: the agents use the product manager's GitHub 
 
 ## The diagrams and the design
 
-The diagrams are in `docs/diagrams/`, in the form of the [`uml-diagrams`](../.claude/skills/uml-diagrams/SKILL.md) skill. The first of them map the codebase: an overview of the packages, and the class diagrams of each one; the others show how it
+The diagrams are in `docs/diagrams/`, in the form of the [`uml-diagrams`](../../.claude/skills/uml-diagrams/SKILL.md) skill. The first of them map the codebase: an overview of the packages, and the class diagrams of each one; the others show how it
 behaves. They show the code of `master` as it is, never what is wanted. Only `uml` changes them, in its own pull
 request: another change that makes one untrue leaves it, and says so.
 

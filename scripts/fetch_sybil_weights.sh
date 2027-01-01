@@ -1,6 +1,6 @@
 #!/bin/bash
 # Download Sybil's five networks and their calibration (696 MB, 750 MB once extracted) into artifacts/weights/sybil.
-# Licence: MIT (docs/licences.md).
+# Licence: MIT (docs/legal/licences.md).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DIR="$ROOT/artifacts/weights/sybil"

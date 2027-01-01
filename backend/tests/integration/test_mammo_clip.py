@@ -11,7 +11,7 @@ pytestmark = pytest.mark.model
 def use_cases():
     settings = Settings.from_env()
     if not settings.mammo_clip_weights.exists() or not (settings.demo_cases_dir / "cases.json").exists():
-        pytest.skip("Model weights or demo cases missing; see docs/setup.md")
+        pytest.skip("Model weights or demo cases missing; see docs/development/setup.md")
     return build_use_cases(settings)
 
 

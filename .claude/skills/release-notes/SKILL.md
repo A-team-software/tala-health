@@ -13,7 +13,7 @@ Three texts, for three readers. Write the ones that were asked for; if it is unc
 | **Release page** | The TALA team | English | The GitHub release |
 | **Notes de version** | A hospital: administrator, clinicians, IT | French, one page | `client/assets/release_notes/X.Y.Z.md`: in the app (Aide > Notes de version) and the hospital server's menu. Signed with the version, administrators read them before allowing it |
 
-The history in `docs/releasing.md` is the technical record, written by the `release` skill. The notes must not contradict it.
+The history in `docs/development/releasing.md` is the technical record, written by the `release` skill. The notes must not contradict it.
 
 ## 1. Find what changed
 
@@ -28,7 +28,7 @@ gh release view vX.Y.Z --json url,assets                              # files an
 ```
 
 Read every pull request, not only its title: limits and untested parts are in the description. Read the version's entry in
-`docs/releasing.md` too, if it is there. For a model: its evaluation, in its `card.json`.
+`docs/development/releasing.md` too, if it is there. For a model: its evaluation, in its `card.json`.
 
 ## 2. Keep what matters to the reader
 
@@ -87,7 +87,7 @@ Not signed, no demo cases, what was not tried on a real computer. Not for hospit
 | File | Size | For |
 
 ## Going back
-Whether the previous version can read the data: link to docs/going-back.md.
+Whether the previous version can read the data: link to docs/hospitals/going-back.md.
 
 ## For the team
 Changes that only developers see, with their pull requests.

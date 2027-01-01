@@ -2,7 +2,7 @@
 
 Breast cancer detection on mammograms for hospitals in the DR Congo: a Django server (`backend/`), a Flutter desktop app
 (`client/`), installers holding both (`packaging/`), TALA Central, the team's server for all hospitals (`central/`, Next.js and MongoDB), and
-model evaluation (`research/`). Design: `docs/architecture.md`.
+model evaluation (`research/`). Design: `docs/development/architecture.md`.
 
 ## Workflow: every change goes through a pull request
 
@@ -41,16 +41,20 @@ branch, commit, push it and open a pull request. Do all of it without asking aga
   `make evaluate` writes. Never edit them by hand or copy them into code.
 - The app's text is in French, for clinicians: plain words, no AI jargon. Shared wording is in `client/lib/core/wording.dart`.
 - Never commit patient images, model weights, account databases or secrets.
-- Mammo-CLIP is licensed for non-commercial use. Read `docs/licences.md` before adding a model or a dataset, or giving
+- Mammo-CLIP is licensed for non-commercial use. Read `docs/legal/licences.md` before adding a model or a dataset, or giving
   anything to someone outside the project.
 
 ## Rules of each part
 
 `.claude/rules/` has the rules for the database, Redis, the backend API, UI/UX, UML diagrams, CI/CD and deployment. They load by themselves when a file they concern is read, **but not for a file in another
-worktree**: read them there yourself, from the table in `docs/agent-workflow.md`. A change that breaks one is not ready.
+worktree**: read them there yourself, from the table in `docs/development/agent-workflow.md`. A change that breaks one is not ready.
+
+## Documents
+
+`docs/README.md` lists the pages and says where a new one goes: `diagrams/`, `development/`, `hospitals/` or `legal/`, by who reads it. Nothing else goes directly in `docs/`.
 
 ## Agents
 
-The agents in `.claude/agents/` work in layers, described in `docs/agent-workflow.md`. In the first one, Agile turns a business requirement into technical
+The agents in `.claude/agents/` work in layers, described in `docs/development/agent-workflow.md`. In the first one, Agile turns a business requirement into technical
 challenges and Scrum manages the project; the product manager chooses which challenge is planned. `coder` carries out the approved subtasks, and `reviewer` judges its commits before
 their pull request. `uml` keeps the diagrams of `docs/diagrams/` true to the code, and only it changes them; `design-patterns` judges how the parts work together. Only Scrum tags the product manager on GitHub; the others report to it.

@@ -1,7 +1,7 @@
 # Build the installers, after the tests pass: the desktop app for Windows and macOS, with the server and its model inside, so
 # a hospital needs nothing else (they have no demo case: not in git); and the hospital server for Windows, optional, which
 # shares accounts between computers and has no model.
-# The model may not be given to anyone outside the project yet: see docs/licences.md.
+# The model may not be given to anyone outside the project yet: see docs/legal/licences.md.
 #   - started by hand (Actions > Installers > Run workflow): Windows, and macOS when asked; downloadable for 30 days
 #   - version tag (git tag v1.2.0 && git push origin v1.2.0): all of them, also attached to a GitHub release
 # Not after each merge: GitHub bills a Windows minute as 2 and a macOS minute as 10, so a full build costs about 100.
@@ -147,7 +147,7 @@ jobs:
         timeout-minutes: 30 # passes in about 10; stopping here keeps the log
         env:
           GH_TOKEN: ${{ github.token }}
-        # Still v1.1.0: this check needs a version whose database is converted, and v1.2.0's is not yet (docs/going-back.md).
+        # Still v1.1.0: this check needs a version whose database is converted, and v1.2.0's is not yet (docs/hospitals/going-back.md).
         run: |
           gh release download v1.1.0 --pattern TALA-Health-Setup.exe --dir published
           if ($LASTEXITCODE -ne 0) { throw "Not downloaded" }

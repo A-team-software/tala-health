@@ -17,7 +17,7 @@ def test_gives_the_published_risks():
     settings = Settings.from_env()
     files = sorted((settings.artifacts_dir / "chest_example").glob("*.dcm"))
     if not chest_is_installed(settings) or not files:
-        pytest.skip("Sybil's weights or example scan missing; see docs/setup.md")
+        pytest.skip("Sybil's weights or example scan missing; see docs/development/setup.md")
     use_case = build_chest(settings)
     report = use_case.execute([(file.name, file.read_bytes()) for file in files])
     assert report.risk.by_year == pytest.approx(PUBLISHED, rel=1e-6)

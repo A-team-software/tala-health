@@ -12,10 +12,10 @@ A git tag `vX.Y.Z` and a GitHub release of the same name, holding five files tha
 | `TALA-Health-Setup.exe` | Windows 10 or 11, 64-bit |
 | `TALA-Health.dmg` | macOS 14 or later, Apple Silicon |
 | `TALA-Health-Update.exe`, `TALA-Health-Update.dmg` | The same without the model, for computers that already have one: half the size. Hospitals' computers choose it by themselves |
-| `TALA-Health-Server-Setup.exe` | Optional [hospital server](hospital-server.md): Windows 10, 11 or Server 2019 and later, 64-bit |
+| `TALA-Health-Server-Setup.exe` | Optional [hospital server](../hospitals/hospital-server.md): Windows 10, 11 or Server 2019 and later, 64-bit |
 
 The first two contain the app, the server and the model. The model has its own versions, and its own releases named `model-vX.Y.Z`:
-[updates.md](updates.md#for-a-new-model). The repository is private, so only people with access to it see
+[updates.md](../hospitals/updates.md#for-a-new-model). The repository is private, so only people with access to it see
 releases.
 
 ## What GitHub does
@@ -34,7 +34,7 @@ build by hand after a risky change, such as new libraries or a change to `packag
 The checks: the automated tests pass; the packaged server analyses a test image, on each system; the installed app starts its
 server, which stops with it; the hospital server installs, restarts, updates and uninstalls (this check also runs in pull
 requests that change its package). The real model's accuracy is not measured there (`make test-model` and
-[research/README.md](../research/README.md), on a computer that has the data).
+[research/README.md](../../research/README.md), on a computer that has the data).
 
 ## Publish a version
 
@@ -54,9 +54,9 @@ requests that change its package). The real model's accuracy is not measured the
 5. **Check** that the release has its five files: `gh release view v1.2.3`.
 6. **Try the Windows installer on a real PC**: install, create an account, analyse a DICOM. GitHub's check uses a clean
    machine, without a hospital's antivirus or old hardware.
-7. **Sign it** with `make sign-release`, and announce it to hospitals if they should get it: [updates.md](updates.md).
+7. **Sign it** with `make sign-release`, and announce it to hospitals if they should get it: [updates.md](../hospitals/updates.md).
 8. **Add it to the [history](#history)**, in a pull request. Say whether the previous version can read its data, and
-   update the version that the workflows go back to: [going-back.md](going-back.md#for-developers).
+   update the version that the workflows go back to: [going-back.md](../hospitals/going-back.md#for-developers).
 
 ## When it fails
 
@@ -71,33 +71,33 @@ requests that change its package). The real model's accuracy is not measured the
 ## Before giving an installer to someone
 
 - **Licence.** The app's contain Mammo-CLIP (non-commercial). Not to a hospital or a client until BatmanLab agrees:
-  [licences.md](licences.md).
+  [licences.md](../legal/licences.md).
 - **Not signed.** Windows SmartScreen shows a warning; macOS blocks the app on other Macs. Needed: a Windows code-signing
   certificate, and an Apple Developer ID with notarisation. `packaging/add_server_to_macos_app.sh` already takes
   `CODESIGN_IDENTITY`; notarisation and the Windows signature remain to be added to the workflow.
 - **No demo cases** in GitHub's installers: their images are not in git. `make client-dmg` builds a macOS one with them.
 
-Installing it, where accounts and logs are, forgotten PINs: [client/README.md](../client/README.md).
+Installing it, where accounts and logs are, forgotten PINs: [client/README.md](../../client/README.md).
 
 ## Updating a hospital's computer
 
-Through TALA Central, the hospital server or a USB stick: [updates.md](updates.md). By hand, install the new version over the old
+Through TALA Central, the hospital server or a USB stick: [updates.md](../hospitals/updates.md). By hand, install the new version over the old
 one: the account and the settings are kept. On macOS,
 replace the app in Applications. When the new version must convert the computer's database, it first copies it to the `backups`
-folder next to it, and keeps the last 3 copies. The hospital server backs up before each update: [hospital-server.md](hospital-server.md).
-Going back to the previous version: [going-back.md](going-back.md).
+folder next to it, and keeps the last 3 copies. The hospital server backs up before each update: [hospital-server.md](../hospitals/hospital-server.md).
+Going back to the previous version: [going-back.md](../hospitals/going-back.md).
 
 ## History
 
 Newest first. Added after each release is verified. Each says whether the previous version can read its data
-([going-back.md](going-back.md)).
+([going-back.md](../hospitals/going-back.md)).
 
 ### v1.2.0 (2026-12-17)
 
 Commit `630c114`, [release page](https://github.com/ANORAK-MATTFLY/tala-health/releases/tag/v1.2.0), built in 20 minutes.
 
 - Updates: an administrator allows them, and the computers receive them from the internet, the hospital server or a USB stick
-  ([updates.md](updates.md)). Nothing is installed without a person.
+  ([updates.md](../hospitals/updates.md)). Nothing is installed without a person.
 - The model has its own versions, and a new one is allowed separately, with its evaluation. Two more files, `TALA-Health-Update.exe`
   and `.dmg`, do not contain it: 182 and 324 MB instead of 497 and 648. This version brings model 1.0.0, the same as before: the
   results do not change.
@@ -125,7 +125,7 @@ Commit `94129f7`, [release page](https://github.com/ANORAK-MATTFLY/tala-health/r
 - Personal accounts: each person signs in with their own name and PIN, as Médecin or Administrateur. Five wrong PINs lock an
   account for 15 minutes. Administrators manage the accounts and read the access log in the app.
 - Accounts from v1.0.0 keep their name and PIN, and become administrators.
-- New, optional: the [hospital server](hospital-server.md) for Windows shares the accounts between a hospital's computers,
+- New, optional: the [hospital server](../hospitals/hospital-server.md) for Windows shares the accounts between a hospital's computers,
   over HTTPS, with an encrypted backup every day. It does not store exams.
 - The app asks for the view of every image that does not name it, and says when an exam is incomplete.
 - Inside the app, exams go through a queue (Redis and Celery), in memory only.

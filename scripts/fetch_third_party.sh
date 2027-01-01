@@ -1,7 +1,7 @@
 #!/bin/bash
 # Fetch the third-party research code at the exact commits this project was built and evaluated with.
 # Licences: Mammo-CLIP CC BY-NC-SA 4.0 (code and weights); Mammo-FM code Apache-2.0; MRI code Apache-2.0.
-# See docs/licences.md.
+# See docs/legal/licences.md.
 #
 # Usage: scripts/fetch_third_party.sh                  # all of them
 #        scripts/fetch_third_party.sh Mammo-FM ...     # only these (CI needs Mammo-FM; the app also Mammo-CLIP)

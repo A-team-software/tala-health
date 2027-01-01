@@ -11,7 +11,7 @@ description: Merge a TALA Health pull request when the user asks for it, then up
 gh pr merge <number> --squash
 ```
 
-Merging does not build the installers (`docs/releasing.md`). If it changes the libraries or `packaging/`, say that a Windows
+Merging does not build the installers (`docs/development/releasing.md`). If it changes the libraries or `packaging/`, say that a Windows
 build should be started by hand before the next version. If it has conflicts, merge `origin/master` into its branch, resolve them, run the `check` skill and push.
 Not for a pull request of the `coder` agent: `scrum` gives the conflict back to it, as the merge makes a new commit to review.
 

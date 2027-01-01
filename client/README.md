@@ -37,10 +37,10 @@ Plan for 8 GB of memory, 16 GB for chest CT scans (5 GB for a scan, on an Apple 
 connection is slow. GitHub's have no demonstration cases, which are not in git; `make client-dmg` includes them when
 `artifacts/demo_cases` exists.
 
-**Do not give them to a hospital before Mammo-CLIP's authors agree**: see [docs/licences.md](../docs/licences.md).
+**Do not give them to a hospital before Mammo-CLIP's authors agree**: see [docs/legal/licences.md](../docs/legal/licences.md).
 
 It runs for each version published, or by hand from the Actions page: not after a merge, to save money. Publishing a version, which also
-creates a GitHub release: [docs/releasing.md](../docs/releasing.md).
+creates a GitHub release: [docs/development/releasing.md](../docs/development/releasing.md).
 
 `make client-dmg` builds the macOS one locally (about 3 minutes).
 
@@ -67,7 +67,7 @@ history cannot be read any more. No image is ever saved: they stay in the hospit
 chose to share with [TALA Central](../central/README.md) wait there until they are sent.
 
 Administrators delete one exam, or all before a date, in the history. They are also removed from the copies in `backups`, made
-before updates. On a computer connected to a [hospital server](../docs/hospital-server.md#history-of-exams), the history is the
+before updates. On a computer connected to a [hospital server](../docs/hospitals/hospital-server.md#history-of-exams), the history is the
 hospital's: deleting needs the server, and reaches every computer.
 
 **Forgotten PIN:** an administrator gives a new one in the app. If no administrator can sign in, close the app and delete
@@ -76,13 +76,13 @@ account again.
 
 ## Connecting to a hospital server
 
-For the same accounts on several computers, each analysing its own images: [docs/hospital-server.md](../docs/hospital-server.md).
+For the same accounts on several computers, each analysing its own images: [docs/hospitals/hospital-server.md](../docs/hospitals/hospital-server.md).
 
 ## Connecting to an analysis server
 
 For several computers using one for their analyses. Start the shared one with
 `HOST=0.0.0.0 TALA_ALLOWED_HOSTS=<its address> make run`, create the accounts on it with `make account` (see
-[docs/setup.md](../docs/setup.md)), then set its address in the app under Réglages > Serveur d'analyse.
+[docs/development/setup.md](../docs/development/setup.md)), then set its address in the app under Réglages > Serveur d'analyse.
 
 That server uses plain HTTP, so PINs and images can be read on the network: put it behind HTTPS before using it with real
 patient images.

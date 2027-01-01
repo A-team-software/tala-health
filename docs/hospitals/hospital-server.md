@@ -15,7 +15,7 @@ computer: TALA Health app ──▶ its own server (model, analysis) ──HTTPS
 - **It holds accounts, the access log and the history of exams** of every computer: results, with the patient's name,
   number and birth date encrypted. Never an image: they stay in the hospital's archive. Each computer gives it its exams
   in the background, and keeps its own copy for when the server does not answer. If the hospital is connected to
-  [TALA Central](../central/README.md), it also passes on what the computers have for it, and needs the internet for that only.
+  [TALA Central](../../central/README.md), it also passes on what the computers have for it, and needs the internet for that only.
 
 ## Install it (Windows 10, 11 or Server 2019 and later, 64-bit)
 

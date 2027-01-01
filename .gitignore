@@ -1,4 +1,4 @@
-# Large or third-party content: fetched or built, never committed (see docs/setup.md)
+# Large or third-party content: fetched or built, never committed (see docs/development/setup.md)
 /artifacts/
 /data/
 /third_party/

@@ -6,12 +6,12 @@ give the risk of **lung cancer on a chest CT scan**, where Sybil's weights are i
 yet. Cervix and prostate modules are planned.
 
 > **Research use, internal only.** The current detector (Mammo-CLIP) has a non-commercial licence, and its
-> results are not a diagnosis. See [docs/licences.md](docs/licences.md).
+> results are not a diagnosis. See [docs/legal/licences.md](docs/legal/licences.md).
 
 ## Quick start
 
 ```bash
-make setup    # third-party code + backend environment + git hook (then the weights: docs/setup.md)
+make setup    # third-party code + backend environment + git hook (then the weights: docs/development/setup.md)
 make run      # the server, on http://127.0.0.1:8000 (API only, Django)
 make account  # create an account (asks for a name, a role and a 4-digit PIN)
 make test
@@ -44,15 +44,16 @@ reproduce it: [research/README.md](research/README.md).
 
 ## Documentation
 
-- [docs/architecture.md](docs/architecture.md): layout, DDD-lite design, request flow, API, adding an exam type
+- [docs/README.md](docs/README.md): all the pages, sorted by reader, and where a new one goes
+- [docs/development/architecture.md](docs/development/architecture.md): layout, DDD-lite design, request flow, API, adding an exam type
 - [client/README.md](client/README.md): the desktop app, its installers, connecting it to a server
-- [docs/hospital-server.md](docs/hospital-server.md): the same accounts on several computers of a hospital
+- [docs/hospitals/hospital-server.md](docs/hospitals/hospital-server.md): the same accounts on several computers of a hospital
 - [central/README.md](central/README.md): TALA Central, the team's server: hospitals, licences, figures, images for training
 - [samples/](samples/README.md): two complete mammography exams to try or demonstrate the app
-- [docs/setup.md](docs/setup.md): environment, weights, data
-- [docs/releasing.md](docs/releasing.md): publishing a version, what to check, history of releases
-- [docs/updates.md](docs/updates.md): how a new version reaches hospitals, signed
-- [docs/going-back.md](docs/going-back.md): when a new version does not work at a hospital
-- [docs/agent-workflow.md](docs/agent-workflow.md): the Claude Code agents, from a business requirement to a version
-- [docs/licences.md](docs/licences.md): what may be used commercially
+- [docs/development/setup.md](docs/development/setup.md): environment, weights, data
+- [docs/development/releasing.md](docs/development/releasing.md): publishing a version, what to check, history of releases
+- [docs/hospitals/updates.md](docs/hospitals/updates.md): how a new version reaches hospitals, signed
+- [docs/hospitals/going-back.md](docs/hospitals/going-back.md): when a new version does not work at a hospital
+- [docs/development/agent-workflow.md](docs/development/agent-workflow.md): the Claude Code agents, from a business requirement to a version
+- [docs/legal/licences.md](docs/legal/licences.md): what may be used commercially
 - [research/README.md](research/README.md): evaluation and model experiments

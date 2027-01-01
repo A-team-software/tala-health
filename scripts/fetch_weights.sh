@@ -1,6 +1,6 @@
 #!/bin/bash
 # Download the Mammo-CLIP classifiers (849 MB, 343 MB once extracted) into artifacts/weights/mammo-clip-downstream.
-# Licence: CC BY-NC-SA 4.0, no commercial use (docs/licences.md).
+# Licence: CC BY-NC-SA 4.0, no commercial use (docs/legal/licences.md).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DIR="$ROOT/artifacts/weights/mammo-clip-downstream"

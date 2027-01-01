@@ -38,7 +38,7 @@ make demo-cases   # build artifacts/demo_cases from the evaluation
 
 ```bash
 make account      # create an account: asks for a name, a role and a 4-digit PIN
-make run          # the server, http://127.0.0.1:8000 (without the queue: docs/architecture.md)
+make run          # the server, http://127.0.0.1:8000 (without the queue: docs/development/architecture.md)
 make client-run   # the desktop app, in another terminal
 make test         # fast tests
 make test-model   # the real models: on demo cases A and C, and on Sybil's example scan
@@ -59,7 +59,7 @@ HOST=0.0.0.0 TALA_ALLOWED_HOSTS=192.168.1.20 make run
 **The server uses plain HTTP**, so PINs and images can be read on the network: do this on a trusted network only,
 and put the server behind HTTPS before using it with real patient images.
 
-To share only accounts, with HTTPS, and analyse on each computer: [hospital-server.md](hospital-server.md).
+To share only accounts, with HTTPS, and analyse on each computer: [hospital-server.md](../hospitals/hospital-server.md).
 
 ### Accounts
 

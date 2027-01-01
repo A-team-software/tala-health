@@ -1,6 +1,6 @@
 """RiskModel adapter: Sybil, five networks whose mean is calibrated (Mikhael et al., Journal of Clinical Oncology 2023).
 
-Code and weights: MIT. See docs/licences.md.
+Code and weights: MIT. See docs/legal/licences.md.
 """
 from __future__ import annotations
 

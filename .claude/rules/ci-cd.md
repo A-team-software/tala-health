@@ -23,7 +23,7 @@ GitHub Actions tests each pull request, and builds the installers when asked or 
 ## Safe
 
 - **CI-6. `permissions: contents: read` at the top.** Only the job that needs more receives it, and only that: today, `release` in `installers.yml`.
-- **CI-7. No secret in a file, a log or an artifact.** Secrets come from GitHub, for the step that needs them. The key that signs updates is never on GitHub (`docs/updates.md`).
+- **CI-7. No secret in a file, a log or an artifact.** Secrets come from GitHub, for the step that needs them. The key that signs updates is never on GitHub (`docs/hospitals/updates.md`).
 - **CI-8. No `pull_request_target`**, and nothing written by someone else (title, branch, comment) directly inside a `run:`: pass it through `env:`. Anyone can write it.
 - **CI-9. Actions have a version, and come from a publisher already used here.** Another one is a decision. An action that is not GitHub's is pinned to its full commit in a job that can write to the repository or
   receives a secret of ours.

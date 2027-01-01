@@ -1,7 +1,7 @@
 """CancerDetector adapter: the Mammo-CLIP fine-tuned classifiers (EfficientNet-B5, fold 0, trained on RSNA).
 
 LICENCE: Mammo-CLIP code and weights are CC BY-NC-SA 4.0 (non-commercial). Internal evaluation only until
-BatmanLab grants permission; see docs/licences.md.
+BatmanLab grants permission; see docs/legal/licences.md.
 
 Anti-corruption layer: Mammo-CLIP's `breastclip` package imports a whole training stack. We load only the two
 plain-PyTorch files that define the encoder, and rebuild the network the way its loader does for this checkpoint

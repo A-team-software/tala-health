@@ -19,7 +19,7 @@ Il ne remplace pas l'avis d'un radiologue.
 
 
 def test_every_version_in_the_history_has_notes_that_the_menu_can_show():
-    history = (release_notes.FOLDER.parents[2] / "docs" / "releasing.md").read_text(encoding="utf-8")
+    history = (release_notes.FOLDER.parents[2] / "docs" / "development" / "releasing.md").read_text(encoding="utf-8")
     titles = " ".join(line for line in history.splitlines() if line.startswith("### v"))
     published = set(release_notes.VERSION.findall(titles))
     assert published and published <= set(release_notes.versions())
