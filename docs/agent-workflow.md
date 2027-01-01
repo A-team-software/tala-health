@@ -39,7 +39,7 @@ flowchart TD
 | Task planner | Plans the chosen task and cuts it into subtasks | [`planner`](../.claude/agents/planner.md) |
 | Coding | Changes the code, tests it and builds it, for one approved subtask | [`coder`](../.claude/agents/coder.md) |
 | Code review | Judges each commit of `coder` before its pull request, with the eight questions | [`reviewer`](../.claude/agents/reviewer.md) |
-| UML | Keeps the diagrams true to the code, and the words shared with the product manager | [`uml`](../.claude/agents/uml.md) |
+| UML | Maps the codebase in class diagrams, keeps every diagram true to the code, and keeps the words shared with the product manager | [`uml`](../.claude/agents/uml.md) |
 | Design patterns | Judges how the parts work together, from the diagrams and the code | [`design-patterns`](../.claude/agents/design-patterns.md) |
 | Deployment | Prepares the version | Not yet: #76 |
 
@@ -289,7 +289,8 @@ These are instructions, not a lock: the agents use the product manager's GitHub 
 
 ## The diagrams and the design
 
-The diagrams are in `docs/diagrams/`, in the form of the [`uml-diagrams`](../.claude/skills/uml-diagrams/SKILL.md) skill. They show the code of `master` as it is, never what is wanted. Only `uml` changes them, in its own pull
+The diagrams are in `docs/diagrams/`, in the form of the [`uml-diagrams`](../.claude/skills/uml-diagrams/SKILL.md) skill. The first of them map the codebase: an overview of the packages, and the class diagrams of each one; the others show how it
+behaves. They show the code of `master` as it is, never what is wanted. Only `uml` changes them, in its own pull
 request: another change that makes one untrue leaves it, and says so.
 
 | When | UML | Design patterns | Then |
