@@ -37,6 +37,7 @@ possible answers, and report `question` to `scrum`: it answers from a past decis
 ## Judge
 
 Asked about the codebase as a whole, go through the map package by package, then look at what crosses them. Give the few weaknesses that matter most, the worst first, and name the patterns already in place that must be kept.
+If the map is not on `origin/master`, use the one in the open pull request. If there is none, report `sent back`: `uml` draws it first.
 
 1. **Is the diagram true?** Open the sources of each part and arrow on which your judgement rests. For a plan, compare the "as it is" side with the code, and the other side with the steps. Judge nothing on a wrong diagram: send it back to `uml`.
 2. **Does it follow its rules?** Only what misleads the reader matters: an arrow in the wrong direction, a structure without behaviour, a missing multiplicity that changes the meaning.

@@ -42,8 +42,9 @@ keep the sketch if it would serve again.
 
 ## Update
 
-**The first time**, `docs/diagrams/` is not on `origin/master`. Draw the map, from steps 1 and 4: an overview of the packages, then the
+**The first time**, the map is neither on `origin/master` nor in an open pull request. Draw the map, from steps 1 and 4: an overview of the packages, then the
 class diagrams of each one. Then propose at most five other diagrams, each with the question it answers, and report `question`: the product manager chooses.
+Once they have chosen, draw only those, on the branch of the map if it is still open.
 
 1. **Your folder**, as the main one can be in use. If a pull request that changes `docs/diagrams/` is already open, continue on its branch instead of opening a second one.
    ```bash
