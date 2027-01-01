@@ -14,12 +14,14 @@ from django.test import Client
 
 from tala.accounts import service
 from tala.accounts.models import Account, Role, Session
+from tala.central import service as central_service
+from tala.central.models import Outgoing
 from tala.hospital_link import connection, versions
 from tala.hospital_link import service as hospital_link
 from tala.hospital_server import backup, database
 from tala.hospital_server.identity import create_certificate, server_code
 from tala.shared.server_code import normalise, readable
-from tests.api.test_central import PUBLIC_KEY, licence
+from tests.api.test_central import PUBLIC_KEY, Central, licence
 
 PIN = "4826"
 PROGRAM = [sys.executable, "-m", "tala.hospital_server.main"]
@@ -296,7 +298,7 @@ def test_incompatible_versions_say_what_to_update_and_do_not_stop_the_work(compu
 
     res = computer.get("/api/accounts", headers=chef)  # signed in before the update
     assert (res.status_code, to_update in res.json()["detail"]["message"]) == (503, True)
-    assert hospital_link.relay([]) is False  # what waits for TALA Central is kept
+    assert hospital_link.relay([]) == "later"  # what waits for TALA Central is kept
 
 
 def test_a_computer_that_still_understands_an_older_server_works_with_it(computer, monkeypatch):
@@ -326,6 +328,47 @@ def test_once_the_link_changes_version_1_1_0_is_too_old(monkeypatch):
     for old in ({}, {"X-Tala-Link": "x"}, {"X-Tala-Link": "-1"}, {"X-Tala-Link": "9" * 5000}):
         with pytest.raises(versions.IncompatibleVersions, match="version 1.1.0"):
             versions.check_server(old)
+
+
+def wait_until(happened):
+    deadline = time.time() + 30
+    while not happened():
+        assert time.time() < deadline
+        time.sleep(0.1)
+
+
+def test_what_waits_with_a_refused_item_reaches_tala_central(computer):
+    chef = signed_in(computer, "Chef")
+    central = Central()
+
+    def connection_state():
+        return computer.get("/api/central", headers=chef).json()
+
+    def give(side):
+        central_service.add_feedback(exam, side, True, "cancer", "biopsy")
+        central_service.relay_all(hospital_link.relay)
+        assert not Outgoing.objects.exists()
+
+    try:
+        res = computer.post("/api/central", {"address": central.address, "code": "BON"}, "application/json",
+                            headers=chef)
+        assert res.status_code == 200, res.content
+        exam = central_service.add_exam({"model": "m", "evaluation": {"threshold": 0.5}, "breasts": []}, 4, 9.04)
+        Outgoing.put("unknown:1", "unknown", {})  # a kind that no server knows
+        give("L")
+        wait_until(lambda: len(central.items) >= 2)
+        assert [(item["kind"], item["exam"]) for item in central.items] == [("exam", exam), ("feedback", exam)]
+
+        # The server must have finished with the answers above, or it would write its connection again once it is
+        # deleted below: one more turn, refused, comes after all of them.
+        central.status = 401
+        give("R")
+        wait_until(lambda: connection_state()["problem"] == "Plus connectée.")
+    finally:
+        computer.delete("/api/central", headers=chef)  # the other tests use this server
+        central.server.shutdown()
+        central.server.server_close()
+    assert connection_state()["connected"] is False
 
 
 def test_it_only_handles_accounts(computer):

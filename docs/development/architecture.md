@@ -156,7 +156,8 @@ other, login carries a `warning` that says which one to update. It also has one 
 
 **TALA Central** ([central/README.md](../../central/README.md)) is optional. Once connected, the figures of each analysis and the
 doctors' opinions wait in the database until they can be sent, then are deleted (`tala/central/service.py`). A computer gives
-them to its hospital server, which sends them. Images wait there only after the team, the administrator and the doctor agreed:
+them to its hospital server, which sends them. An item that the hospital server refuses is left out alone, with a line in the
+log; any other failure keeps everything for the next turn. Images wait there only after the team, the administrator and the doctor agreed:
 rebuilt from their pixels, with everything beside the breast painted black.
 
 **Updates** ([updates.md](../hospitals/updates.md)) come from the private GitHub releases, through temporary links that TALA Central gives to

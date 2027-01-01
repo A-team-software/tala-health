@@ -12,6 +12,7 @@ import uuid
 from collections.abc import Callable
 from datetime import date
 from pathlib import Path
+from typing import Literal
 
 from django.conf import settings
 from django.utils import timezone
@@ -30,7 +31,9 @@ MAX_WAITING_IMAGES = 200  # a hospital without internet for long must not fill i
 log = logging.getLogger("tala")
 sending = Background(EVERY_SECONDS, "Nothing could be sent")
 
-Relay = Callable[[list[dict]], bool]
+# "refused": the hospital server will never accept this group as it is. "later": keep it, and try again.
+RelayAnswer = Literal["received", "refused", "later"]
+Relay = Callable[[list[dict]], RelayAnswer]
 
 
 class CentralProblem(Exception):
@@ -232,11 +235,26 @@ def describe_this_computer() -> None:
 
 def relay_all(relay: Relay) -> None:
     while batch := _next_to_relay():
-        items = [{"uid": o.uid, "kind": o.kind, "data": o.data,
-                  "content": base64.b64encode(o.content).decode() if o.content is not None else None} for o in batch]
-        if not relay(items):
+        if not _deliver(batch, relay):
             return
-        Outgoing.objects.filter(pk__in=[o.pk for o in batch]).delete()
+
+
+def _deliver(batch: list[Outgoing], relay: Relay) -> bool:
+    """False: stop, and keep what is left. The hospital server refuses a whole group without saying for which item: the
+    group is cut in two, and again, until that item is alone. Only that one is left out."""
+    answer = relay([{"uid": o.uid, "kind": o.kind, "data": o.data,
+                     "content": base64.b64encode(o.content).decode() if o.content is not None else None}
+                    for o in batch])
+    if answer == "later":
+        return False
+    if answer == "refused":
+        if len(batch) > 1:
+            middle = len(batch) // 2
+            return _deliver(batch[:middle], relay) and _deliver(batch[middle:], relay)
+        log.error("The hospital server refused %s, which is left out", batch[0].uid)
+    # By row: an opinion given again meanwhile has the same `uid`, and still waits.
+    Outgoing.objects.filter(pk__in=[o.pk for o in batch]).delete()
+    return True
 
 
 def _next_to_relay() -> list[Outgoing]:

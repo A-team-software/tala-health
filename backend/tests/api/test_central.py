@@ -249,7 +249,7 @@ def test_a_computer_passes_everything_to_its_hospital_server(chef, central, sett
     service.add_images(exam, [{"side": "L", "view": "CC", "png": base64.b64encode(b"anonyme").decode()}])
     given, sizes = [], []
     service.add_images(exam, [{"side": "R", "view": "CC", "png": base64.b64encode(b"autre").decode()}])
-    service.relay_all(lambda items: given.extend(items) or sizes.append(len(items)) or True)
+    service.relay_all(lambda items: given.extend(items) or sizes.append(len(items)) or "received")
     assert sizes == [1, 1, 1]  # images one by one
     assert Outgoing.objects.count() == 0
 
@@ -279,7 +279,7 @@ def test_each_computer_is_described_without_naming_anyone(chef, central, setting
     service.describe_this_computer()
     service.describe_this_computer()  # replaced, not added
     given = []
-    service.relay_all(lambda items: given.extend(items) or True)
+    service.relay_all(lambda items: given.extend(items) or "received")
     assert [(i["kind"], i["data"]["computer"]) for i in given] == [("computer", facts["computer"])]
 
     # Used alone: in its own sync.
@@ -304,3 +304,200 @@ def test_a_computer_keeps_what_its_hospital_server_cannot_take(chef, settings_ov
     monkeypatch.setattr(connection, "ask", lambda *args: (400, None))
     service.relay_all(hospital_link.relay)  # refused for good: must not block what comes next
     assert Outgoing.objects.count() == 0
+
+
+class OldHospitalServer:
+    """Instead of `connection.ask`. Answers as v1.2.0: the whole group is refused when it does not know one kind."""
+
+    KINDS = {"exam", "feedback", "image"}
+
+    def __init__(self):
+        self.groups, self.received = [], []  # the `uid` of each request; each item received, in order
+        self.refusal = 400
+        self.answers = {}  # number of the request, from 1: a status, or an exception before it is read
+        self.lost_answers, self.ended_logins = set(), set()
+        self.during = lambda request: None  # what happens on the computer meanwhile
+
+    def ask(self, method, path, items, token):
+        assert (method, path) == ("POST", "/api/central/items")
+        self.groups.append([item["uid"] for item in items])
+        request = len(self.groups)
+        self.during(request)
+        answer = self.answers.get(request, 204)
+        if isinstance(answer, Exception):
+            raise answer
+        if token in self.ended_logins:
+            return 401, None
+        if answer != 204:
+            return answer, None
+        if not {item["kind"] for item in items} <= self.KINDS:
+            return self.refusal, None
+        self.received += json.loads(json.dumps(items))
+        if request in self.lost_answers:
+            raise ConnectionResetError
+        return 204, None
+
+    @property
+    def uids(self):
+        return [item["uid"] for item in self.received]
+
+
+@pytest.fixture
+def old_server(db, settings_override, monkeypatch, tmp_path):
+    """A computer connected to it, with one person signed in."""
+    server = OldHospitalServer()
+    settings_override(HOSPITAL_SERVER="127.0.0.1:1", DATA_DIR=tmp_path)
+    monkeypatch.setattr(connection, "ask", server.ask)
+    monkeypatch.setattr(hospital_link, "logins", hospital_link.Logins())
+    hospital_link.logins.keep(1, "jeton")
+    return server
+
+
+def add_figures():
+    return service.add_exam({"model": "m", "evaluation": {"threshold": 0.5}, "breasts": []}, 4, 9.04)
+
+
+def add_figures_and_opinion():
+    """Their `uid`, in the order they wait."""
+    exam = add_figures()
+    service.add_feedback(exam, "L", True, "cancer", "biopsy")
+    return [f"exam:{exam}", f"feedback:{exam}:L"]
+
+
+def waiting():
+    return list(Outgoing.objects.order_by("pk").values_list("uid", flat=True))
+
+
+def one_turn():
+    service.relay_all(hospital_link.relay)
+
+
+@pytest.mark.parametrize("refusal", [400, 413])
+@pytest.mark.parametrize("computer_first", [True, False])
+def test_what_waits_with_a_refused_item_is_received(old_server, computer_first, refusal):
+    old_server.refusal = refusal
+    if computer_first:
+        service.describe_this_computer()
+    accepted = add_figures_and_opinion()
+    if not computer_first:
+        service.describe_this_computer()
+    one_turn()
+    assert old_server.uids == accepted
+    assert waiting() == []
+
+    old_server.groups.clear()
+    service.describe_this_computer()
+    one_turn()
+    assert [len(group) for group in old_server.groups] == [1]
+    assert waiting() == []
+
+
+@pytest.mark.parametrize("position", [0, 37, 50, 99])
+def test_one_refused_item_in_a_full_group_costs_few_requests(old_server, position):
+    uids = [f"exam:{number}" for number in range(service.BATCH)]
+    for number, uid in enumerate(uids):
+        Outgoing.put(uid, "computer" if number == position else "exam", {"exam": uid})
+    one_turn()
+    assert old_server.uids == uids[:position] + uids[position + 1:]
+    assert len(old_server.groups) <= 15
+    assert waiting() == []
+
+
+@pytest.mark.parametrize("failure", ["cut", "answer lost", "login ended"])
+def test_what_was_not_delivered_when_the_division_stops_goes_at_the_next_turn(old_server, failure):
+    first, second = add_figures_and_opinion(), add_figures_and_opinion()
+    service.describe_this_computer()
+    everything = waiting()
+    # 1: the five, refused. 2: the first two, received. 3: the last three, refused. 4: the third one.
+    if failure == "cut":
+        old_server.answers[4] = ConnectionResetError()
+    elif failure == "answer lost":
+        old_server.lost_answers.add(4)
+    else:
+        old_server.during = lambda request: request == 4 and old_server.ended_logins.add("jeton")
+    one_turn()
+    assert old_server.uids == (first + second[:1] if failure == "answer lost" else first)
+    assert waiting() == everything[2:]
+    assert len(old_server.groups) == 4
+
+    if failure == "login ended":
+        one_turn()  # nobody is signed in
+        assert len(old_server.groups) == 4 and waiting() == everything[2:]
+        hospital_link.logins.keep(2, "nouveau")
+    one_turn()
+    assert old_server.uids == first + (second[:1] if failure == "answer lost" else []) + second  # sent again
+    assert waiting() == []
+
+
+def test_the_next_person_signed_in_continues_the_division(old_server):
+    hospital_link.logins.keep(2, "autre")
+    accepted = add_figures_and_opinion()
+    service.describe_this_computer()
+    old_server.during = lambda request: request == 2 and old_server.ended_logins.add("jeton")
+    one_turn()
+    assert old_server.uids == accepted
+    assert waiting() == []
+    assert hospital_link.logins.all() == [(2, "autre")]
+
+
+@pytest.mark.parametrize("request_number", [1, 2, 3, 4, 5])
+def test_an_opinion_replaced_during_the_division_arrives_last(old_server, request_number):
+    figures, opinion = add_figures_and_opinion()
+    exam = figures.removeprefix("exam:")
+    service.describe_this_computer()
+    old_server.during = lambda request: request == request_number and service.add_feedback(
+        exam, "L", False, "no_cancer", "radiologist")
+    one_turn()
+    assert old_server.uids == [figures, opinion, opinion]
+    assert [item["data"]["agrees"] for item in old_server.received[1:]] == [True, False]
+    assert waiting() == []
+
+
+@pytest.mark.parametrize("status", [403, 404, 429, 500, 503])
+def test_an_answer_that_is_not_a_refusal_keeps_everything(old_server, status):
+    accepted = add_figures_and_opinion()
+    old_server.answers[1] = status
+    one_turn()
+    assert old_server.groups == [accepted]
+    assert waiting() == accepted
+    one_turn()
+    assert old_server.uids == accepted
+    assert waiting() == []
+
+
+@pytest.mark.parametrize("status", [403, 404, 429, 500, 503])
+def test_an_answer_that_is_not_a_refusal_stops_the_division(old_server, status):
+    accepted = add_figures_and_opinion()
+    service.describe_this_computer()
+    everything = waiting()
+    old_server.answers[3] = status  # 1: the three, refused. 2: the figures, received. 3: the two others
+    one_turn()
+    assert old_server.uids == accepted[:1]
+    assert waiting() == everything[1:]
+
+
+@pytest.mark.parametrize("status", [400, 413])
+def test_a_refused_image_does_not_stop_the_next_one(old_server, status):
+    accepted = add_figures_and_opinion()
+    exam = accepted[0].removeprefix("exam:")
+    service.add_images(exam, [{"side": "L", "view": view, "png": base64.b64encode(b"anonyme").decode()}
+                              for view in ("CC", "MLO")])
+    refused, next_one = waiting()[2:]
+    old_server.answers[2] = 500  # kept, then tried again
+    one_turn()
+    assert waiting() == [refused, next_one]
+    old_server.answers[3] = status
+    one_turn()
+    assert old_server.groups == [accepted, [refused], [refused], [next_one]]
+    assert old_server.uids == [*accepted, next_one]
+    assert waiting() == []
+
+
+def test_the_log_names_a_refused_item_without_its_content(old_server, caplog):
+    add_figures_and_opinion()
+    Outgoing.put("computer:abc", "computer", {"secret": "Marie"}, b"Marie")
+    one_turn()
+    [line] = [record.getMessage() for record in caplog.records if record.name == "tala"]
+    assert "computer:abc" in line
+    for content in ("secret", "Marie", base64.b64encode(b"Marie").decode()):
+        assert content not in caplog.text
