@@ -126,22 +126,24 @@ def forward(session: Session, request: Request) -> Response:
     return ask(session, request.method, request.path, request.data or None)
 
 
-def relay(items: list[dict]) -> bool:
-    """Gives the hospital server what is for TALA Central, with the login of anyone signed in. False: try later."""
+def relay(items: list[dict]) -> central.RelayAnswer:
+    """Gives the hospital server what is for TALA Central, with the login of anyone signed in."""
     for session_id, token in logins.all():
         try:
             status, _ = connection.ask("POST", "/api/central/items", items, token)
         except (*UNREACHABLE, HospitalServerProblem) as exc:
             log.warning("Nothing given to the hospital server: %r", exc)
-            return False
+            return "later"
         if status == 204:
-            return True
+            return "received"
+        if status in (400, 413):  # the content is not accepted, or too large: the same later
+            return "refused"
         if status == 401:
             logins.forget(session_id)
             continue
-        log.error("The hospital server refused what is for TALA Central: %s", status)
-        return 400 <= status < 500  # for good: leave it out, so that the rest can go
-    return False
+        log.error("The hospital server answered %s: what is for TALA Central is kept", status)
+        return "later"
+    return "later"
 
 
 def change_own_pin(session: Session, current: str, new: str) -> Response:
