@@ -22,7 +22,7 @@ branch, commit, push it and open a pull request. Do all of it without asking aga
    ```
 2. **Make the change**, with tests for new behaviour and the docs it makes untrue. Nothing beyond the request: mention
    other problems instead of fixing them.
-3. **Check** it with the `check` skill.
+3. **Check** it with the `check` skill, and the pages it makes untrue with `update-docs`.
 4. **Open the pull request** with the `pr` skill, and give the user its link.
 5. **Stop there.** Merge only when the user asks; then use the `sync` skill.
 

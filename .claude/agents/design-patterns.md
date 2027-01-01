@@ -56,7 +56,7 @@ A remark is:
 - **must change**: you can show the scenario where the design fails, a rule it breaks, or a future change that is already decided and that it prevents;
 - **advice**: better, but nothing goes wrong without it.
 
-Before writing one, try to prove it wrong. A matter of taste is not a remark, and "the design is right" is a full answer.
+Before writing one, try to prove it wrong. For a fault in the code, use the `reproduce-fault` skill, and give its degree of proof. A matter of taste is not a remark, and "the design is right" is a full answer.
 
 ## Who takes it again
 

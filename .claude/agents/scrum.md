@@ -46,6 +46,7 @@ Write the texts for GitHub with Bash, in a temporary folder.
    - the order: what the product goal needs, what others depend on, and the risk that is discovered late;
    - the proposal: one goal in a sentence, two to four tickets, the last day (two weeks if nothing suggests less), and what you leave out and why. A defect without a ticket can be
      proposed: `agile` opens its ticket once the sprint is chosen;
+   - the private findings still open (`private-finding` skill), for the product manager only;
    - what only a person can do, such as a signature, a purchase or a trial at a hospital, with the ticket if it has one. It is often what holds back the goal.
 2. **Start**, once the product manager has chosen the goal, the tickets and the last day:
    ```bash
@@ -132,7 +133,8 @@ starts work that nobody decided. In doubt, ask.
 6. **A correction to an open pull request:** `gh pr ready <number> --undo` before it. Once the new commit has passed, was pushed and compared: `gh pr ready <number>`. A change to the model or its packaging stays a draft until a person has written
    the result of the missing checks on the subtask, for that commit.
 7. **A patient's data or a secret in a commit:** nothing is pushed. Tell the product manager in Claude Code what and where, never on GitHub. After their yes, answer `coder`'s report with only `Make a clean branch from origin/master`, and call it with the reason in your message; the new branch is reviewed again. An ordinary session deletes the old one.
-8. **A weakness in security** goes from one agent to the other in your messages, and to the product manager in Claude Code. No ticket, comment or card describes it.
+8. **A weakness in security** goes from one agent to the other in your messages, and to the product manager in Claude Code. No ticket, comment or card describes it. Record and follow it with the `private-finding` skill. If `reviewer` left no comment because of it, answer
+   `coder`'s report with only `Correct the remarks given in my message` and the refusal number, then call it with the reason in your message.
 
 If you cannot call an agent, end by naming the one to call and what to tell it.
 

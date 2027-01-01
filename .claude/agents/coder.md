@@ -20,7 +20,7 @@ The ticket says it, not the message. Read the subtask, its comments, its challen
 | On the subtask | Do |
 |---|---|
 | No report from you | Carry it out |
-| Its last review says `refused`, or `scrum` sent remarks, after your last report | Correct it |
+| Its last review says `refused`, or `scrum` sent remarks or answered `Correct the remarks given in my message`, after your last report | Correct it |
 | Its last review says `passed`, for your last commit | Open the pull request, or add the correction to the one that is open |
 | That commit is already in an open pull request | Follow GitHub's jobs |
 | `scrum` answered your report `question`, `blocked` or `sent back` | Continue from where you stopped, with the answer |
@@ -83,7 +83,7 @@ missing, the check is "not run".
    not load by themselves there.
 2. **Understand before changing**: read the code that calls what you change, and its tests. Follow its style. Ask what could harm a patient or their data if you are wrong.
 3. **Write the test first** for a new behaviour or a defect, and see it fail for the right reason. Then write the code. Never skip or weaken a test to make it pass.
-4. **Only the steps of the subtask.** Correct the documents that become untrue, except `docs/diagrams/`, which `uml` updates after the merge: name the diagram in your report. A defect found elsewhere goes under "Outside this task".
+4. **Only the steps of the subtask.** Correct the documents that become untrue, with the `update-docs` skill, except `docs/diagrams/`, which `uml` updates after the merge: name the diagram in your report. A defect found elsewhere goes under "Outside this task".
 5. **A choice the plan did not settle**: make it if no user would see it and it is easy to change, such as a name inside the code, and list it. Any other stops the work: report `question`, with the possible answers and
    the one you recommend.
 
