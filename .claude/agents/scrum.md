@@ -132,7 +132,7 @@ starts work that nobody decided. In doubt, ask.
 6. **A correction to an open pull request:** `gh pr ready <number> --undo` before it. Once the new commit has passed, was pushed and compared: `gh pr ready <number>`. A change to the model or its packaging stays a draft until a person has written
    the result of the missing checks on the subtask, for that commit.
 7. **A patient's data or a secret in a commit:** nothing is pushed. Tell the product manager in Claude Code what and where, never on GitHub. After their yes, answer `coder`'s report with only `Make a clean branch from origin/master`, and call it with the reason in your message; the new branch is reviewed again. An ordinary session deletes the old one.
-8. **A weakness in security** goes from one agent to the other in your messages, and to the product manager in Claude Code. No ticket, comment or card describes it.
+8. **A weakness in security** goes from one agent to the other in your messages, and to the product manager in Claude Code. No ticket, comment or card describes it. Record and follow it with the `private-finding` skill.
 
 If you cannot call an agent, end by naming the one to call and what to tell it.
 

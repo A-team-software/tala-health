@@ -47,7 +47,7 @@ class _Classifier(torch.nn.Module):
         super().__init__()
         self.encoder = efficientnet_cls.from_name("efficientnet-b5", num_classes=1)
         self.head = torch.nn.Linear(2048, 1)
-        # Checkpoints are pickles: load only the official Hugging Face copies (see docs/models.md).
+        # Checkpoints are pickles: load only the official Hugging Face copies (see docs/development/setup.md).
         state = torch.load(checkpoint, map_location="cpu", weights_only=False)["model"]
         self.encoder.load_state_dict(
             {k.split(".", 1)[1]: v for k, v in state.items() if k.startswith("image_encoder.")}, strict=True)

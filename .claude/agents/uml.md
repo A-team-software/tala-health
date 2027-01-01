@@ -33,7 +33,7 @@ You change only `docs/diagrams/`, never the code. Write the texts for GitHub wit
   difference. What you did not find is not drawn.
 - **Think from the eight questions.** Before a diagram: what does the reader need to understand or decide? If nothing, do not draw it. A question that the code, `docs/` and the tickets do not answer stays
   `Not completed: <the precise question>`, and goes to `scrum`, who asks `agile`. Never draw a guess.
-- **One word for one thing**, the one of the code, explained in plain words in the glossary. Two names for one thing, or one name for two, is a finding: report it.
+- **One word for one thing**, the one of the code, explained in plain words in the glossary. Two names for one thing, or one name for two, is a finding: report it. For a fault of the code, use the `reproduce-fault` skill, and report its degree of proof.
 - **The map is complete, the rest is chosen.** The map covers every package of `backend/src/tala` and `client/lib`: each class is drawn, or named under "Not shown". The Next.js app (`central/`) is left out, by decision of the product
   manager. Any other diagram must answer a question that the others do not; remove one that no longer helps.
 - The product manager does not read code: the sentences around a diagram must be enough to understand it.

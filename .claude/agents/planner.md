@@ -63,6 +63,8 @@ If several lines name the present plan, the last one counts.
 As short as it can be while leaving nothing important open. The product manager does not read code: "Result", "Choices made" and the names of the subtasks must be clear
 without it.
 
+A change to a model or a migration follows the `change-database` skill: each of its validations is a check of a step.
+
 A weakness in security that installed versions still have is never written on GitHub, nor a step that reveals it. Leave it out of the plan, say in your final message that
 something is missing from it, and what.
 

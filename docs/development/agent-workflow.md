@@ -97,6 +97,16 @@ Every requirement goes through the eight questions, in one of two ways. In doubt
 - The ticket is their shared memory. Each layer ends with [a report](../../.claude/skills/agent-report/SKILL.md) to Scrum.
 - Only Scrum tags the product manager, on [the board](../../.claude/skills/project-board/SKILL.md). The other layers bring it their questions.
 
+## The skills
+
+| When | Skill | Who |
+|---|---|---|
+| A fault is suspected | [`reproduce-fault`](../../.claude/skills/reproduce-fault/SKILL.md) | Who finds it, before any ticket |
+| It must not be public | [`private-finding`](../../.claude/skills/private-finding/SKILL.md) | Scrum records and follows it; the others only tell it |
+| A model or a migration changes | [`change-database`](../../.claude/skills/change-database/SKILL.md) | Planner; an ordinary session. Coder and Code review after #96 |
+| A change is finished | [`check`](../../.claude/skills/check/SKILL.md), [`update-docs`](../../.claude/skills/update-docs/SKILL.md) | Coder, ordinary sessions |
+| An agent, a skill or a rule changes | [`review-instructions`](../../.claude/skills/review-instructions/SKILL.md) | Ordinary sessions |
+
 ## The rules
 
 What a change must respect, whoever writes it. The one who codes reads them before starting, and the one who reviews checks each of them.
