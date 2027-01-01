@@ -37,7 +37,7 @@ class UpdateProblem(Exception):
 
 def this_system() -> str:
     """"" where there is no installer."""
-    return {"win32": "windows", "darwin": "macos"}.get(sys.platform, "")
+    return "windows" if sys.platform == "win32" else ""
 
 
 def systems_here() -> list[str]:

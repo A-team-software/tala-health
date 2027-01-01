@@ -71,13 +71,10 @@ class ModelEvaluation {
       "Il sera utilisé sur chaque poste de l'hôpital, à partir de son prochain démarrage.";
 }
 
-/// Opens the installer. On Windows the app must close, as the installer replaces its files.
+/// Opens the installer. The app must close, as the installer replaces its files.
 Future<void> startInstaller(String path) async {
-  if (Platform.isWindows) {
-    await Process.start(path, const [], mode: ProcessStartMode.detached);
-    exit(0);
-  }
-  await Process.start('/usr/bin/open', [path]);
+  await Process.start(path, const [], mode: ProcessStartMode.detached);
+  exit(0);
 }
 
 /// Offers an update. Nothing is installed unless an administrator allowed it and the person here agrees, and never during
@@ -178,9 +175,7 @@ class _UpdateCardState extends State<UpdateCard> {
   }
 
   Future<void> _install(String version) async {
-    final text = Platform.isMacOS
-        ? "Le nouveau TALA Health va s'ouvrir dans une fenêtre. Fermez l'application, puis glissez-le dans Applications."
-        : "TALA Health va se fermer, puis l'installation s'ouvrira. Vos comptes et vos réglages sont gardés.";
+    const text = "TALA Health va se fermer, puis l'installation s'ouvrira. Vos comptes et vos réglages sont gardés.";
     if (!await _confirm('Installer la version $version ?', text, 'Installer') || !mounted || widget.busy) return;
     await _do(() async => widget.start(await widget.api.updateInstaller()));
   }

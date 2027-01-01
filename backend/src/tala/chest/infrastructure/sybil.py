@@ -57,7 +57,7 @@ class SybilRiskModel:
     def __init__(self, weights: Path, device: str | None = None):
         if not is_installed(weights):
             raise ModelNotInstalled
-        self._device = torch.device(device or ("mps" if torch.backends.mps.is_available() else "cpu"))
+        self._device = torch.device(device or "cpu")
         self._networks = [_load(path).to(self._device) for path in sorted(weights.glob("*.ckpt"))]
         self._calibration = Calibration(weights / CALIBRATION)
 

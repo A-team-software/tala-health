@@ -29,11 +29,9 @@ from tala.updates.installed_model import BadModel, Models
 
 
 def data_dir() -> Path:
-    """Per user, and kept when the app is updated. On macOS the app's sandbox puts it in the app's own container."""
+    """Per user, and kept when the app is updated."""
     if sys.platform == "win32":
         return Path(os.environ["LOCALAPPDATA"]) / "TALA Health"
-    if sys.platform == "darwin":
-        return Path.home() / "Library" / "Application Support" / "TALA Health"
     return Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local" / "share") / "tala-health"
 
 

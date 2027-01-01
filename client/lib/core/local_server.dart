@@ -39,12 +39,11 @@ class LocalServer extends ChangeNotifier {
   /// No account on this computer yet.
   bool setupNeeded = false;
 
-  /// The packaged server; in development, `make run` in its place. Null when this computer cannot run it (Intel Macs:
-  /// PyTorch no longer supports them): the app then needs a server elsewhere.
+  /// The packaged server; in development, `make run` in its place. Null when it is not there:
+  /// the app then needs a server elsewhere.
   static LocalServer? find() {
     final app = File(Platform.resolvedExecutable).parent.path;
     final path = switch (Abi.current()) {
-      Abi.macosArm64 => '$app/../Resources/tala-server/tala-server',
       Abi.windowsX64 => '$app\\tala-server\\tala-server.exe',
       _ => null,
     };

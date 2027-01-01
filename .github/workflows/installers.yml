@@ -1,10 +1,10 @@
-# Build the installers, after the tests pass: the desktop app for Windows and macOS, with the server and its model inside, so
+# Build the installers, after the tests pass: the desktop app for Windows, with the server and its model inside, so
 # a hospital needs nothing else (they have no demo case: not in git); and the hospital server for Windows, optional, which
 # shares accounts between computers and has no model.
 # The model may not be given to anyone outside the project yet: see docs/legal/licences.md.
-#   - started by hand (Actions > Installers > Run workflow): Windows, and macOS when asked; downloadable for 30 days
-#   - version tag (git tag v1.2.0 && git push origin v1.2.0): all of them, also attached to a GitHub release
-# Not after each merge: GitHub bills a Windows minute as 2 and a macOS minute as 10, so a full build costs about 100.
+#   - started by hand (Actions > Installers > Run workflow): downloadable for 30 days
+#   - version tag (git tag v1.2.0 && git push origin v1.2.0): also attached to a GitHub release
+# Not after each merge: GitHub bills a Windows minute as 2, so a full build costs about 50.
 # The installers are not signed yet: see client/README.md.
 name: Installers
 
@@ -12,11 +12,6 @@ on:
   push:
     tags: ["v*"]
   workflow_dispatch:
-    inputs:
-      macos:
-        description: "Also macOS: expensive. On a Mac, make client-dmg builds it for free"
-        type: boolean
-        default: false
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -160,89 +155,13 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-  macos:
-    name: macOS installer
-    if: ${{ inputs.macos || startsWith(github.ref, 'refs/tags/v') }}
-    needs: tests
-    runs-on: macos-latest
-    timeout-minutes: 30
-    env:
-      TALA_DEVICE: cpu # the GPU of GitHub's virtual Macs has too little memory for the model
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          cache: true
-
-      - name: Cache third-party code, weights and Redis
-        uses: actions/cache@v4
-        with:
-          path: |
-            third_party
-            artifacts/weights/mammo-clip-downstream/Models
-            artifacts/weights/sybil
-            artifacts/redis
-          key: server-files-${{ runner.os }}-${{ hashFiles('scripts/fetch_third_party.sh', 'scripts/weights.sha256', 'scripts/sybil_weights.sha256', 'scripts/fetch_redis.sh') }}
-
-      - name: Fetch third-party code, weights and Redis (pinned)
-        shell: bash
-        working-directory: .
-        run: scripts/fetch_third_party.sh Mammo-FM Mammo-CLIP && scripts/fetch_weights.sh && scripts/fetch_sybil_weights.sh && scripts/fetch_redis.sh
-
-      - uses: astral-sh/setup-uv@v6
-        with:
-          version: "0.10.4"
-          enable-cache: true
-          cache-dependency-glob: backend/uv.lock
-
-      - name: Version (from the tag, else from pubspec.yaml)
-        run: |
-          case "$GITHUB_REF" in
-            refs/tags/v*) version="${GITHUB_REF_NAME#v}" ;;
-            *) version="$(sed -n 's/^version: \([^+]*\).*/\1/p' client/pubspec.yaml)" ;;
-          esac
-          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Version must look like 1.2.3, got '$version'"; exit 1; }
-          echo "VERSION=$version" >> "$GITHUB_ENV"
-
-      - name: Build the installer
-        run: make client-dmg FLUTTER_BUILD_ARGS="--build-name=$VERSION --build-number=$GITHUB_RUN_NUMBER --dart-define=TALA_VERSION=$VERSION"
-
-      - name: Check that it opens and starts
-        run: |
-          hdiutil attach -quiet -nobrowse -mountpoint "$RUNNER_TEMP/dmg" client/build/TALA-Health.dmg
-          ditto "$RUNNER_TEMP/dmg/TALA Health.app" "$RUNNER_TEMP/TALA Health.app"
-          hdiutil detach -quiet "$RUNNER_TEMP/dmg"
-          codesign --verify --deep --strict "$RUNNER_TEMP/TALA Health.app"
-          "$RUNNER_TEMP/TALA Health.app/Contents/MacOS/tala_health" &
-          pid=$!
-          log="$HOME/Library/Containers/health.tala.talaHealth/Data/Library/Application Support/TALA Health/server.log"
-          for _ in $(seq 300); do
-            kill -0 "$pid" || { echo "The app stopped on its own"; exit 1; }
-            grep -q "Ready on" "$log" 2>/dev/null && break
-            sleep 1
-          done
-          grep -q "Ready on" "$log" || { cat "$log"; echo "The server in the app did not start"; exit 1; }
-          kill -9 "$pid"
-          sleep 5
-          if pgrep 'tala-server|redis-server'; then echo "The server did not stop with the app"; exit 1; fi
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: TALA-Health-macOS
-          path: client/build/*.dmg
-          if-no-files-found: error
-          retention-days: 30
-
   hospital-server:
     needs: tests
     uses: ./.github/workflows/hospital-server.yml
 
   release:
     name: GitHub release
-    needs: [windows, macos, hospital-server]
+    needs: [windows, hospital-server]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:

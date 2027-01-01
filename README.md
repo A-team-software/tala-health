@@ -15,15 +15,14 @@ make setup    # third-party code + backend environment + git hook (then the weig
 make run      # the server, on http://127.0.0.1:8000 (API only, Django)
 make account  # create an account (asks for a name, a role and a 4-digit PIN)
 make test
-make client-run   # the desktop app (Flutter), with the server running
-make client-dmg   # the macOS installer for hospitals: app, server and model in one file
+make client-run   # the desktop app (Flutter), on Windows, with the server running
 make hospital-server-bundle   # optional server sharing accounts between a hospital's computers
 ```
 
 Changes go through a pull request: the git hook refuses a push to `master`.
 
 CI (`.github/workflows/ci.yml`) runs the tests on each pull request and on `master`. `installers.yml` builds the
-Windows and macOS installers, which contain the server and the model and work without internet (see
+Windows installers, which contain the server and the model and work without internet (see
 [client/README.md](client/README.md)). The tests that need the real model
 weights (`make test-model`) run locally only, because the weights are not in git.
 

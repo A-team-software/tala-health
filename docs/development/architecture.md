@@ -23,7 +23,7 @@ tala-health/
 │   │   ├── desktop/         The program inside the desktop app: web server, Redis and worker
 │   │   └── shared/          Configuration (TALA_* environment variables, read only here), log file, background work
 │   └── tests/               unit/ (domain, use cases), api/ (HTTP with fakes), integration/ (real model)
-├── client/                  Flutter desktop app (Windows, macOS) that clinicians install; talks to the API
+├── client/                  Flutter desktop app (Windows) that clinicians install; talks to the API
 ├── central/                 TALA Central: the team's server for all hospitals (Next.js, MongoDB)
 ├── packaging/               Turns the server into a program without Python (PyInstaller), put inside the desktop app
 ├── research/                Evaluation and experiments; never imported by the backend
@@ -92,7 +92,7 @@ with and without the queue. Redis is not a database here: it holds an exam in me
 The composition root (`api/container.py`) is the only place that knows which adapters are used.
 Tests replace them with fakes and never load a model.
 
-**Chest CT scans** take about 20 s with an Apple GPU, and 70 s on the processor of the same computer (Apple M4). So
+**Chest CT scans** take about 70 s on the processor of an Apple M4. So
 they have their own queue and worker, which `desktop/` starts only where Sybil's weights are installed: mammograms never wait
 behind a scan. Their request waits up to 15 minutes. On that processor, a scan takes 5 GB of memory,
 instead of 17 GB, because `chest/infrastructure/sybil_net.py` works on a few slices at a time. Nothing was measured on a hospital's

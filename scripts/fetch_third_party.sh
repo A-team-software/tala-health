@@ -10,7 +10,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 mkdir -p "$ROOT/third_party"
 cd "$ROOT/third_party"
 
-# name -> "url commit". A case statement, not an associative array: macOS ships bash 3.2.
+# name -> "url commit".
 source_of() {
   case "$1" in
     Mammo-CLIP) echo "https://github.com/batmanlab/Mammo-CLIP.git 0d68563352c06784400080e140ae3d447e779283" ;;

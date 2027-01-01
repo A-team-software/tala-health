@@ -79,7 +79,7 @@ def receive(manifest: Manifest, file: File, source: Source) -> Path:
 
 def from_url(url: str) -> Source:
     def read(start: int) -> Iterator[bytes]:
-        import certifi  # the packaged server finds no certificates on macOS
+        import certifi  # Windows can lack a recent certificate
 
         context = ssl.create_default_context(cafile=certifi.where())
         context.load_default_certs()

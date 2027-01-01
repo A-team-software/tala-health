@@ -127,7 +127,7 @@ class Settings:
     cancer_head: Path | None = None  # re-trained cancer head for a site (research/finetune/adapt_to_site.py)
     model_dir: Path | None = None
     sybil_dir: Path | None = None
-    device: str | None = None  # "cpu" to leave the GPU unused; by default the Apple GPU when there is one
+    device: str | None = None  # where PyTorch runs the models; the processor by default
 
     @property
     def mammo_clip_weights(self) -> Path:

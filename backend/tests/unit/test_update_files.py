@@ -47,6 +47,11 @@ def test_a_mistake_in_a_signed_file_is_refused(wrong):
         read(signed(files={"windows": entry(**wrong)}), PUBLIC)
 
 
+def test_a_version_signed_when_there_was_a_mac_app_keeps_its_windows_files():
+    files = {system: entry() for system in ("windows", "macos", "macos-app")}
+    assert list(read(signed(files=files), PUBLIC).files) == ["windows"]
+
+
 def test_versions_are_compared_as_numbers():
     assert numbers("1.10.0") > numbers("1.9.9") and numbers("1.2") < numbers("1.2.1")
 
