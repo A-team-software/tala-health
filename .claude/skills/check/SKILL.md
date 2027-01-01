@@ -28,8 +28,8 @@ Run every row that applies, from the repository root:
 | Only docs or skills | `python3 .claude/skills/update-docs/check-links.py`, and try the commands they mention |
 | Agents, skills, rules, `CLAUDE.md` | also the `review-instructions` skill |
 
-**Save time, not checks.** Rows that do not depend on each other run at the same time, two or three at once on a computer with 8 GB of memory. For `make test`, `.claude/skills/check/server-tests.sh` runs the same tests in three
-groups, and counts them: about 2 minutes instead of 5. It replaces `make test` wherever that is asked. Run nothing else with it on a small computer: a test that waits too long fails.
+**Save time, not checks.** Rows that do not depend on each other run at the same time. For `make test`, `.claude/skills/check/server-tests.sh` runs the same tests in three
+groups, and counts them: about 2 minutes instead of 5. It replaces `make test` wherever that is asked. With 8 GB of memory or less, run it alone: a test that waits too long fails.
 
 **The app's tests need the version of Flutter in `.github/workflows/ci.yml`, or a later one** (`flutter --version`). With an older one, `flutter pub get` fails: the check is "not run", and the user decides the update. From WSL, Flutter for Windows cannot
 work in the Linux folder: run it in a copy of `client/` and `docs/` on the Windows disk.

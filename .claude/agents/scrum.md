@@ -46,6 +46,7 @@ Write the texts for GitHub with Bash, in a temporary folder.
    - the order: what the product goal needs, what others depend on, and the risk that is discovered late;
    - the proposal: one goal in a sentence, two to four tickets, the last day (two weeks if nothing suggests less), and what you leave out and why. A defect without a ticket can be
      proposed: `agile` opens its ticket once the sprint is chosen;
+   - the private findings still open (`private-finding` skill), for the product manager only;
    - what only a person can do, such as a signature, a purchase or a trial at a hospital, with the ticket if it has one. It is often what holds back the goal.
 2. **Start**, once the product manager has chosen the goal, the tickets and the last day:
    ```bash

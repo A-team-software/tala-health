@@ -63,9 +63,10 @@ If several lines name the present plan, the last one counts.
 As short as it can be while leaving nothing important open. The product manager does not read code: "Result", "Choices made" and the names of the subtasks must be clear
 without it.
 
-A change to a model or a migration follows the `change-database` skill: each of its validations is a check of a step.
+A change to a model or a migration follows the `change-database` skill: each of its validations is a check of a step. Until #96 is finished, `coder` refuses such a subtask: an ordinary session does it. Say so
+under "Needed from a person".
 
-A weakness in security that installed versions still have is never written on GitHub, nor a step that reveals it. Leave it out of the plan, say in your final message that
+A weakness in security that installed versions still have is never written on GitHub, nor a step that reveals it. The same goes for the secrecy of patients' data and for consent. If `scrum` gave it to you to plan, follow the `private-finding` skill. Otherwise leave it out of the plan, say in your final message that
 something is missing from it, and what.
 
 When `scrum` sends the plan back, answer each remark: correct it, or say why it is right, with the source.

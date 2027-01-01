@@ -12,7 +12,8 @@ A fault that was only read in the code may not exist: something else can prevent
    ```bash
    git fetch -q origin && git worktree add --detach <main folder>/.claude/worktrees/fault-<short-name> origin/master
    ```
-   The main folder is the first one of `git worktree list`. Start each command with `cd <full path of the copy> &&`. For the server, `uv sync --frozen` in its `backend/`.
+   The main folder is the first one of `git worktree list`. Start each command with `cd <full path of the copy> &&`. For the server, first `scripts/fetch_third_party.sh Mammo-FM`, then `uv sync --frozen` in its `backend/`.
+   Any agent may write in this copy, even one that changes no file elsewhere: nothing of it is committed.
 3. **Write one test** beside those that already cover this code, with their fakes. It asserts what *should* happen, so it fails because of the fault. Never use real data, an account database, a hospital's address or key.
    Two programs that speak to each other are tested with the real code of both sides: a fake of the other side hides their disagreement.
    ```bash

@@ -31,9 +31,9 @@ Read the file. For a migration that changes data, write first the test that star
 
 | Step | How | Good when |
 |---|---|---|
-| 1. Complete | `uv run --frozen python manage.py makemigrations --check --dry-run`<br>`git diff --name-only --diff-filter=a "$last" -- 'backend/src/tala/*/migrations/*'` | "No changes detected", then nothing |
+| 1. Complete | `uv run --frozen python manage.py makemigrations --check --dry-run`<br>`git diff --name-only --diff-filter=a "$last" -- ':/backend/src/tala/*/migrations/*'` | "No changes detected", then nothing |
 | 2. SQL | `uv run --frozen python manage.py sqlmigrate <app> <number>` | No `DROP` or `RENAME` of what `$last` uses. On SQLite, a table can be made again: read what is copied |
-| 3. SQLite, with rows | In a copy of `$last` (`git worktree add --detach <folder> "$last"`), `migrate`, then add accounts, exams and log lines by its own code. Keep a copy of the file. With the new code, `migrate` | The same rows are read, compared one by one |
+| 3. SQLite, with rows | In a copy of `$last` (`git worktree add --detach <folder> "$last"`, then there `scripts/fetch_third_party.sh Mammo-FM`, and `uv sync --frozen` in `backend/`), `migrate`, then add accounts, exams and log lines by its own code. Keep a copy of the file. With the new code, `migrate` | The same rows are read, compared one by one |
 | 4. PostgreSQL, with rows | The same, in a test beside those of `backend/tests/api/test_hospital_server.py`, which start their own server | The same rows. Write the version: `SHOW server_version`. Another one than 18 is "not run on 18" |
 | 5. Going back | With the code of `$last`, on the converted file: read, then add a row in **each** table changed | Both work. If not, going back needs the copy: the product manager must know |
 | 6. Power cut | On a copy of the file of step 3, start `migrate`, stop it with `kill -9` at three different moments, then run it again | It finishes, and the rows are those of step 3 |

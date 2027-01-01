@@ -39,7 +39,8 @@ wrong = []
 for file in files:
     text = read(file)
     if file.endswith(".md"):
-        for link in re.findall(r"\]\(([^)\s]+)\)", re.sub(r"`[^`\n]*`", "", without_code(text))):
+        for link in re.findall(r"""\]\((?:<([^>\n]+)>|([^)\s]+))(?:\s+"[^"\n]*")?\)""", re.sub(r"`[^`\n]*`", "", without_code(text))):
+            link = link[0] or link[1]
             path, _, anchor = link.partition("#")
             if re.match(r"[a-z]+:", path):
                 continue
