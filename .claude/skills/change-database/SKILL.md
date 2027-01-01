@@ -7,7 +7,7 @@ description: Carry out, step by step, the validations that TALA Health's databas
 
 The rules are in `.claude/rules/database.md` (DB-1 to DB-27): read them first. This page says how to do its list "Before a change is accepted". Hospitals have no copy of this data elsewhere.
 
-**Not yet for the `coder` agent.** Until #96 is finished, which proves these steps on the hospitals' PostgreSQL 18, `coder` and `reviewer` still answer `blocked` for a model or a migration. An ordinary session can do it, when the product manager asked for
+**Not yet for the `coder` agent.** Until #96 is finished, which proves these steps on the hospitals' PostgreSQL 18, `coder` still answers `blocked` for a model or a migration. The main session can do it, when the product manager asked for
 that change, and says which steps did not run.
 
 ## Before writing it

@@ -8,7 +8,7 @@ description: Have a change to TALA Health's agents, skills, rules, CLAUDE.md or 
 An instruction has no test. A reader who did not write it, and who follows it case by case, finds what its author cannot see: a dead end, two files that disagree, a sentence with two meanings.
 
 1. **Commit** the change on its branch, without pushing. The reader judges that commit.
-2. **List the cases**: three to eight situations that the instruction must handle, among them the first time, the ordinary one, nothing to do, a missing answer, a refusal then a correction, and being called directly instead of by `scrum`.
+2. **List the cases**: three to eight situations that the instruction must handle, among them the first time, the ordinary one, nothing to do, a missing answer, a refusal then a correction, and being called directly instead of by the main session.
 3. **Call one agent** (`general-purpose`) with this, and not your own opinion of the change:
    - the commit, and the request of the product manager word for word;
    - the files to read whole: those changed, and those that speak of the same thing (`git grep` the name of the agent or the skill);

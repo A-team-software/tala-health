@@ -5,42 +5,32 @@ description: Commit the current work on its branch, push it and open (or update)
 
 # Open a pull request
 
-The `coder` agent follows the last part instead of steps 2 and 4 to 6.
+A change of `coder` arrives here at step 4: it is already committed, checked and reviewed.
 
 1. **Right branch**: `git branch --show-current` must not be `master`. If it is, create the branch first (`CLAUDE.md`).
    If this branch's pull request is already merged, start a new branch.
-2. **Checks**: the `check` skill has passed on the final version of the files.
-3. **Commit** only the files of this task, by name: `git add <files>`, never `git add -A`. Read `git diff --cached` first:
+2. **Commit** only the files of this task, by name: `git add <files>`, never `git add -A`. Read `git diff --cached` first:
    no patient image, secret or unrelated change. The message says what changes for the user of the code, as in "Add a
-   release skill", not "fix".
-4. **Push**: `git push -u origin HEAD`. Never force-push without asking.
-5. **Open it**, or if `gh pr view` shows one for this branch, update its description when it is no longer true:
+   release skill", not "fix". Then the `check` skill passes on that commit.
+3. **Review** that exact commit, before any push (DEP-3): the `reviewer` agent, or the `review-instructions` skill for agents, skills, rules, `CLAUDE.md` and the workflow page.
+   A correction is a new commit, which is reviewed again.
+4. **Push only the commit that passed.** Stop if the first command prints something else than `same`:
    ```bash
-   gh pr create --base master --title "<what it does>" --body-file <file>
-   ```
-   The description is for someone who has not seen the conversation: what changes and why, how it was checked, and what
-   was not checked or needs attention. A few lines are enough. Add a screenshot only if it shows no patient data.
-6. **Follow the tests** in the background: `gh pr checks --watch`. If one fails, read it with
-   `gh run view <run id> --log-failed`, fix it on the branch and push again.
-7. **Report** the link, the state of the tests, and anything the user must decide. Do not merge.
-
-## For the coder agent
-
-The commit exists, was checked, and `reviewer` passed it. Nothing else may be pushed. From the folder of the subtask:
-
-1. **Compare**, and stop if it prints something else than `same`:
-   ```bash
-   passed=<full number in the report of reviewer>
+   passed=<full number that the review gives>; branch=$(git branch --show-current)
    [ "$(git rev-parse HEAD)" = "$passed" ] && [ -z "$(git status --porcelain)" ] && echo same
+   git push origin "${passed}:refs/heads/${branch}"
    ```
-2. **Push only that commit**: `git push origin "${passed}:refs/heads/<branch>"`. Keep the braces: without them, zsh changes the name.
-3. **Open it**: `gh pr create --base master --head <branch> --title "<what it does>" --body-file <file>`. The description follows DEP-2, 5, 7 and 8 (`.claude/rules/deployment.md`), links to the review, and ends with
-   `Closes #<subtask>`. If `gh pr view <branch>` shows one that is open, update its description with `gh pr edit` instead. Add `--draft` if the change touches the model or its packaging, and `make test-model` or `make server-bundle` did not run.
-4. **Read back**: `gh pr view <branch> --json headRefOid --jq .headRefOid` is the commit that passed.
-5. **Follow the jobs** as in step 6 above, but correct and push nothing. One that GitHub did not start is "not run", neither passed nor failed. The reason:
+   Keep the braces: without them, zsh changes the name. Never force-push without asking.
+5. **Open it**, or if `gh pr view <branch>` shows one that is open, update its description when it is no longer true:
+   ```bash
+   gh pr create --base master --head <branch> --title "<what it does>" --body-file <file>
+   ```
+   The description follows DEP-2, 5, 7 and 8 (`.claude/rules/deployment.md`), and is for someone who has not seen the conversation. A few lines are enough. It gives the result of the review, and ends with `Closes #<ticket>` if there is one, or
+   `Part of #<ticket>` when other parts of the plan follow. Add `--draft` if the change touches the model or its packaging, and `make test-model` or `make server-bundle` did not run: a person's result ends the draft. Add a screenshot only if it shows no patient data.
+   Then `gh pr view <branch> --json headRefOid --jq .headRefOid` must be the commit that passed.
+6. **Follow the tests** in the background: `gh pr checks --watch`. If one fails, read it with `gh run view <run id> --log-failed`. One that GitHub did not start is "not run", neither passed nor failed; the reason:
    ```bash
    gh api "repos/{owner}/{repo}/check-runs/<job>/annotations" --jq '.[].message'
    ```
-   When a job really fails, report it to `scrum`. A correction is a new commit, which starts again from step 1 once `reviewer` passed it.
-
-Once the pull request is open, only `scrum` makes it a draft, or ends the draft.
+   A correction goes back to step 2. `coder` corrects nothing by itself here: it reports the failure.
+7. **Report** the link, the state of the tests, and anything the user must decide. Do not merge.

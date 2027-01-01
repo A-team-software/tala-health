@@ -13,8 +13,8 @@ A fault that is only in code not yet published, or that only loses time, is an o
 
 ## Who does what
 
-- **Any agent** that finds one writes nothing on GitHub, and describes it in its final message. `scrum` or the session that called it passes it on.
-- **`scrum`, or an ordinary session,** records it, after the product manager's yes for that finding. No other agent does.
+- **Any agent** that finds one writes nothing on GitHub, and describes it in its final message. The session that called it passes it on.
+- **The main session** records it, after the product manager's yes for that finding. No other agent does.
 - **Never in it**: the name of a hospital or a patient, real data, a key, a ready-made attack.
 
 ## Record it
@@ -35,8 +35,8 @@ If GitHub refuses, nothing is recorded: say so, and keep it at the top of the me
 
 ## Follow it
 
-- **Planning and coding**: `scrum` gives the real reason in its message to each agent. The plan, the commit, the names of the tests and the review stay as neutral as the ticket.
-- **When preparing a version or a sprint**, `scrum` lists the drafts, and gives the product manager those still open, in Claude Code only.
+- **Planning and coding**: the main session gives the real reason in its message to each agent. The plan, the commit, the names of the tests and the review stay as neutral as the ticket.
+- **When preparing a version or a sprint**, the main session lists the drafts, and gives the product manager those still open, in Claude Code only.
 - **Corrected**: once the version with the correction is published, write its number in the advisory (`gh api -X PATCH "repos/{owner}/{repo}/security-advisories/<ghsa_id>" --input <file.json>`).
 - **Closed**: once the hospitals have that version, and the product manager agrees: `state` becomes `closed`.
 - **Never `published`**: that makes it public. Only the product manager does it, on GitHub.

@@ -1,7 +1,7 @@
 # The diagrams of TALA Health
 
-They show the code as it is on `master`, so that everyone can follow it and use the same words. To change how something works, change a diagram or say it in words: the `uml` agent then says what differs from the code. How they are made:
-[agent-workflow.md](../development/agent-workflow.md#the-diagrams-and-the-design).
+They show the code as it is on `master`, so that everyone can follow it and use the same words. To change how something works, change a diagram or say it in words: Claude Code then says what differs from the code. How they are made:
+[agent-workflow.md](../development/agent-workflow.md#the-diagrams).
 
 ## The map of the codebase
 

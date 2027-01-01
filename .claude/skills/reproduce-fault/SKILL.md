@@ -32,6 +32,6 @@ A fault that was only read in the code may not exist: something else can prevent
 | **Read in the code** | Not tried: say why |
 | **Reported** | Someone saw it: who, when, which version |
 
-Give the scenario, the degree, who is concerned (a patient or their data first), the versions, the file and line of the cause, and the test. Do not correct it on the way: `scrum` proposes the ticket, and the test becomes the first one of the correction.
+Give the scenario, the degree, who is concerned (a patient or their data first), the versions, the file and line of the cause, and the test. Do not correct it on the way: the main session proposes the ticket, and the test becomes the first one of the correction.
 
 **Before writing anything on GitHub**: if it is a weakness in security, or concerns the secrecy of a patient's data or their consent, in a version that hospitals have, use the `private-finding` skill instead.
