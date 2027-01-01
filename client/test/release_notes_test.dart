@@ -23,7 +23,7 @@ void main() {
   });
 
   test('every published version has its notes', () {
-    final history = File('../docs/releasing.md').readAsStringSync();
+    final history = File('../docs/development/releasing.md').readAsStringSync();
     final published = RegExp(r'^### v(\d+\.\d+\.\d+)', multiLine: true).allMatches(history).map((m) => m[1]).toList();
     expect(published, isNotEmpty);
     expect(files.keys, containsAll(published));

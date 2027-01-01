@@ -66,8 +66,8 @@ hospitals and machines in China.
 - It must be measured again on patients of that hospital who were not used here. Doctors choose which exams they share, so these
   are not a fair sample of all patients.
 - TALA Central knows exams, not patients: a woman who came twice may be on both sides of the comparison.
-- To give it to hospitals, package it with the patients it was measured on: [docs/updates.md](../docs/updates.md#for-a-new-model).
-- The licence of Mammo-CLIP applies to the new layer too ([docs/licences.md](../docs/licences.md)).
+- To give it to hospitals, package it with the patients it was measured on: [docs/hospitals/updates.md](../docs/hospitals/updates.md#for-a-new-model).
+- The licence of Mammo-CLIP applies to the new layer too ([docs/legal/licences.md](../docs/legal/licences.md)).
 
 ## `smoke/`: checks for the other models set up on this machine
 

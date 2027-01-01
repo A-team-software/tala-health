@@ -21,7 +21,7 @@ files = [
 ]
 missing = [f for f in files if not (REPO / f).is_file()]
 if missing:
-    raise SystemExit("Missing: " + ", ".join(missing) + ". See docs/setup.md.")
+    raise SystemExit("Missing: " + ", ".join(missing) + ". See docs/development/setup.md.")
 datas = [(str(REPO / f), str(Path(f).parent)) for f in files]
 datas.append((version_file(REPO), "."))
 
@@ -42,7 +42,7 @@ if not all((sybil / name).is_file() for name in sybil_files):
     raise SystemExit("Missing: artifacts/weights/sybil. Run scripts/fetch_sybil_weights.sh.")
 datas += [(str(sybil / name), "artifacts/weights/sybil") for name in sybil_files]
 
-# Their licences require it (docs/licences.md).
+# Their licences require it (docs/legal/licences.md).
 datas += [
     (str(REPO / "packaging/NOTICE.txt"), "licences"),
     (str(REPO / "third_party/Mammo-CLIP/LICENSE.txt"), "licences/Mammo-CLIP"),

@@ -30,7 +30,7 @@ only, while a request waits. `make run` and the hospital server work without it.
   *Check:* `test_says_so_when_redis_is_stopped`. Not yet so in one case: when Redis is full as the worker writes its answer, the answer is lost and the request waits until its limit.
 - **RD-11. The answers are the same with and without the queue.** A new kind of analysis works both ways, and has its own queue if it is slow.
 - **RD-12. No `KEYS`, `FLUSHALL`, `FLUSHDB` or `CONFIG SET`** in the program: they stop or empty what other requests use.
-- **RD-13. Stay on Redis 7.2**, pinned in `scripts/fetch_redis.sh`: later versions have another licence (`docs/licences.md`).
+- **RD-13. Stay on Redis 7.2**, pinned in `scripts/fetch_redis.sh`: later versions have another licence (`docs/legal/licences.md`).
 - **RD-14. Tests use `fakeredis`**, never a Redis that is already running on the computer.
 - **RD-15. Messages are JSON, never `pickle`**: reading a `pickle` can run a program hidden in it. Celery's `accept_content` stays at JSON only.
 - **RD-16. An analysis runs once.** No automatic retry, and `task_acks_late` stays off: an exam that stops the worker would stop it again each time. The person who asked is told, and decides.

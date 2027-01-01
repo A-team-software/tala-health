@@ -5,7 +5,7 @@ description: Start the TALA Health server and desktop app from the source code w
 
 # Try the app
 
-Needs the weights in `artifacts/` (`docs/setup.md`). Use a temporary database and another port than 8000, to leave the
+Needs the weights in `artifacts/` (`docs/development/setup.md`). Use a temporary database and another port than 8000, to leave the
 user's own server and accounts alone.
 
 1. **Account and server**, from the repository root. `<temp>` is a new temporary folder, written as an absolute path. In a

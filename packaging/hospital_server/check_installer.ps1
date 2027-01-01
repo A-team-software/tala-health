@@ -73,7 +73,7 @@ if ((Get-UpdateBackups).Count -le $before) { throw "No backup before updating th
 Find-In (Use-Menu "1") "(- Ancien, Administrateur)" | Out-Null
 Write-Host "Updated the published version, after a backup, with its accounts"
 
-# Back to the published version, and forward again: docs/going-back.md.
+# Back to the published version, and forward again: docs/hospitals/going-back.md.
 Use-Menu "2", "Apres", "4826", "4826", "1" | Out-Null
 # Version 1.1.0 does not wait until the files are free: it may have to be run again, as the procedure says.
 try { Install $Previous } catch { Write-Host "Second try: $_"; Start-Sleep -Seconds 20; Install $Previous }

@@ -9,6 +9,17 @@ What to draw and what it means: `.claude/rules/UML_DESIGN_RULES.md`. This page s
 
 ## The files
 
+```
+docs/diagrams/
+├── README.md       the list, how to read a diagram, the glossary
+├── overview.md     the packages, and which one uses which
+├── server/         one file for each package of backend/src/tala: server/breast.md
+├── app/            core.md, and one file for each feature of client/lib: app/history.md
+└── scenarios/      what crosses several parts, once the product manager has chosen it
+```
+
+Only `README.md` and `overview.md` are directly in the folder. A file has the name of its package or feature, with hyphens. Where a page goes in the rest of `docs/`: `docs/README.md`.
+
 `docs/diagrams/README.md` has the list of the diagrams, each with the question it answers, then the glossary:
 
 ```markdown
@@ -37,7 +48,7 @@ What was left out and could surprise the reader.
 ```
 
 - "Sources" holds every file that could make the diagram wrong: it is how a later change is noticed.
-- **The map of the codebase** comes first in the list: `overview.md` for the packages, then one file for each package, with its class diagrams. A module made of functions is a box marked `<<module>>`. Every class is drawn, or named under "Not
+- **The map of the codebase** comes first in the list: `overview.md` for the packages, then one file for each package, in `server/` or `app/`, with its class diagrams. A module made of functions is a box marked `<<module>>`. Every class is drawn, or named under "Not
   shown". A package without an interaction worth following says so in place of the scenario.
 - About ten boxes at most. Beyond that, split by layer or by subject.
 - No patient, hospital, secret or security weakness: the repository can be public.

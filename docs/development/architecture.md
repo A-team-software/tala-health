@@ -28,7 +28,7 @@ tala-health/
 ├── packaging/               Turns the server into a program without Python (PyInstaller), put inside the desktop app
 ├── research/                Evaluation and experiments; never imported by the backend
 ├── samples/                 Two public mammography exams (4 views each) to try the app
-├── docs/                    This file, setup, licences, model notes
+├── docs/                    Diagrams, and pages for developers, hospitals and licences: docs/README.md has the list
 ├── scripts/                 Repository tooling (fetch third-party code)
 ├── third_party/   (ignored) Upstream research repos, pinned by scripts/fetch_third_party.sh
 ├── artifacts/     (ignored) Model weights and demo cases
@@ -48,7 +48,7 @@ The programs choose their settings with `config.export` before Django starts, so
 | | Server | Account |
 |---|---|---|
 | **Installed app** (default) | Inside the app with its own Redis and worker, started and stopped by it (`desktop/`, client `core/local_server.dart`). Listens on 127.0.0.1 on a free port: nothing leaves the computer | Made by each person in the app (`POST /api/auth/register`): the first is an administrator, the others need a licence. An administrator can also make them |
-| **Installed app with a hospital server** | Same, for the analysis. Logins are checked by the hospital server (`hospital_server/`), another program on the hospital's network, without a model: [hospital-server.md](hospital-server.md) | On the hospital server: in its menu, by an administrator in any connected app, or by each person in a connected app, as above |
+| **Installed app with a hospital server** | Same, for the analysis. Logins are checked by the hospital server (`hospital_server/`), another program on the hospital's network, without a model: [hospital-server.md](../hospitals/hospital-server.md) | On the hospital server: in its menu, by an administrator in any connected app, or by each person in a connected app, as above |
 | **Analysis server** (its address is set under Réglages) | `make run` on one computer, used by several apps | Created by an administrator (`make account`) |
 
 All run the same code. The packaged server keeps the repository's layout, so `shared/config.py` finds its files the same
@@ -154,15 +154,15 @@ other, login carries a `warning` that says which one to update. It also has one 
 | `POST /api/central/items` | Hospital server only: what its computers have for TALA Central |
 | `POST /api/breast/exams/incoming`, `GET /api/breast/exams/deleted?after=` | Hospital server only: a computer gives its exams, and follows the deletions (`hospital_link/exams.py`) |
 
-**TALA Central** ([central/README.md](../central/README.md)) is optional. Once connected, the figures of each analysis and the
+**TALA Central** ([central/README.md](../../central/README.md)) is optional. Once connected, the figures of each analysis and the
 doctors' opinions wait in the database until they can be sent, then are deleted (`tala/central/service.py`). A computer gives
 them to its hospital server, which sends them. Images wait there only after the team, the administrator and the doctor agreed:
 rebuilt from their pixels, with everything beside the breast painted black.
 
-**Updates** ([updates.md](updates.md)) come from the private GitHub releases, through temporary links that TALA Central gives to
+**Updates** ([updates.md](../hospitals/updates.md)) come from the private GitHub releases, through temporary links that TALA Central gives to
 connected hospitals (`GET /api/v1/updates` there), or from a USB stick.
 
-**The model** has its own versions ([updates.md](updates.md#for-a-new-model)). The installed app runs the one in the computer's data folder, which
+**The model** has its own versions ([updates.md](../hospitals/updates.md#for-a-new-model)). The installed app runs the one in the computer's data folder, which
 `updates/installed_model.py` chooses before Django starts; `make run` uses the files of the repository. Sybil is kept in the data
 folder too (`chest-model/`), but has no versions of its own: a full installer brings it, or replaces it.
 

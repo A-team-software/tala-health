@@ -132,7 +132,7 @@ def _fetch(tag: str, needed: list[str], others: list[str], folder: Path) -> None
 
 def release(key_file: Path, version: str, folder: Path, notes: str, url: str) -> None:
     if not key_file.is_file():
-        sys.exit(f"The key is not here: {key_file}. Only the person who keeps it can sign (docs/updates.md).")
+        sys.exit(f"The key is not here: {key_file}. Only the person who keeps it can sign (docs/hospitals/updates.md).")
     fetch(version, folder)
     made = sign(key_file, version, folder, notes, url)
     print("\nTo give it to hospitals:")
@@ -164,7 +164,7 @@ def sign_model(key_file: Path, version: str, folder: Path, notes: str) -> Path:
 
 def release_model(key_file: Path, version: str, folder: Path, notes: str) -> None:
     if not key_file.is_file():
-        sys.exit(f"The key is not here: {key_file}. Only the person who keeps it can sign (docs/updates.md).")
+        sys.exit(f"The key is not here: {key_file}. Only the person who keeps it can sign (docs/hospitals/updates.md).")
     _fetch(f"model-v{version}", [f"tala-model-{version}.zip"], [], folder)
     made = sign_model(key_file, version, folder, notes)
     print(f"\nTo give it to hospitals: TALA Central > Versions, with the file\n  {made}\n"

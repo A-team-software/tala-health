@@ -6,7 +6,7 @@ argument-hint: "[installers | 1.2.3 | sign 1.2.3]"
 
 # Installers and releases
 
-`docs/releasing.md` is the project's page on releasing: read it first. It has the reasons, the known limits and the history.
+`docs/development/releasing.md` is the project's page on releasing: read it first. It has the reasons, the known limits and the history.
 
 `.github/workflows/installers.yml` builds the installers (the app for Windows and macOS, the hospital server for Windows):
 
@@ -50,7 +50,7 @@ successful run, if its files have expired, or if the user needs newer commits: s
    `gh run watch <databaseId> --exit-status`.
 6. **Verify**: `gh release view vX.Y.Z --json url,assets` lists `TALA-Health-Setup.exe`, `TALA-Health.dmg`,
    `TALA-Health-Server-Setup.exe`, and the two without the model: `TALA-Health-Update.exe` and `.dmg`. Give the link.
-7. **Update `docs/releasing.md`**, only once the release is verified:
+7. **Update `docs/development/releasing.md`**, only once the release is verified:
    - add the version at the top of "History", in the form of the entries there: date, commit, link, changes that matter to
      users, known limits, and what was tested on a real computer (say "not yet" rather than guess);
    - correct anything on the page that this release made untrue (signing, demo cases, DICOM formats, systems, licence), and
@@ -68,14 +68,14 @@ pushed tag without asking.
 
 ## Sign it for the hospitals
 
-`docs/updates.md` explains it. Signing is what makes every hospital accept a version: a mistake cannot be taken back once it is
+`docs/hospitals/updates.md` explains it. Signing is what makes every hospital accept a version: a mistake cannot be taken back once it is
 announced. Only a version already published on GitHub.
 
 1. **Check**:
    - the key is on this computer: `ls ~/tala-update.key`. If not, only the person who keeps it can do this: stop and say so.
      **Never read, print, copy, move or commit that file**, and never run the `key` command: the public key is already in
      `backend/config/update_key.txt`, and hospitals would refuse another one;
-   - the version was tried on a real Windows PC ("History" in `docs/releasing.md`). If not, say it plainly before asking.
+   - the version was tried on a real Windows PC ("History" in `docs/development/releasing.md`). If not, say it plainly before asking.
 2. **Write the notes**: the "Signed note" of the `release-notes` skill, one or two sentences in French.
 3. **Ask for confirmation**, showing the version and the notes. Wait for the answer, even if the version was given: the yes to
    publish on GitHub does not count for this.
@@ -90,13 +90,13 @@ If it says that hospitals would refuse it, the key is not the right one: do not 
 
 ## A new model
 
-It has its own versions, releases (`model-vX.Y.Z`) and signature: follow "For a new model" in `docs/updates.md`. Two separate
+It has its own versions, releases (`model-vX.Y.Z`) and signature: follow "For a new model" in `docs/hospitals/updates.md`. Two separate
 confirmations, as above: one to publish, one to sign. Before the second, show the evaluation's figures and ask who, on the clinical
 side, agreed to them. Never package a model whose evaluation did not conclude that it can be used.
 
 ## Always remind the user, in a line or two
 
-- **Licence**: do not give the installers to a hospital or a client before BatmanLab agrees (`docs/licences.md`). If that
+- **Licence**: do not give the installers to a hospital or a client before BatmanLab agrees (`docs/legal/licences.md`). If that
   file says it is settled, drop this reminder.
 - They are not signed (warning on Windows, blocked on other Macs) and have no demo cases. `make client-dmg` builds a macOS
-  one with them. Check `docs/releasing.md`: this may have changed.
+  one with them. Check `docs/development/releasing.md`: this may have changed.

@@ -38,7 +38,7 @@ The first login asks to choose a password.
    the code. On a computer connected to a hospital server, this connects that server, so do it once per hospital.
 3. Figures arrive within seconds when there is internet, and at least every 15 minutes as a sign of life. Otherwise they wait.
 
-**New versions** are announced in Versions, with their signed file: [docs/updates.md](../docs/updates.md).
+**New versions** are announced in Versions, with their signed file: [docs/hospitals/updates.md](../docs/hospitals/updates.md).
 
 To let hospitals download them, give TALA Central a key to the private GitHub releases. On GitHub: Settings > Developer settings >
 Fine-grained tokens, with access to **only this repository** and the permission **Contents: Read-only**. Put it in `GITHUB_TOKEN`

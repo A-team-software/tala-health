@@ -10,7 +10,7 @@ paths:
 
 # Backend API rules
 
-They protect the server on each computer, the hospital server and TALA Central. How the code is organised: `docs/architecture.md`.
+They protect the server on each computer, the hospital server and TALA Central. How the code is organised: `docs/development/architecture.md`.
 
 ## Who may do what
 
@@ -54,9 +54,9 @@ They protect the server on each computer, the hospital server and TALA Central. 
 - **API-16. The alert threshold and the performance figures come from the model card**, never from a constant in the code.
 - **API-17. It works without internet and on Windows**: no call to the outside during an analysis, no path written with `/`, no program that a hospital's computer does not have. A slow or
   absent network has a time limit, and never blocks an analysis.
-- **API-18. A new library has a reason, a licence allowed by `docs/licences.md`, a pinned version in the lock file, and passes `make audit`.** It also makes the installers larger.
+- **API-18. A new library has a reason, a licence allowed by `docs/legal/licences.md`, a pinned version in the lock file, and passes `make audit`.** It also makes the installers larger.
 - **API-19. New behaviour has a test that fails without it**, through HTTP when it is an endpoint, with fakes and not the model. The refused cases are tested too: no login, wrong role, bad
   input.
 - **API-20. No error is swallowed.** Catch the exception that is expected, and log what a person needs to repair it, without a patient's details.
 
-*Before a change is accepted:* `make lint` and `make test`; for TALA Central, `make central-test`. A new or changed endpoint is in the tables of `docs/architecture.md`.
+*Before a change is accepted:* `make lint` and `make test`; for TALA Central, `make central-test`. A new or changed endpoint is in the tables of `docs/development/architecture.md`.
