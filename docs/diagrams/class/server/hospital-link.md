@@ -1,6 +1,6 @@
 # How does a computer work with its hospital server?
 
-**Drawn from:** commit `7f9107f`, 2027-01-01
+**Drawn from:** commit `e9ac964`, 2027-01-01
 **Sources:** `backend/src/tala/hospital_link`
 
 A hospital can have one common server for its accounts and its history. This package is the **computer's side** of that link, inside each app. The images are still analysed on the computer. When the server does not answer, the work goes on with
@@ -24,7 +24,7 @@ classDiagram
         ask(session, method, path, data) Response
         forward(session, request) Response
         change_own_pin(session, current, new) Response
-        relay(items) bool
+        relay(items) RelayAnswer
         update_source(system, version, size) Source
     }
     class exams["exams.py"] {
@@ -65,4 +65,4 @@ classDiagram
 
 ## Not shown
 
-Every class of the package is drawn. `relay` carries what is meant for TALA Central, which only the hospital server contacts. What the server answers is on the pages of [`api`](api.md) and [`hospital_server`](hospital-server.md).
+Every class of the package is drawn. `relay` carries what is meant for TALA Central, which only the hospital server contacts. Its answer, `RelayAnswer`, is drawn with [`central`](central.md): "refused" only when the server answers that the content is not valid or too large (400 or 413), "later" after any other failure, or when nobody is signed in on the server. What the server answers is on the pages of [`api`](api.md) and [`hospital_server`](hospital-server.md).

@@ -145,6 +145,7 @@ The word of the code, explained. Some words have several meanings in the code: e
 | Outcome, confirmed | What the breast turned out to be, known later, in a study | `Exam.outcome`; the view `Outcome` in `api`; `OutcomeCard` in the app |
 | Patient | Who the exam is about | `PatientDetails` in `breast` and in the app, `Patient` in `chest`, `Patient` and `PatientOut` in `api` |
 | Queue | The line where exams wait for the worker, in memory only | `api`: `queue.py`, with Redis |
+| Relay | To give the hospital server what waits for TALA Central: it sends it on | `relay` in `hospital_link`; `relay_all`, `RelayAnswer` in `central` |
 | Server | The program that answers the app. In most places, the one inside the app, on the same computer | `backend/src/tala`, started by `desktop` or `hospital_server` |
 | Settings | Three things: the server that the app uses; where the model is; the configuration of Django | `ServerSettings` in the app; `Settings` in `shared`; `api/settings.py` |
 | Slot | The place of one view on the breast screen | `SlotImage`, `ViewSlots` |
