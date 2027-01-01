@@ -1,6 +1,6 @@
 # What does every part of the server share?
 
-**Drawn from:** commit `7f9107f`, 2027-01-02
+**Drawn from:** commit `7f9107f`, 2027-01-01
 **Sources:** `backend/src/tala/shared`
 
 `shared` holds the few things that every package needs: the configuration, the log file, the code by which a computer recognises its hospital server, and work that is repeated in the background. It knows nothing of medicine or of hospitals.
@@ -58,24 +58,7 @@ classDiagram
   in `config.py`.
 - **`Background`** repeats one piece of work in its own thread for as long as the server runs. Four use it: what is sent to TALA Central, the sharing of the history, the downloads of new versions, and the daily backup.
 
-## What happens when there is something to send at once
-
-```mermaid
-sequenceDiagram
-    participant caller
-    participant b as sending : Background
-    participant work
-    loop until the server stops
-        b->>work: do it
-        alt it fails
-            Note over b: written in the log, tried<br/>again at the next turn
-        end
-        Note over b: waits for its period, or for<br/>"soon"
-        caller-)b: soon()
-    end
-```
-
-`soon()` does not wait for the work: the caller goes on. A failure is never shown to the person by this class; each package keeps its own message.
+**What happens:** [when there is something to send at once](../../sequence/server/shared.md)
 
 ## Not shown
 

@@ -1,6 +1,6 @@
 # How does the app start, and how does it find its server?
 
-**Drawn from:** commit `7f9107f`, 2027-01-02
+**Drawn from:** commit `7f9107f`, 2027-01-01
 **Sources:** `client/lib/main.dart`, `client/lib/core`
 
 The app always needs a server to talk to. There are three choices, kept by **`ServerSettings`**: the server inside the app (the usual one), the same one connected to a hospital server, or a server at another address. **`TalaApp`** looks at this
@@ -55,7 +55,7 @@ classDiagram
     LocalServer --> "0..1" HospitalServer : hospitalServer
 ```
 
-- **`LocalServer`** starts the program described in [`desktop`](backend-desktop.md), and learns its address when it is ready. `DevelopmentServer` replaces it for developers.
+- **`LocalServer`** starts the program described in [`desktop`](../server/desktop.md), and learns its address when it is ready. `DevelopmentServer` replaces it for developers.
 - **`HospitalServer`** is an address and a code. `problem()` says what is wrong with them, before they are kept.
 
 ## The look and the words
@@ -101,32 +101,7 @@ classDiagram
 
 `wording.dart` holds the sentences used in several places, so that the same thing is always said in the same way.
 
-## What happens when the app opens
-
-```mermaid
-sequenceDiagram
-    participant t as : TalaApp
-    participant st as settings : ServerSettings
-    participant l as local : LocalServer
-    participant se as session : Session
-    t->>st: useLocal?
-    alt the server inside the app
-        t->>l: the hospital server to use, if any
-        t-)l: start()
-        Note over t: shows LocalServerScreen<br/>meanwhile
-        l-)t: changed: ready, or failed
-    else another address
-        t->>l: stop()
-    end
-    t->>se: useServer(address)
-    alt nobody has an account yet
-        Note over t: RegisterScreen
-    else nobody is signed in
-        Note over t: LoginScreen
-    else
-        Note over t: HomeScreen
-    end
-```
+**What happens:** [when the app opens](../../sequence/app/core.md)
 
 ## Not shown
 

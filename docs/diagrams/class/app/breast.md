@@ -1,10 +1,10 @@
 # How does the app go from the images to the result on the screen?
 
-**Drawn from:** commit `7f9107f`, 2027-01-02
+**Drawn from:** commit `7f9107f`, 2027-01-01
 **Sources:** `client/lib/features/breast`
 
 This is the largest part of the app, and its centre. It has three layers: what the server answers (`domain`), the conversation with the server (`data`), and the screens (`presentation`). It also holds two things that the whole app uses: the
-**home screen**, and **`TalaApi`**, the only class that talks to the server.
+**home screen**, and **`TalaApi`**, through which every part talks to the server. Two classes of [`core`](core.md), `LocalServer` and `HospitalServer`, also call a server, only to test that it answers.
 
 ## What the server answers
 
@@ -70,7 +70,7 @@ classDiagram
     DemoCase --> "0..1" Truth : truth
 ```
 
-These classes mirror the answers of the server ([`api`](backend-api.md), `schemas.py`). The app decides nothing medical: `outcome` comes from the server.
+These classes mirror the answers of the server ([`api`](../server/api.md), `schemas.py`). The app decides nothing medical: `outcome` comes from the server.
 
 ## The images, the conversation and the state of the screen
 
@@ -226,35 +226,7 @@ classDiagram
 
 `dialogs.dart` adds two functions: `showHelpDialog`, and `showSettingsDialog`, where the server is chosen.
 
-## What happens when a doctor drops images and asks for the analysis
-
-```mermaid
-sequenceDiagram
-    actor doctor
-    participant v as : ViewSlots
-    participant c as : AnalysisController
-    participant p as picked_files.dart
-    participant a as api : TalaApi
-    doctor->>v: drops files
-    v->>c: place(picked, into)
-    c->>p: readPickedFiles(picked)
-    p-->>c: files
-    c->>a: inspect(files)
-    a-->>c: what each image shows
-    Note over c: puts each image in the place<br/>of its view, and says which<br/>ones it could not place
-    doctor->>v: analyse
-    v->>c: analyse()
-    c->>a: analyze(files, labels)
-    alt it worked
-        a-->>c: Analysis
-        Note over c: HomeScreen shows<br/>AnalysisReport
-    else
-        a-->>c: TalaApiException
-        Note over c: HomeScreen shows its message
-    end
-```
-
-An image in a place that its own file contradicts blocks the analysis until it is moved. Any change of an image removes the result shown, which would no longer match.
+**What happens:** [when a doctor drops images and asks for the analysis](../../sequence/app/breast.md)
 
 ## Not shown
 

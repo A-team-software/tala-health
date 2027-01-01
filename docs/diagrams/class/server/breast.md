@@ -1,6 +1,6 @@
 # How do mammograms become an answer for each breast?
 
-**Drawn from:** commit `7f9107f`, 2027-01-02
+**Drawn from:** commit `7f9107f`, 2027-01-01
 **Sources:** `backend/src/tala/breast`
 
 The package has three layers. The **domain** holds the medical rules, in plain Python. The **application** runs them in order. The **infrastructure** reads the files and runs the AI model. The domain says what it needs through *ports*, and the
@@ -277,41 +277,10 @@ classDiagram
     BreastDomainError <|-- UnknownDemoCase
 ```
 
-## What happens when up to four images are analysed
-
-```mermaid
-sequenceDiagram
-    participant caller
-    participant a as : AnalyzeMammograms
-    participant d as decoder : MammogramDecoder
-    participant m as detector : CancerDetector
-    participant p as policy : AlertPolicy
-    caller->>a: execute(uploads, labels)
-    loop each file
-        a->>d: decode(name, data)
-        alt it cannot be read
-            Note over a: kept aside with the reason,<br/>and the others go on
-        end
-    end
-    alt two different patients
-        a-->>caller: MixedPatients
-    else an image does not say its breast or view
-        a-->>caller: LabelsNeeded, before the slow part
-    else
-        loop each mammogram, one at a time
-            a->>m: assess(mammogram)
-            m-->>a: findings
-        end
-        a->>p: verdicts(assessments)
-        p-->>a: a verdict for each breast
-        a-->>caller: AnalysisReport
-    end
-```
-
-Too many images are refused before anything else. The same image given twice is kept aside, like a file that cannot be read. If no image is left, the answer is `NothingToAnalyse`.
+**What happens:** [when up to four images are analysed](../../sequence/server/breast.md)
 
 ## Not shown
 
 Classes left out: `_Classifier` (one of the three networks inside `MammoClipDetector`), `WrongModelCard` (the threshold file was made for another model: the server does not start).
 
-Also left out: the rest of the fields of `PatientDetails`, `PerformanceSummary` and `DemoCase`. Who creates the adapters is on the page of [`api`](backend-api.md): `container.py`.
+Also left out: the rest of the fields of `PatientDetails`, `PerformanceSummary` and `DemoCase`. Who creates the adapters is on the page of [`api`](api.md): `container.py`.

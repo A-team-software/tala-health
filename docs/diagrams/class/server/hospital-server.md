@@ -1,6 +1,6 @@
 # What is the hospital server made of?
 
-**Drawn from:** commit `7f9107f`, 2027-01-02
+**Drawn from:** commit `7f9107f`, 2027-01-01
 **Sources:** `backend/src/tala/hospital_server`
 
 The **hospital server** is one program on one computer of the hospital. It holds the accounts, the access log and the history for all the others. It has no AI model. It runs its own database, PostgreSQL, and makes a backup every day. An
@@ -78,34 +78,11 @@ classDiagram
 
 - **`run`** serves until it is stopped; the **menu** is another start of the same program, which speaks to the same database.
 - **`identity`** makes the certificate, and the short code by which each computer recognises this server.
-- **`forget`** removes a deleted exam from the backups too. `serve` adds it to the `after_deletion` list of [`exams`](backend-exams.md).
+- **`forget`** removes a deleted exam from the backups too. `serve` adds it to the `after_deletion` list of [`exams`](exams.md).
 - `menu.py` shows seven of its actions here; it has others for PINs, roles, closing an account and release notes.
 
-## What happens when the hospital server starts
-
-```mermaid
-sequenceDiagram
-    participant m as main.py
-    participant d as database.py
-    participant s as server.py
-    participant b as backup.py
-    participant o as central, updates
-    m->>m: prepare: certificate and backup code, when missing
-    m->>d: start PostgreSQL
-    d-->>m: its port
-    m->>s: serve(folder, port, postgres_port)
-    opt a new version will convert the database
-        s->>b: create a backup, unless one was just made
-    end
-    s->>s: convert the database
-    s->>d: announce: the menu can now be used
-    s-)o: start their work in the background
-    s-)b: check every 10 minutes whether a backup is due
-    Note over s: answers the computers until it<br/>is stopped
-```
-
-If PostgreSQL stops or a backup was restored, the server ends by itself so that Windows starts it again.
+**What happens:** [when the hospital server starts](../../sequence/server/hospital-server.md)
 
 ## Not shown
 
-Every class of the package is drawn: there is one. The answers it gives are views of [`api`](backend-api.md). Its arrows to the other packages are in the [overview](overview.md).
+Every class of the package is drawn: there is one. The answers it gives are views of [`api`](api.md). Its arrows to the other packages are in the [overview](../../package/overview.md).

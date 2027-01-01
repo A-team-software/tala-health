@@ -1,9 +1,9 @@
 # What does a hospital keep for TALA Central, and when does it leave?
 
-**Drawn from:** commit `7f9107f`, 2027-01-02
+**Drawn from:** commit `7f9107f`, 2027-01-01
 **Sources:** `backend/src/tala/central`
 
-This is the **hospital's side** of the connection to TALA Central, the team's server. It is optional: without it, a hospital works the same. What must leave waits in the database until it can be sent, then is deleted. Nothing in it names a patient.
+This is the **hospital's side** of the connection to TALA Central, the team's server. It is optional: without it, a hospital works the same. What must leave waits in the database until it can be sent, then is deleted, **also when the receiver refuses it**: what is refused is lost. Nothing in it names a patient.
 
 ## The parts
 
@@ -87,41 +87,12 @@ classDiagram
 - Images wait here only when both `images_allowed` (the team) and `images_accepted` (the hospital's administrator) are true.
 - `service.py` has four subjects: the connection, the licence, what is sent, and the study.
 
-## What happens when the figures of an analysis are sent
-
-On a computer used alone, or on the hospital server.
-
-```mermaid
-sequenceDiagram
-    participant caller
-    participant s as service.py
-    participant o as Outgoing
-    participant b as sending : Background
-    participant c as client.py
-    participant l as : Link
-    caller->>s: add_exam(analysis, images, seconds)
-    opt connected
-        s->>o: put the figures, field by field
-        s-)b: soon()
-    end
-    s-->>caller: the exam's identifier
-    b->>s: send_all(status)
-    s->>o: the first 100, without the images
-    s->>c: call(...)
-    alt received
-        s->>o: delete them
-        s->>l: keep the answer: licence, study, newest version
-    else no answer
-        s->>l: problem: sent later
-    end
-```
-
-The images follow, one by one. This also runs every 15 minutes with nothing to send: that is how the licence is renewed.
+**What happens:** [when the figures of an analysis are sent to TALA Central](../../sequence/server/central.md)
 
 ## Not shown
 
 Classes left out: `CentralProblem` and `NotALicence` (errors), `Status` (how Windows gives the memory of the computer, inside `computer.py`), `CentralConfig` (Django's registration of the package).
 
 - **TALA Central itself**: data leaves for it at `client.call`. What it does with them is outside this map.
-- **A computer connected to a hospital server** does not call TALA Central: `relay_all` hands what waits to [`hospital_link`](backend-hospital-link.md), which gives it to that server.
+- **A computer connected to a hospital server** does not call TALA Central: `relay_all` hands what waits to [`hospital_link`](hospital-link.md), which gives it to that server. If that server refuses a group, the whole group is deleted here.
 - The licence key, the newest version and the usual time of an analysis, also kept in `Link`.

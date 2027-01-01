@@ -1,6 +1,6 @@
 # How does the app show what each version brought?
 
-**Drawn from:** commit `7f9107f`, 2027-01-02
+**Drawn from:** commit `7f9107f`, 2027-01-01
 **Sources:** `client/lib/features/release_notes`
 
 The notes of every version are files inside the app, so they can be read without internet. They are read, sorted from the newest, and shown in a dialog.

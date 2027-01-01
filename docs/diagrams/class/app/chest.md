@@ -1,6 +1,6 @@
 # How does the app show a chest CT scan?
 
-**Drawn from:** commit `7f9107f`, 2027-01-02
+**Drawn from:** commit `7f9107f`, 2027-01-01
 **Sources:** `client/lib/features/chest`
 
 It works like the breast screen, but simpler: there is nothing to arrange, so the scan is analysed as soon as its folder is given. The result is a risk for each of the next six years, with the people on whom the model was made.
@@ -46,30 +46,9 @@ classDiagram
     ChestReport --> "1" ChestAnalysis : result
 ```
 
-`installed` has three values: yes, no, or not known yet. `ChestImport` and `ChestReport` do not know the controller: `HomeScreen`, in [`features/breast`](app-breast.md), connects them.
+`installed` has three values: yes, no, or not known yet. `ChestImport` and `ChestReport` do not know the controller: `HomeScreen`, in [`features/breast`](breast.md), connects them.
 
-## What happens when a scan is given
-
-```mermaid
-sequenceDiagram
-    participant h as : HomeScreen
-    participant c as chest : ChestController
-    participant p as picked_files.dart
-    participant a as api : TalaApi
-    h->>c: load()
-    c->>a: chestInstalled()
-    a-->>c: yes or no
-    Note over h: ChestImport is shown only if<br/>yes
-    h->>c: analyse(picked)
-    c->>p: readPickedFiles(picked, max, maxBytes)
-    c->>a: analyzeChest(files)
-    alt it worked
-        a-->>c: ChestAnalysis
-    else
-        a-->>c: TalaApiException, its reasons grouped
-    end
-    c-)h: changed: the result or the message
-```
+**What happens:** [in the app when a chest CT scan is given](../../sequence/app/chest.md)
 
 ## Not shown
 

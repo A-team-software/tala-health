@@ -1,6 +1,6 @@
 # Who can sign in, and what is written about it?
 
-**Drawn from:** commit `7f9107f`, 2027-01-02
+**Drawn from:** commit `7f9107f`, 2027-01-01
 **Sources:** `backend/src/tala/accounts`
 
 An **account** is one person, with a 4-digit PIN and a role. A **session** is one signed-in app. The **access log** is a list of events: who did what, and when. The rules are functions in `service.py`; the classes are what the database keeps.
@@ -70,34 +70,9 @@ classDiagram
 
 - Sessions belong to their account: when it is deleted, they go too.
 - There is no line between `Event` and `Account` on purpose: names are copied into the log, so that an old line still says who, even after the account changed.
-- `register` does not know what a licence is. It receives a question to ask, `licensed`, from the package above: this keeps `accounts` independent of [`central`](backend-central.md).
+- `register` does not know what a licence is. It receives a question to ask, `licensed`, from the package above: this keeps `accounts` independent of [`central`](central.md).
 
-## What happens when someone signs in
-
-```mermaid
-sequenceDiagram
-    participant caller
-    participant s as service.py
-    participant a as : Account
-    participant e as Event
-    caller->>s: sign_in(name, pin, computer)
-    s->>a: find it by its name
-    s->>a: check the PIN, unless it is locked
-    alt right PIN, open account
-        s->>e: SIGNED_IN
-        s-->>caller: account
-    else already locked
-        s-->>caller: Locked
-    else wrong PIN or closed account
-        s->>e: REFUSED
-        opt fifth wrong PIN
-            s->>e: LOCKED, for 15 minutes
-        end
-        s-->>caller: WrongPin or Locked
-    end
-```
-
-The caller then opens the `Session`. An unknown name gives the same answer as a wrong PIN.
+**What happens:** [when someone signs in](../../sequence/server/accounts.md)
 
 ## Not shown
 

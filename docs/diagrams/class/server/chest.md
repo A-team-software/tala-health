@@ -1,9 +1,9 @@
 # How does a chest CT scan become a risk of lung cancer?
 
-**Drawn from:** commit `7f9107f`, 2027-01-02
+**Drawn from:** commit `7f9107f`, 2027-01-01
 **Sources:** `backend/src/tala/chest`
 
-The package has the same three layers as [`breast`](backend-breast.md), and the two never use each other. The difference that matters: a scan gives a **risk for each of the next six years**, never an alert, because no threshold was measured.
+The package has the same three layers as [`breast`](breast.md), and the two never use each other. The difference that matters: a scan gives a **risk for each of the next six years**, never an alert, because no threshold was measured.
 
 ## The parts
 
@@ -109,33 +109,7 @@ classDiagram
 
 Sybil is several networks whose results are averaged, then turned into risks by `Calibration`. `weights` says whether the model is on this computer: many hospitals have no scanner.
 
-## What happens when a scan is given
-
-```mermaid
-sequenceDiagram
-    participant caller
-    participant a as : AssessChestScan
-    participant r as reader : SliceReader
-    participant s as ChestScan
-    participant m as model : RiskModel
-    caller->>a: execute(uploads)
-    loop each file
-        a->>r: read(name, data)
-        alt not a slice
-            Note over a: kept aside with the reason
-        end
-    end
-    a->>s: from_slices(slices)
-    alt not one complete scan
-        s-->>a: UnsuitableScan
-        a-->>caller: UnsuitableScan, with the files kept aside
-    else
-        s-->>a: scan
-        a->>m: assess(scan), one at a time
-        m-->>a: risk
-        a-->>caller: ChestReport
-    end
-```
+**What happens:** [when a chest CT scan is analysed](../../sequence/server/chest.md)
 
 ## Not shown
 

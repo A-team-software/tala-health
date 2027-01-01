@@ -1,6 +1,6 @@
 # How does the app show past exams?
 
-**Drawn from:** commit `7f9107f`, 2027-01-02
+**Drawn from:** commit `7f9107f`, 2027-01-01
 **Sources:** `client/lib/features/history`
 
 The history is a list that can be searched, and a screen for one exam. The result shown is the one that was given on that day: nothing here can change it. A doctor can complete the patient's details and, for an exam of a study, say what each
@@ -76,26 +76,7 @@ classDiagram
 - `StoredView` has scores but no picture: images are never kept.
 - `OutcomeCard` appears only for an exam of a study.
 
-## What happens when a doctor finds an exam and names the patient
-
-```mermaid
-sequenceDiagram
-    participant h as : HistoryScreen
-    participant e as : ExamScreen
-    participant d as patient_dialog.dart
-    participant a as api : TalaApi
-    h->>a: exams(words)
-    a-->>h: ExamPage
-    h->>e: open this exam
-    e->>a: openExam(id)
-    a-->>e: StoredExam
-    e->>d: showPatientDialog(...)
-    d->>a: setPatient(exam, patient)
-    a-->>d: PatientDetails
-    d-->>e: the new details
-    e-->>h: something changed
-    h->>a: exams(words), again
-```
+**What happens:** [when a doctor finds an exam and names the patient](../../sequence/app/history.md)
 
 ## Not shown
 

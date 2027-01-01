@@ -1,6 +1,6 @@
 # What is kept of an exam, and who can change it?
 
-**Drawn from:** commit `7f9107f`, 2027-01-02
+**Drawn from:** commit `7f9107f`, 2027-01-01
 **Sources:** `backend/src/tala/exams`
 
 Each analysis of mammograms is kept as one **exam**: its result, never its images. The result never changes. Only the patient's details may be completed, and the confirmed outcome when the exam is part of a study. What could name the patient is
@@ -71,31 +71,7 @@ classDiagram
 - **`after_deletion`** is a list of functions to call once exams are deleted. The hospital server adds its own, to clean its backups, without `exams` knowing it.
 - `waiting`, `received` and `follow` are for the sharing between a computer and its hospital server.
 
-## What happens when an administrator deletes an exam
-
-On a computer used alone, or on the hospital server.
-
-```mermaid
-sequenceDiagram
-    participant caller
-    participant s as service.py
-    participant e as Exam
-    participant f as Forgotten
-    participant hook as after_deletion
-    participant log as accounts : Event
-    caller->>s: delete(exam_id, by)
-    s->>e: delete
-    s->>f: keep its reference
-    loop each function in the list
-        s->>hook: these exams are gone
-    end
-    opt on a computer
-        s->>s: delete it from the copies made before updates
-    end
-    s->>log: EXAM_DELETED, without the patient
-```
-
-When it is the hospital server, the computers where someone is signed in read its `Forgotten` list every minute and delete their copy.
+**What happens:** [when an administrator deletes an exam](../../sequence/server/exams.md)
 
 ## Not shown
 

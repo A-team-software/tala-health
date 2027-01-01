@@ -1,6 +1,6 @@
 # What does the app show about TALA Central, and how does a doctor give an opinion?
 
-**Drawn from:** commit `7f9107f`, 2027-01-02
+**Drawn from:** commit `7f9107f`, 2027-01-01
 **Sources:** `client/lib/features/central`
 
 Two things are here: the dialog where an administrator connects the hospital to TALA Central and sees its licence, and the card where a doctor says whether they agree with a result. Without a connection, the card is not shown, and the rest of the app works the same.
@@ -62,23 +62,7 @@ classDiagram
 
 `canShareImages` needs three yeses: the hospital is connected, the TALA team allowed images, and an administrator of the hospital accepted. The doctor then chooses for each exam, and the patient must agree.
 
-## What happens when a doctor gives an opinion
-
-```mermaid
-sequenceDiagram
-    actor doctor
-    participant f as : FeedbackCard
-    participant c as : AnalysisController
-    participant a as api : TalaApi
-    doctor->>f: agrees or not, for each breast
-    f->>c: sendFeedback(opinions, shareImages)
-    c->>a: sendFeedback(exam, opinions, files, labels)
-    Note over c,a: the files only if the doctor chose to share<br/>them
-    a-->>f: how many images will be sent
-    Note over f: thanks the doctor, and gives<br/>the reference to withdraw<br/>images
-```
-
-`FeedbackCard` does not know the controller: it receives the function `send`. What the server then does is in [`central`](backend-central.md).
+**What happens:** [when a doctor gives an opinion](../../sequence/app/central.md)
 
 ## Not shown
 

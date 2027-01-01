@@ -1,9 +1,9 @@
 # How does the app handle logins and accounts?
 
-**Drawn from:** commit `7f9107f`, 2027-01-02
+**Drawn from:** commit `7f9107f`, 2027-01-01
 **Sources:** `client/lib/features/account`
 
-**`Session`** is the centre: it knows who is signed in and holds the connection to the server, `TalaApi`. The screens ask it to sign in or out. The rules (wrong PINs, roles, licences) are in the server, in [`accounts`](backend-accounts.md): the app only shows its answers.
+**`Session`** is the centre: it knows who is signed in and holds the connection to the server, `TalaApi`. The screens ask it to sign in or out. The rules (wrong PINs, roles, licences) are in the server, in [`accounts`](../server/accounts.md): the app only shows its answers.
 
 ## The parts
 
@@ -74,24 +74,7 @@ classDiagram
 - `LogEntry` is one line of the access log. It has no arrow: only `TalaApi` creates it.
 - `LocalServerScreen` is what people see while the server starts, or when it failed.
 
-## What happens when someone signs in
-
-```mermaid
-sequenceDiagram
-    participant l as : LoginScreen
-    participant s as session : Session
-    participant a as api : TalaApi
-    l->>s: signIn(name, pin)
-    s->>a: login(name, pin)
-    alt accepted
-        a-->>s: account
-        s-)l: changed: TalaApp shows the home screen instead
-    else refused
-        a-->>l: TalaApiException, with the server's message
-    end
-```
-
-When the server no longer accepts a login, `TalaApi` tells `Session`, which signs the person out and keeps the reason in `notice`.
+**What happens:** [in the app when someone signs in](../../sequence/app/account.md)
 
 ## Not shown
 

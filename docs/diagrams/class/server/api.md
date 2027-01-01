@@ -1,6 +1,6 @@
 # How does the server answer the app?
 
-**Drawn from:** commit `7f9107f`, 2027-01-02
+**Drawn from:** commit `7f9107f`, 2027-01-01
 **Sources:** `backend/src/tala/api`
 
 `api` is the door of the server. Each address the app can ask has one **view**, a class that reads the request, calls the package that knows the answer, and gives it back. Two lists say which addresses exist: `urls.py` for a computer, and
@@ -314,7 +314,7 @@ classDiagram
     ChestAnalysisOut --> "*" Problem : problems
 ```
 
-These are the shapes of the answers, in `schemas.py`. The app has its own classes for the same things, in [`features/breast`](app-breast.md): both must change together. There are also shapes for the login and the images to name:
+These are the shapes of the answers, in `schemas.py`. The app has its own classes for the same things, in [`features/breast`](../app/breast.md): both must change together. There are also shapes for the login and the images to name:
 
 ```mermaid
 classDiagram
@@ -352,43 +352,7 @@ classDiagram
     SignedIn <|-- AccountOut
 ```
 
-## What happens when the app asks for an analysis
-
-In the installed app, where the server and the worker are two processes.
-
-```mermaid
-sequenceDiagram
-    participant app
-    participant v as : Analyses
-    participant q as queue.py
-    participant r as Redis
-    participant w as worker
-    participant uc as : AnalyzeMammograms
-    participant other as accounts, exams, central
-    app->>v: post(images)
-    v->>q: analyse_files(uploads, labels)
-    q->>r: the exam, in memory only
-    q-)w: a job to do
-    w->>r: take the exam
-    w->>uc: execute(uploads, labels)
-    uc-->>w: report
-    w->>r: the finished answer
-    alt no answer in 170 seconds, or the queue is stopped
-        q-->>v: Unavailable
-        v-->>app: try again later
-    else a known error
-        r-->>q: the answer
-        q-->>v: its message, such as "labels needed"
-        v-->>app: the same
-    else the analysis worked
-        r-->>q: the answer
-        q-->>v: AnalysisOut
-        v->>other: access log, then history, then figures to send
-        v-->>app: AnalysisOut
-    end
-```
-
-If the history cannot keep the exam because its key is lost, the doctor still gets the result, marked as not saved.
+**What happens:** [when the app asks for an analysis](../../sequence/server/api.md)
 
 ## Not shown
 
@@ -397,4 +361,4 @@ Classes left out, each in a few lines:
 - What a request must contain: `Credentials`, `PinChange`, `NewAccount`, `AccountChange`, `Connection`, `Choice`, `Item`, `Opinion`, `Patient`, `Before`, `Sent`.
 - Errors: `TooLarge`, `Unavailable`.
 
-The arrows from the views to `accounts`, `exams`, `central`, `updates` and `hospital_link` are in the [overview](overview.md). Some fields of the answers are left out.
+The arrows from the views to `accounts`, `exams`, `central`, `updates` and `hospital_link` are in the [overview](../../package/overview.md). Some fields of the answers are left out.

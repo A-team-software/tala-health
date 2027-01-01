@@ -1,12 +1,12 @@
 # What are the parts of the code, and which one uses which?
 
-**Drawn from:** commit `7f9107f`, 2027-01-02
+**Drawn from:** commit `7f9107f`, 2027-01-01
 **Sources:** `backend/src/tala`, `backend/tests/unit/test_architecture.py`, `client/lib`
 
 TALA Health has two halves. The **server** (Python, `backend/src/tala`) analyses the images and keeps the accounts and the history. The **app** (Flutter, `client/lib`) is what the clinician sees; it only talks to the server, by
 requests. In the installed product, a copy of the server runs inside the app.
 
-An arrow goes from the part that uses to the part that is used: a change in the second can force a change in the first. Each part has its own page, with its classes, in the [list](README.md).
+An arrow goes from the part that uses to the part that is used: a change in the second can force a change in the first. Each part has its own page, with its classes, in the [list](../README.md).
 
 ## The server, below its programs
 
@@ -107,35 +107,10 @@ flowchart TD
     updates -.-> release_notes
 ```
 
-Every part also uses `core` (settings, colours, shared wording), which uses none of them. A double arrow means that each side uses the other. `features/breast` is the centre: it holds the home screen and `TalaApi`, the only class that talks to
-the server. No test watches the app's dependencies.
+Every part also uses `core` (settings, colours, shared wording), which uses none of them. A double arrow means that each side uses the other. `features/breast` is the centre: it holds the home screen and `TalaApi`, through which every part talks to
+the server. Two classes of `core`, `LocalServer` and `HospitalServer`, also call a server, only to test that it answers. No test watches the app's dependencies.
 
-## What happens when a doctor asks for an analysis
-
-The mammograms cross the packages in this order, in the installed app.
-
-```mermaid
-sequenceDiagram
-    participant app as app : TalaApi
-    participant api
-    participant breast
-    participant accounts
-    participant exams
-    participant central
-    app->>api: POST /api/breast/analyses (1 to 4 images)
-    api->>breast: analyse, in the worker
-    breast-->>api: a verdict for each breast
-    api->>accounts: a line in the access log
-    api->>exams: keep the result, without the images
-    opt connected to a hospital server
-        Note over api: hospital_link shares the exam<br/>in the background
-    end
-    api->>central: the figures, without the patient
-    Note over central: kept to be sent later, only if<br/>this hospital is connected
-    api-->>app: the result
-```
-
-The package pages say what happens inside each step.
+**What happens:** [when a doctor asks for an analysis](../sequence/analysis.md)
 
 ## Not shown
 

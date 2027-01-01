@@ -1,6 +1,6 @@
 # How does a computer work with its hospital server?
 
-**Drawn from:** commit `7f9107f`, 2027-01-02
+**Drawn from:** commit `7f9107f`, 2027-01-01
 **Sources:** `backend/src/tala/hospital_link`
 
 A hospital can have one common server for its accounts and its history. This package is the **computer's side** of that link, inside each app. The images are still analysed on the computer. When the server does not answer, the work goes on with
@@ -61,33 +61,8 @@ classDiagram
 - **`share`** runs every minute: it gives the server the new exams, then deletes those that were deleted there.
 - **`versions`** lets the two sides say when one is too old for the other. `refuse_old_computers` runs on the hospital server; the rest runs on the computer.
 
-## What happens when someone signs in on a connected computer
-
-```mermaid
-sequenceDiagram
-    participant caller
-    participant s as service.py
-    participant c as connection.py
-    participant a as accounts
-    participant l as logins : Logins
-    caller->>s: sign_in(name, pin)
-    s->>c: ask(POST /api/auth/login)
-    alt the server accepts
-        c-->>s: account and the server's token
-        s->>a: remember a copy of the account, open a session here
-        s->>l: keep the server's token
-        s-->>caller: account, token
-    else the server does not answer, or is too old
-        s->>a: sign_in, if this account was already used here
-        s-->>caller: account, token, warning
-    else the server refuses
-        s->>a: delete the copy, if this PIN was still right here
-        s-->>caller: WrongPin
-    end
-```
-
-An account locked on the server is refused here too (`Locked`), and its copy stays.
+**What happens:** [when someone signs in on a connected computer](../../sequence/server/hospital-link.md)
 
 ## Not shown
 
-Every class of the package is drawn. `relay` carries what is meant for TALA Central, which only the hospital server contacts. What the server answers is on the pages of [`api`](backend-api.md) and [`hospital_server`](backend-hospital-server.md).
+Every class of the package is drawn. `relay` carries what is meant for TALA Central, which only the hospital server contacts. What the server answers is on the pages of [`api`](api.md) and [`hospital_server`](hospital-server.md).

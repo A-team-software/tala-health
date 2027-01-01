@@ -1,40 +1,97 @@
 # The diagrams of TALA Health
 
 They show the code as it is on `master`, so that everyone can follow it and use the same words. To change how something works, change a diagram or say it in words: the `uml` agent then says what differs from the code. How they are made:
-[agent-workflow.md](../agent-workflow.md#the-diagrams-and-the-design).
+[agent-workflow.md](../development/agent-workflow.md#the-diagrams-and-the-design).
 
 ## The map of the codebase
 
-Start with the [overview](overview.md): which parts exist, and which one uses which. Then one page for each part. Every class of the server and of the app is drawn on its page, or named there under "Not shown", except the database migrations, which only change the tables from one version to the next. The Next.js app of TALA Central (`central/`) is not in this map.
+Each folder is one kind of diagram. Start with the [overview](package/overview.md), then open the class page of a part. It links to what happens in that part, and back.
+
+Every class of the server and of the app is drawn on its class page, or named there under "Not shown", except the database migrations, which only change the tables from one version to the next. The Next.js app of TALA Central (`central/`) is not in this map.
+
+### Packages: which part uses which
+
+| Page | The question it answers |
+|---|---|
+| [Overview](package/overview.md) | What are the parts of the code, and which one uses which? |
+
+### Classes: what each part is made of
 
 **The server** (`backend/src/tala`), from the top to the bottom:
 
 | Page | The question it answers |
 |---|---|
-| [`desktop`](backend-desktop.md) | How does the server inside the app start and stop? |
-| [`hospital_server`](backend-hospital-server.md) | What is the hospital server made of? |
-| [`api`](backend-api.md) | How does the server answer the app? |
-| [`hospital_link`](backend-hospital-link.md) | How does a computer work with its hospital server? |
-| [`exams`](backend-exams.md) | What is kept of an exam, and who can change it? |
-| [`central`](backend-central.md) | What does a hospital keep for TALA Central, and when does it leave? |
-| [`updates`](backend-updates.md) | How does a new version reach a computer? |
-| [`accounts`](backend-accounts.md) | Who can sign in, and what is written about it? |
-| [`breast`](backend-breast.md) | How do mammograms become an answer for each breast? |
-| [`chest`](backend-chest.md) | How does a chest CT scan become a risk of lung cancer? |
-| [`shared`](backend-shared.md) | What does every part of the server share? |
+| [`desktop`](class/server/desktop.md) | How does the server inside the app start and stop? |
+| [`hospital_server`](class/server/hospital-server.md) | What is the hospital server made of? |
+| [`api`](class/server/api.md) | How does the server answer the app? |
+| [`hospital_link`](class/server/hospital-link.md) | How does a computer work with its hospital server? |
+| [`exams`](class/server/exams.md) | What is kept of an exam, and who can change it? |
+| [`central`](class/server/central.md) | What does a hospital keep for TALA Central, and when does it leave? |
+| [`updates`](class/server/updates.md) | How does a new version reach a computer? |
+| [`accounts`](class/server/accounts.md) | Who can sign in, and what is written about it? |
+| [`breast`](class/server/breast.md) | How do mammograms become an answer for each breast? |
+| [`chest`](class/server/chest.md) | How does a chest CT scan become a risk of lung cancer? |
+| [`shared`](class/server/shared.md) | What does every part of the server share? |
 
 **The app** (`client/lib`):
 
 | Page | The question it answers |
 |---|---|
-| [`main.dart` and `core`](app-core.md) | How does the app start, and how does it find its server? |
-| [`features/account`](app-account.md) | How does the app handle logins and accounts? |
-| [`features/breast`](app-breast.md) | How does the app go from the images to the result on the screen? |
-| [`features/chest`](app-chest.md) | How does the app show a chest CT scan? |
-| [`features/history`](app-history.md) | How does the app show past exams? |
-| [`features/central`](app-central.md) | What does the app show about TALA Central, and how does a doctor give an opinion? |
-| [`features/updates`](app-updates.md) | How does the app offer a new version? |
-| [`features/release_notes`](app-release-notes.md) | How does the app show what each version brought? |
+| [`main.dart` and `core`](class/app/core.md) | How does the app start, and how does it find its server? |
+| [`features/account`](class/app/account.md) | How does the app handle logins and accounts? |
+| [`features/breast`](class/app/breast.md) | How does the app go from the images to the result on the screen? |
+| [`features/chest`](class/app/chest.md) | How does the app show a chest CT scan? |
+| [`features/history`](class/app/history.md) | How does the app show past exams? |
+| [`features/central`](class/app/central.md) | What does the app show about TALA Central, and how does a doctor give an opinion? |
+| [`features/updates`](class/app/updates.md) | How does the app offer a new version? |
+| [`features/release_notes`](class/app/release-notes.md) | How does the app show what each version brought? |
+
+### Sequences: what happens, step by step
+
+**Across several parts:**
+
+| Page | The question it answers |
+|---|---|
+| [An analysis](sequence/analysis.md) | What happens when a doctor asks for an analysis? |
+
+**In the server:**
+
+| Page | The question it answers |
+|---|---|
+| [`desktop`](sequence/server/desktop.md) | What happens when the server inside the app starts? |
+| [`hospital_server`](sequence/server/hospital-server.md) | What happens when the hospital server starts? |
+| [`api`](sequence/server/api.md) | What happens when the app asks for an analysis? |
+| [`hospital_link`](sequence/server/hospital-link.md) | What happens when someone signs in on a connected computer? |
+| [`exams`](sequence/server/exams.md) | What happens when an administrator deletes an exam? |
+| [`central`](sequence/server/central.md) | What happens when the figures of an analysis are sent to TALA Central? |
+| [`updates`](sequence/server/updates.md) | What happens when an administrator allows a new version of the app? |
+| [`accounts`](sequence/server/accounts.md) | What happens when someone signs in? |
+| [`breast`](sequence/server/breast.md) | What happens when up to four images are analysed? |
+| [`chest`](sequence/server/chest.md) | What happens when a chest CT scan is analysed? |
+| [`shared`](sequence/server/shared.md) | What happens when there is something to send at once? |
+
+**In the app** (`features/release_notes` has none: its class page says why):
+
+| Page | The question it answers |
+|---|---|
+| [`main.dart` and `core`](sequence/app/core.md) | What happens when the app opens? |
+| [`features/account`](sequence/app/account.md) | What happens in the app when someone signs in? |
+| [`features/breast`](sequence/app/breast.md) | What happens when a doctor drops images and asks for the analysis? |
+| [`features/chest`](sequence/app/chest.md) | What happens in the app when a chest CT scan is given? |
+| [`features/history`](sequence/app/history.md) | What happens when a doctor finds an exam and names the patient? |
+| [`features/central`](sequence/app/central.md) | What happens when a doctor gives an opinion? |
+| [`features/updates`](sequence/app/updates.md) | What happens when a new version of the app is installed? |
+
+### States: the life of one thing
+
+| Page | The question it answers |
+|---|---|
+| [A model](state/model.md) | How does a new model come into use on a computer? |
+
+## How to read a package diagram
+
+- **A box** is a part of the code. A larger box around others holds them.
+- **An arrow** goes from the part that uses to the part that is used.
 
 ## How to read a class diagram
 
@@ -47,6 +104,17 @@ Start with the [overview](overview.md): which parts exist, and which one uses wh
 - **A full line with a filled diamond** means "belongs to": deleted with its owner.
 - A name such as `breast : TalaApi` is a class drawn on the page of another part.
 - **A detail that is missing proves nothing**: only what helps to understand is drawn.
+
+## How to read a sequence diagram
+
+- **Each column** is one that takes part. `session : Session` is one object, with its name and its class. Time goes down.
+- **A full line with a filled head** is a request that waits for its answer. **With an open head**, it does not wait. **A dashed line** is the answer.
+- **A frame** changes the order: `alt` is one case or another, `opt` happens only in the case named, `loop` is repeated.
+
+## How to read a state diagram
+
+- **A box** is a stage in the life of one thing. The black dot is the start, the circled one the end.
+- **An arrow** is what makes it change: the event, then the condition between `[ ]`.
 
 ## Glossary
 
