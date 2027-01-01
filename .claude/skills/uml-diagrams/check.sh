@@ -32,8 +32,13 @@ const mermaid = (await import('mermaid')).default
 let wrong = 0
 for (const file of process.argv.slice(2)) {
   const text = readFileSync(file, 'utf8').replaceAll('\r\n', '\n')
-  const blocks = [...text.matchAll(/^( *)```mermaid[^\n]*\n([\s\S]*?)^ *```/gm)]
-  if (!blocks.length) console.log(`${file}: no diagram`)
+  const blocks = [...text.matchAll(/^( *)``` *mermaid[^\n]*\n([\s\S]*?)^ *```/gm)]
+  const opened = [...text.matchAll(/^ *``` *mermaid/gm)].length
+  if (opened > blocks.length) {
+    wrong++
+    console.log(`${file}: WRONG, a diagram has no closing \`\`\``)
+  }
+  if (!opened) console.log(`${file}: no diagram`)
   for (const block of blocks) {
     const line = text.slice(0, block.index).split('\n').length
     try {

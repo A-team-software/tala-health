@@ -29,3 +29,5 @@ git push origin --delete <branch>
 ```
 
 Leave the other branches alone, and list those that look finished.
+
+**The diagrams**: if the merge changed code, tell the user to ask the `scrum` agent to have `docs/diagrams/` updated, with the number of the pull request.

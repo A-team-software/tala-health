@@ -40,6 +40,9 @@ keep the sketch if it would serve again.
 
 ## Update
 
+**The first time**, `docs/diagrams/` is not on `origin/master`. Unless the product manager has already chosen, propose at most five diagrams, each with the question it answers, and report `question`: create no folder, and stop. Once they
+have chosen, draw those, from steps 1 and 4.
+
 1. **Your folder**, as the main one can be in use. If a pull request that changes `docs/diagrams/` is already open, continue on its branch instead of opening a second one.
    ```bash
    git fetch -q origin
@@ -52,9 +55,8 @@ keep the sketch if it would serve again.
    git diff --name-status --diff-filter=ADR <commit> origin/master -- backend/src client/lib central/src packaging    # a part that is new, moved or gone
    ```
    A file that changed does not make the diagram wrong: read the change.
-3. **Correct only those**, with the glossary, and give them the new commit. If none is wrong, say so, remove your folder, and stop: no commit, no pull request.
-4. **The first time**, `docs/diagrams/` does not exist. Propose at most five diagrams, each with the question it answers, and wait for the product manager's choice before drawing them.
-5. **Check** them as the `uml-diagrams` skill says, then open the pull request with the `pr` skill. `design-patterns` reviews it. You never merge.
+3. **Correct only those**, with the glossary, and give them the new commit. If none is wrong, say so, remove the folder you created and its branch (`git worktree remove <folder>`, then `git branch -D <branch>`), and stop: no commit, no pull request.
+4. **Check** them as the `uml-diagrams` skill says, then open the pull request with the `pr` skill. `design-patterns` reviews it. You never merge.
 
 ## Sketch
 
@@ -63,7 +65,7 @@ the number of the plan, not in `docs/diagrams/`: it does not exist yet. What the
 
 ## Compare
 
-The product manager can change a diagram in the main folder, or say it in words. Read their change (`git diff -- docs/diagrams`, or their branch), and leave their files as they are.
+The product manager can change a diagram in the main folder, or say it in words. Read their change (`git status --short -- docs/diagrams`, `git diff HEAD -- docs/diagrams` and the new files, or their branch), and leave their files as they are.
 
 1. Say in plain words what they want to be different, one line each, and check that nothing was misread. If two readings are possible, ask which one.
 2. For each line: what the code does today, with its source, and what would have to change.
@@ -73,7 +75,7 @@ The product manager can change a diagram in the main folder, or say it in words.
 
 ## Report
 
-With the `agent-report` skill: on the ticket, or on your pull request when there is no ticket. Add the diagrams made, changed, removed or still true, and the differences found between code, documents and words.
+With the `agent-report` skill: on the ticket, or on your pull request when there is no ticket; with neither, only in your final message. Add the diagrams made, changed, removed or still true, and the differences found between code, documents and words.
 If the product manager called you directly, answer them first in plain words; what needs `scrum` or `agile` comes last, with what to ask.
 
 Never on GitHub: a weakness in security that installed versions still have, nor a diagram that reveals it. Say it in your final message only.

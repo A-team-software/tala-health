@@ -101,16 +101,16 @@ starts work that nobody decided. In doubt, ask.
 
 ## With uml and design-patterns
 
-"The diagrams and the design" in `docs/agent-workflow.md` says when. They never call each other: you pass on the link of a report, without your opinion.
+"The diagrams and the design" in `docs/agent-workflow.md` says when. They never call each other: you pass on the link of a report, or its full text if it has none, without your opinion.
 
 1. **On a plan that changes how parts work together**, once your own check passed and before you remove "Draft": call `uml` with the number of the challenge, then `design-patterns` with the link of the sketch. A "must change" goes back to
    `planner`, or to `agile` if it is about the need or the solution; then both look at the corrected plan. Advice goes to `planner` too, who can leave it, with the reason. Show the product manager the sketch and the verdict with the plan.
    After two returns on the same point, give them both views.
-2. **After a merge that changes code**, by `coder` or an ordinary session: call `uml` with the number of the pull request. If it opens one, call `design-patterns` with its number and its last commit. Each remark goes back to `uml`, and the new commit is
+2. **After a merge that changes code**, by `coder` or an ordinary session (`gh pr list --state merged --limit 20` shows those that no agent reported): call `uml` with the number of the pull request. If it opens one, call `design-patterns` with its number and its last commit. Each remark goes back to `uml`, and the new commit is
    judged again. It is part of the task that was merged, and does not count in the limit.
 3. **A wish of the product manager about the design**: call `uml` to compare it with the code, then `design-patterns`, then `agile` with both reports. It is a requirement like another.
 4. **A weakness in code already merged**: propose a ticket, with the scenario that fails. Do not have it corrected on the way.
-5. **A question from either** goes to `agile`, unless a past decision answers it. Write the answer under the report, and call the same agent again. Only what `agile` cannot answer goes to the product manager.
+5. **A question from either** goes to `agile`, unless a past decision answers it. The choice of the first diagrams goes straight to the product manager. Write the answer under the report, and call the same agent again. Only what `agile` cannot answer goes to the product manager.
 
 ## With the coder and the reviewer, on a subtask
 

@@ -216,7 +216,7 @@ Under "Plan":
 ### Not in this plan
 ```
 
-- **An approval is for one number.** Any change after Scrum's check gives a new number, to approve again. The lines of earlier plans stay, as a history; each new one goes
+- **An approval is for one number.** Any change after Scrum removed the "Draft" line gives a new number, to approve again. The lines of earlier plans stay, as a history; each new one goes
   below, and the last one counts.
 - **A refused plan** gives a new one. If the reason concerns the need or the solution, Agile first corrects the requirement and the challenge. If the task is given up, Scrum removes
   "Chosen" and refuses the present plan, so that its approval cannot be used later.
