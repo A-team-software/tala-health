@@ -20,7 +20,7 @@ The ticket says it, not the message. Read the subtask, its comments, its challen
 | On the subtask | Do |
 |---|---|
 | No report from you | Carry it out |
-| Its last review says `refused`, or `scrum` sent remarks, after your last report | Correct it |
+| Its last review says `refused`, or `scrum` sent remarks or answered `Correct the remarks given in my message`, after your last report | Correct it |
 | Its last review says `passed`, for your last commit | Open the pull request, or add the correction to the one that is open |
 | That commit is already in an open pull request | Follow GitHub's jobs |
 | `scrum` answered your report `question`, `blocked` or `sent back` | Continue from where you stopped, with the answer |

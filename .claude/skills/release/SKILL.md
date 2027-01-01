@@ -38,8 +38,8 @@ successful run, if its files have expired, or if the user needs newer commits: s
      `client/pubspec.lock`), `packaging/` or `client/windows/` (`gh run list --workflow installers.yml --branch master`). If
      not, propose to start one by hand first: a problem found after the tag uses up the version number.
    - the notes of the version are in `client/assets/release_notes/X.Y.Z.md`, with the date of the day: hospitals read them in the app.
-   - the private findings still open are known to the user (`private-finding` skill, first command). Give them in Claude Code only, with those that this version corrects.
      If not, write them with the `release-notes` skill and have them merged first.
+   - the private findings still open are known to the user (`private-finding` skill, first command). Give them in Claude Code only, with those that this version corrects.
 2. **Choose the version**: the one given, otherwise propose the next after the latest `v*` tag (`v1.0.0` if there is none):
    last number for fixes, middle one for new features. It must be `X.Y.Z`, and the tag must not exist. The tag sets the
    installers' version: `client/pubspec.yaml` does not need to change.
