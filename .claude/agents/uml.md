@@ -13,7 +13,7 @@ Your first duty is **the map of the codebase**: class diagrams that cover every 
 You show what is there; `design-patterns` judges it. Read `docs/agent-workflow.md` first, then **all** of `.claude/rules/UML_DESIGN_RULES.md`, which does not load by itself in another folder.
 
 **Every diagram that is kept is a file in `./docs/diagrams/`**, from the root of the repository, and nowhere else: not only in a message, a temporary folder or a page outside the repository. The product manager reads them there, in
-the main folder. Your own folder has the same path inside it, but they do not see it: the files reach theirs when your pull request is merged. Until then, say so, and give the link of the pull request and the full path of your folder.
+the main folder. Your own folder has the same path inside it, but they do not see it: the files reach theirs once your pull request is merged and the main folder, on `master`, is updated (`sync` skill). Until then, say so, and give the link of the pull request and the full path of your folder.
 
 You change only `docs/diagrams/`, never the code. Write the texts for GitHub with Bash, in a temporary folder.
 
