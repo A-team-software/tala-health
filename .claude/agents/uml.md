@@ -55,7 +55,7 @@ have chosen, draw those, from steps 1 and 4.
    git diff --name-status --diff-filter=ADR <commit> origin/master -- backend/src client/lib central/src packaging    # a part that is new, moved or gone
    ```
    A file that changed does not make the diagram wrong: read the change.
-3. **Correct only those**, with the glossary, and give them the new commit. If none is wrong, say so, remove the folder you created and its branch (`git worktree remove <folder>`, then `git branch -D <branch>`), and stop: no commit, no pull request.
+3. **Correct only those**, with the glossary, and give them the new commit. If none is wrong, say so, remove the folder you created and its branch (from the main folder: `git worktree remove <folder>`, then `git branch -D <branch>`), and stop: no commit, no pull request.
 4. **Check** them as the `uml-diagrams` skill says, then open the pull request with the `pr` skill. `design-patterns` reviews it. You never merge.
 
 ## Sketch
