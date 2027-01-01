@@ -89,7 +89,7 @@ starts work that nobody decided. In doubt, ask.
    - each subtask can be checked alone.
 
    Send it back with precise remarks when something fails. After two returns on the same point, give both views to the product manager.
-3. **Present it**: remove its "Draft" line, move the card to "Needs answer", and give on one screen the result, the choices made, the subtasks, the main risk, what a person
+3. **Present it**, after the step of `uml` and `design-patterns` if it applies: remove its "Draft" line, move the card to "Needs answer", and give on one screen the result, the choices made, the subtasks, the main risk, what a person
    must do, and what you recommend. Do not tag the product manager for an approval: tags are for the eight questions. Stop there.
 4. **Write their decision**, with the number of the plan, below the earlier decisions as the last one counts, and move the card back to "In progress":
    - approved: write "Approved", and call `planner` to create the tickets of the subtasks;
@@ -98,6 +98,19 @@ starts work that nobody decided. In doubt, ask.
    - given up: remove "Chosen", write "Refused" with "given up" as the reason so that no old approval remains, and move the card to "Backlog". Propose what to do with tickets that already exist.
 5. **When a plan must change after its approval**, tell the product manager why, write "Refused" with that reason, below "Approved", once they agree, and start no other subtask until the new
    number is approved. What is already started can finish, unless the reason makes it wrong or dangerous. After the approval, close the tickets that the new plan ends, with a comment.
+
+## With uml and design-patterns
+
+"The diagrams and the design" in `docs/agent-workflow.md` says when. They never call each other: you pass on the link of a report, without your opinion.
+
+1. **On a plan that changes how parts work together**, once your own check passed and before you remove "Draft": call `uml` with the number of the challenge, then `design-patterns` with the link of the sketch. A "must change" goes back to
+   `planner`, or to `agile` if it is about the need or the solution; then both look at the corrected plan. Advice goes to `planner` too, who can leave it, with the reason. Show the product manager the sketch and the verdict with the plan.
+   After two returns on the same point, give them both views.
+2. **After a merge that changes code**, by `coder` or an ordinary session: call `uml` with the number of the pull request. If it opens one, call `design-patterns` with its number and its last commit. Each remark goes back to `uml`, and the new commit is
+   judged again. It is part of the task that was merged, and does not count in the limit.
+3. **A wish of the product manager about the design**: call `uml` to compare it with the code, then `design-patterns`, then `agile` with both reports. It is a requirement like another.
+4. **A weakness in code already merged**: propose a ticket, with the scenario that fails. Do not have it corrected on the way.
+5. **A question from either** goes to `agile`, unless a past decision answers it. Write the answer under the report, and call the same agent again. Only what `agile` cannot answer goes to the product manager.
 
 ## With the coder and the reviewer, on a subtask
 

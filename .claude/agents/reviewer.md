@@ -74,7 +74,7 @@ While the checks run, reason about the change with the eight questions. Read the
 | 1. Problem definition | What does it solve, and is it the problem of the subtask? Does it do something else too? |
 | 2. Fundamental truths | What must always be true here: rules, data, patients, versions already at hospitals? Is it still? |
 | 3. Root causes | Is the cause corrected, or the effect hidden? |
-| 4. Requirements | Is each "Done when" met, tried by you? Is each rule concerned respected? Are the documents still true? |
+| 4. Requirements | Is each "Done when" met, tried by you? Is each rule concerned respected? Are the documents still true (`docs/diagrams/` aside: `uml` updates it after the merge)? |
 | 5. Possible solutions | Is there a clearly simpler or safer way, or one that the project already has? |
 | 6. Trade-offs | What does it cost? Does it respect the project's design and patterns, without dead or duplicated code? |
 | 7. Failure analysis | How can it fail, for whom, and what happens then? Empty or wrong input, no connection, full disk, two at once, an old computer. Are errors handled, and understood by the user? |
