@@ -5,7 +5,7 @@ Each folder is for one reader. Start with the row that is yours.
 | You want to | Folder | Pages |
 |---|---|---|
 | See how the code is made, in drawings | [`diagrams/`](diagrams/) | Sorted by kind: `package/` (which part uses which), `class/` (what each part is made of), `sequence/` (what happens, step by step), `state/` (the stages of one thing) |
-| Work on TALA Health | [`development/`](development/) | [Setup](development/setup.md): environment, weights, data<br>[Architecture](development/architecture.md): design, request flow, API<br>[Releasing](development/releasing.md): publish a version, and the history<br>[The agents' workflow](development/agent-workflow.md): from a requirement to a version |
+| Work on TALA Health | [`development/`](development/) | [Setup](development/setup.md): environment, weights, data<br>[Architecture](development/architecture.md): design, request flow, API<br>[Releasing](development/releasing.md): publish a version, and the history<br>[The agents' workflow](development/agent-workflow.md): from a request to a reviewed pull request |
 | Install or look after it at a hospital | [`hospitals/`](hospitals/) | [Hospital server](hospitals/hospital-server.md): shared accounts and history<br>[Updates](hospitals/updates.md): how a new version arrives, signed<br>[Going back](hospitals/going-back.md): when a new version does not work |
 | Know what may be used or given | [`legal/`](legal/) | [Licences](legal/licences.md)<br>[Letter to BatmanLab](legal/batmanlab-licence-request.md), about Mammo-CLIP |
 

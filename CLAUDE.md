@@ -7,7 +7,8 @@ model evaluation (`research/`). Design: `docs/development/architecture.md`.
 ## Workflow: every change goes through a pull request
 
 When the user asks to add, change, fix or remove something in this repository, that request includes permission to create a
-branch, commit, push it and open a pull request. Do all of it without asking again:
+branch, commit, push it and open a pull request. Do all of it without asking again, **with the `deliver` skill**: it chooses the short path (`coder`, then `reviewer`) or the full one
+(a plan that the user approves first), and says when you write the change yourself. Whoever writes it follows these steps:
 
 1. **Branch** from an up-to-date `master`, before the first edit. Never commit to `master` or push to it.
    ```bash
@@ -23,11 +24,11 @@ branch, commit, push it and open a pull request. Do all of it without asking aga
 2. **Make the change**, with tests for new behaviour and the docs it makes untrue. Nothing beyond the request: mention
    other problems instead of fixing them.
 3. **Check** it with the `check` skill, and the pages it makes untrue with `update-docs`.
-4. **Open the pull request** with the `pr` skill, and give the user its link.
+4. **Have that commit reviewed** by someone who did not write it, before any push, then **open the pull request**: both with the `pr` skill. Give the user its link.
 5. **Stop there.** Merge only when the user asks; then use the `sync` skill.
 
 - One request, one branch, one pull request. Corrections to an open one go on its branch; a new subject gets a new one.
-- Each subtask of an approved plan counts as one request. The `coder` agent commits it without pushing: its push and its pull request wait for the review.
+- Each part of an approved plan counts as one request.
 - Questions, reviews and investigations change nothing: no branch.
 - If the user asks for something else ("directly on master", "don't push"), do that.
 - This also covers the docs change at the end of the `release` skill. Only its version tag is pushed directly, after the
@@ -55,6 +56,5 @@ worktree**: read them there yourself, from the table in `docs/development/agent-
 
 ## Agents
 
-The agents in `.claude/agents/` work in layers, described in `docs/development/agent-workflow.md`. In the first one, Agile turns a business requirement into technical
-challenges and Scrum manages the project; the product manager chooses which challenge is planned. `coder` carries out the approved subtasks, and `reviewer` judges its commits before
-their pull request. `uml` keeps the diagrams of `docs/diagrams/` true to the code, and only it changes them; `design-patterns` judges how the parts work together. Only Scrum tags the product manager on GitHub; the others report to it.
+The main session coordinates three agents (`.claude/agents/`) with the `deliver` skill: `planner` studies a need and writes its plan, `coder` makes the change, and `reviewer` judges each commit before it is pushed. The user decides the plan and the merge.
+The paths, the ticket and the rules by part: `docs/development/agent-workflow.md`.

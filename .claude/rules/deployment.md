@@ -18,7 +18,7 @@ What a valid pull request and a valid version are. How to do them: the `check`, 
 
 - **DEP-1. One subject, from an up-to-date `master`**, on its own branch. Nothing beyond the request: other problems are mentioned, not fixed.
 - **DEP-2. It says where it comes from**: its ticket, or the user's request when there is none. For a planned task, also the approved number of the plan, and it does what the plan says.
-- **DEP-3. The rules of each part it touches were followed** (table in `docs/development/agent-workflow.md`), and someone who did not write the code reviewed that exact commit. A new commit is reviewed again.
+- **DEP-3. The rules of each part it touches were followed** (table in `docs/development/agent-workflow.md`), and someone who did not write the change reviewed that exact commit before it was pushed: the `reviewer` agent, or the reader of the `review-instructions` skill for instructions. A new commit is reviewed again; for instructions, that skill says when it is not.
 - **DEP-4. The `check` skill passed on the final files.** New behaviour has its tests, and documents that became untrue are corrected.
 - **DEP-5. What did not run is written, with the reason.** "Not run" is never counted as passed, even when GitHub is what did not start.
 - **DEP-6. It contains no patient image, model weight, account database, key, secret, or name of a hospital or a patient.** A security weakness of installed versions is not described: it is told to the

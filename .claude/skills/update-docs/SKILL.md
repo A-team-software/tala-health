@@ -5,7 +5,7 @@ description: Keep TALA Health's documentation true after a change - find the pag
 
 # Update the documentation
 
-`docs/README.md` lists the pages and says where a new one goes. `docs/diagrams/` belongs to the `uml` agent: do not change it, name the page that became untrue in your report.
+`docs/README.md` lists the pages and says where a new one goes. `docs/diagrams/` is changed only when the user asks (`uml-diagrams` skill): otherwise name the page that became untrue in your report.
 
 1. **List what changed for a reader**: a command, a file or a folder, a setting, an endpoint, a limit, something a user sees or must do. Nothing in the list: say so, and stop at step 5.
 2. **Find the pages that speak of it**, by each name, old and new, and by the words a reader would use:

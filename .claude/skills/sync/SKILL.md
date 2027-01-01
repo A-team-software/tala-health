@@ -12,8 +12,8 @@ gh pr merge <number> --squash
 ```
 
 Merging does not build the installers (`docs/development/releasing.md`). If it changes the libraries or `packaging/`, say that a Windows
-build should be started by hand before the next version. If it has conflicts, merge `origin/master` into its branch, resolve them, run the `check` skill and push.
-Not for a pull request of the `coder` agent: `scrum` gives the conflict back to it, as the merge makes a new commit to review.
+build should be started by hand before the next version. If it has conflicts, merge `origin/master` into its branch, resolve them, and run the `check` skill.
+The merge makes a new commit: `reviewer` judges it before the push. For a change of `coder`, call it to do this in its folder.
 
 **Update `master`**: `git fetch --prune origin`, then, in the folder where `master` is checked out,
 `git merge --ff-only origin/master`. If it refuses because of uncommitted changes, leave them and tell the user.
@@ -30,4 +30,4 @@ git push origin --delete <branch>
 
 Leave the other branches alone, and list those that look finished.
 
-**The diagrams**: if the merge changed code, tell the user to ask the `scrum` agent to have `docs/diagrams/` updated, with the number of the pull request.
+**The diagrams**: if the merge changed code, say which pages of `docs/diagrams/` became untrue, if any, and propose to update them (`uml-diagrams` skill). Do not start it without a yes.

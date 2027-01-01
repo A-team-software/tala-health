@@ -1,11 +1,26 @@
 ---
 name: uml-diagrams
-description: The form of TALA Health's UML diagrams in docs/diagrams/, how to write UML in Mermaid, and how to check that GitHub will show them. Use to draw, correct or review a diagram.
+description: Draw, update or explain TALA Health's UML diagrams in docs/diagrams/, in Mermaid, and check that GitHub will show them. Use when the user asks how a part works, asks to update the diagrams, or changed a diagram to show what they want, and to sketch a plan or review a diagram.
 ---
 
 # UML diagrams
 
-What to draw and what it means: `.claude/rules/UML_DESIGN_RULES.md`. This page says how it is written here.
+What to draw and what it means: `.claude/rules/UML_DESIGN_RULES.md`, to read whole before drawing. This page says how it is done here.
+
+## What is asked
+
+- **How does this work?** If a diagram answers and is still true, give its link and a few plain sentences. Otherwise read the code and answer. A question changes no file.
+- **Update the diagrams.** On a branch of its own, or the one of an open pull request that changes `docs/diagrams/`. For each page, compare its "Drawn from" commit with today, on its "Sources":
+  ```bash
+  git diff --stat <commit> origin/master -- <sources>
+  git diff --name-status --diff-filter=ADR <commit> origin/master -- backend/src client/lib packaging    # a part that is new, moved or gone
+  ```
+  A file that changed does not make the diagram wrong: read the change. Correct only the pages that became wrong, and give them the new commit. If none did, say so and stop. Then the `pr` skill: `reviewer` checks the pages against the code.
+- **The user changed a diagram, or says what they would like.** Leave their files as they are. Say in plain words, one line each, what differs from the code and what would have to change, and check that you read it right. It is then a request like another (`deliver` skill).
+- **Sketch a plan.** Only what it changes, as it is and as it would be, in the ticket and not in `docs/diagrams/`.
+
+**Always**: each box, arrow and name comes from a file that you opened on `origin/master`, not from a document or a guess. One word for one thing, the one of the code, explained in the glossary. The sentences around a diagram are enough for someone who does not read code.
+The map covers every package of `backend/src/tala` and `client/lib`; `central/` is left out, by decision of the product manager. Any other diagram answers a question that the others do not.
 
 ## The files
 
