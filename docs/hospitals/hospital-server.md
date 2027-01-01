@@ -109,7 +109,8 @@ create them again.
 
 ## Develop
 
-It needs PostgreSQL on the computer (`brew install postgresql@18`), or `TALA_POSTGRES_BIN` set to its `bin` folder. The server must
+It needs PostgreSQL: from `scripts/fetch_postgres.sh` on Windows, from the system's packages on Linux, or `TALA_POSTGRES_BIN` set
+to its `bin` folder. The server must
 be running for the menu to work.
 
 
@@ -126,5 +127,5 @@ With `make client-run`, the choice made under Réglages does not reach `make run
 
 The code: `backend/src/tala/hospital_server/` (the server, its menu, PostgreSQL, backups), `backend/src/tala/hospital_link/`
 (the computer's side; `versions.py` says when to change the link's number), `packaging/hospital_server/` (Windows). It also
-runs on Linux and macOS, but only Windows has an installer. `.github/workflows/hospital-server.yml` builds it and checks that
+runs on Linux, but only Windows has an installer. `.github/workflows/hospital-server.yml` builds it and checks that
 it installs, restarts, restores a backup, updates and uninstalls.

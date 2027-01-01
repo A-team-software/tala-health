@@ -27,7 +27,7 @@ def call(address: str, method: str, path: str, *, key: str = "", data: object = 
          query: dict[str, str] | None = None) -> tuple[int, Any]:
     parts = urlsplit(address)
     if parts.scheme == "https":
-        import certifi  # the packaged server finds no certificates on macOS
+        import certifi  # Windows can lack a recent certificate
 
         context = ssl.create_default_context(cafile=certifi.where())
         context.load_default_certs()

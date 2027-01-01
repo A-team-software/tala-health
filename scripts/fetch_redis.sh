@@ -1,7 +1,7 @@
 #!/bin/bash
 # Put redis-server in artifacts/redis, for the server inside the desktop app (packaging/tala_server.spec).
 # Redis 7.2: the last version under the BSD licence, which lets us put it in an installer.
-#   macOS: built from the official source (needs Apple's command line tools).
+#   Linux: built from the official source (needs make and a C compiler).
 #   Windows: Redis has no official version, so the official code as built by the redis-windows project.
 # Both are pinned: to update one, change its version and its checksum.
 set -euo pipefail
@@ -34,8 +34,8 @@ if [ "$windows" ]; then
   python -c "import zipfile; zipfile.ZipFile('windows.zip').extractall()"  # Git Bash may not have unzip
   cp "$name/redis-server.exe" "$name"/msys-*.dll "$DIR"
 else
-  # The oldest macOS the app supports. Its own memory allocator is of no use for one computer.
-  MACOSX_DEPLOYMENT_TARGET=14.0 make -C "redis-$SOURCE/src" MALLOC=libc redis-server >build.log 2>&1 ||
+  # Its own memory allocator is of no use for one computer.
+  make -C "redis-$SOURCE/src" MALLOC=libc redis-server >build.log 2>&1 ||
     { tail -30 build.log >&2; exit 1; }
   cp "redis-$SOURCE/src/redis-server" "$DIR"
 fi

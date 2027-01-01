@@ -83,8 +83,7 @@ If it is also to be in the full installers, change `backend/config/models/VERSIO
    a USB stick, start there: it asks for the stick's folder.
 2. The hospital server downloads each installer it needs once, and continues after a cut. Computers then get them from it.
 3. **The server first**: Serveur TALA Health > Mises à jour > OUI. It makes a backup before ([going-back.md](going-back.md)).
-4. **Then each computer**: the app says that the version is ready, and anyone can press **Installer**. On macOS, the person drags the
-   new app into Applications.
+4. **Then each computer**: the app says that the version is ready, and anyone can press **Installer**.
 
 A computer used alone does the same without a server; its USB stick's installer is started by hand. It can receive a new model from the
 internet only.
@@ -94,8 +93,8 @@ an administrator sees its figures, in the app or in the hospital server's menu, 
 receives it, and uses it **from the next start of the app**. If it cannot be loaded, the app says that the engine stopped; the next
 start uses the model from before, and administrators are told. Each exam says which model gave its result.
 
-**Two installers for each system.** `TALA-Health-Setup.exe` and `.dmg` contain the models, for a computer that has none.
-`TALA-Health-Update.exe` and `.dmg` do not: computers that have a mammogram model choose it by themselves.
+**Two installers for the app.** `TALA-Health-Setup.exe` contains the models, for a computer that has none.
+`TALA-Health-Update.exe` does not: computers that have a mammogram model choose it by themselves.
 **They do not bring the chest CT model (Sybil)**: a computer installed before it existed needs the full installer once, by hand. The
 updates after that keep it. Update the hospital server first: one
 from before this only knows the full ones.

@@ -219,7 +219,7 @@ test("each computer is known, also behind a hospital server, and a slow or outda
   // A computer used alone describes itself in its own sync.
   const alone = await connected("HGR Bukavu");
   await intake.sync(await alone.caller(), { version: "1.2.0", kind: "computer", items: [],
-    status: { system: "macOS-15", computer: "f".repeat(32), memory_gb: 16, seconds: 12 } });
+    status: { system: "Windows-11", computer: "f".repeat(32), memory_gb: 16, seconds: 12 } });
   assert.equal((await (await db.computers()).findOne({ hospitalId: alone.id }))?.memoryGb, 16);
 
   await announceRelease("1.2.0", "", "", "Chef");

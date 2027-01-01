@@ -259,7 +259,8 @@ def test_a_published_version_is_fetched_checked_and_signed(tmp_path, monkeypatch
     monkeypatch.setattr(sign_release, "PUBLIC_KEY", public)
     sign_release.make_key(key)
     built = {name: name.encode() * 100 for name in sign_release.INSTALLERS.values()}
-    published, served, downloads = dict(built), dict(built), []
+    # Versions up to 1.2.0 also have a Mac app on GitHub: it is neither downloaded nor signed.
+    published, served, downloads = built | {"TALA-Health.dmg": b"mac"}, dict(built), []
 
     def github(*args):
         if args[1] == "view":
@@ -274,21 +275,21 @@ def test_a_published_version_is_fetched_checked_and_signed(tmp_path, monkeypatch
     monkeypatch.setattr(sign_release, "github", github)
     monkeypatch.setattr(sign_release, "NOTES", tmp_path)
     (tmp_path / "1.2.0.md").write_text("# TALA Health 1.2.0", encoding="utf-8")
-    served["TALA-Health.dmg"] = b"cut"
+    served["TALA-Health-Server-Setup.exe"] = b"cut"
     with pytest.raises(SystemExit, match="not the file that GitHub built"):
         sign_release.release(key, "1.2.0", folder, "Mieux", "")
     assert not list(folder.glob("*.talaupdate"))
 
-    served["TALA-Health.dmg"] = built["TALA-Health.dmg"]
+    served["TALA-Health-Server-Setup.exe"] = built["TALA-Health-Server-Setup.exe"]
     downloads.clear()
     sign_release.release(key, "1.2.0", folder, "Mieux", "")
-    assert downloads == ["TALA-Health.dmg", "TALA-Health-Server-Setup.exe"]  # not again what is already right
+    assert downloads == ["TALA-Health-Server-Setup.exe"]  # not again what is already right
     manifest = read((folder / "tala-1.2.0.talaupdate").read_text(), public.read_text().strip())
-    assert set(manifest.files) == {"windows", "macos", "server"}
+    assert set(manifest.files) == {"windows", "server"}
     assert "USB stick" in capsys.readouterr().out
 
-    del published["TALA-Health.dmg"]
-    with pytest.raises(SystemExit, match="missing TALA-Health.dmg"):
+    del published["TALA-Health-Server-Setup.exe"]
+    with pytest.raises(SystemExit, match="missing TALA-Health-Server-Setup.exe"):
         sign_release.release(key, "1.2.0", folder, "Mieux", "")
     with pytest.raises(SystemExit, match="The key is not here"):
         sign_release.release(tmp_path / "absent", "1.2.0", folder, "Mieux", "")

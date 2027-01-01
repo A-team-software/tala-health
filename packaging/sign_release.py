@@ -32,9 +32,9 @@ from tala.updates import release_notes
 from tala.updates.installed_model import FORMAT, BadModel, Models
 from tala.updates.manifest import APP, MODEL, Kind, NotAnUpdate, read
 
-INSTALLERS = {"windows": "TALA-Health-Setup.exe", "macos": "TALA-Health.dmg", "server": "TALA-Health-Server-Setup.exe"}
+INSTALLERS = {"windows": "TALA-Health-Setup.exe", "server": "TALA-Health-Server-Setup.exe"}
 # Without the model, for computers that already have one.
-UPDATES = {"windows-app": "TALA-Health-Update.exe", "macos-app": "TALA-Health-Update.dmg"}
+UPDATES = {"windows-app": "TALA-Health-Update.exe"}
 REPO = Path(__file__).resolve().parents[1]
 PUBLIC_KEY = REPO / "backend" / "config" / "update_key.txt"
 FOLDER = REPO / "client" / "build" / "releases"  # ignored by git
@@ -138,7 +138,7 @@ def release(key_file: Path, version: str, folder: Path, notes: str, url: str) ->
     print("\nTo give it to hospitals:")
     print(f"- By internet: TALA Central > Versions: announce {version} with the file\n  {made}")
     if url:
-        print(f"  First put the three installers of that folder at {url}")
+        print(f"  First put the installers of that folder at {url}")
     print(f"- USB stick: copy everything in {folder} to one folder of it")
 
 

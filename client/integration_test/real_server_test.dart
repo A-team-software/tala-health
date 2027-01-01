@@ -1,5 +1,5 @@
 // The desktop app against a running TALA server with the real model (not run in CI). From client/:
-//   flutter test integration_test -d macos --dart-define=TALA_SERVER=http://127.0.0.1:8000 \
+//   flutter test integration_test -d windows --dart-define=TALA_SERVER=http://127.0.0.1:8000 \
 //     "--dart-define=TALA_NAME=<name>" --dart-define=TALA_PIN=<pin>
 import 'dart:io';
 import 'dart:ui' as ui;

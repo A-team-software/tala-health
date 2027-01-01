@@ -99,14 +99,7 @@ void main() {
     await tester.pump();
     await send(tester, 'updated', [where.dx, where.dy]);
     await tester.pump();
-    if (Platform.isWindows) {
-      await send(tester, 'performOperation', paths);
-    } else {
-      await send(tester, 'performOperation_macos', [
-        for (final p in paths)
-          {'path': p, 'apple-bookmark': null, 'isDirectory': Directory(p).existsSync(), 'fromPromise': false},
-      ]);
-    }
+    await send(tester, 'performOperation', paths);
     await settle(tester);
   }
 

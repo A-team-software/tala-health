@@ -12,5 +12,5 @@ A white half-disc, as a breast shows on a mammogram, with an amber spot to look 
 Colours: blue `#1B5FCF` (the app's accent), amber `#F5A524`, ink `#141C33`. In the app, `client/lib/core/logo.dart` draws the
 same mark.
 
-After a change, run `scripts/make_icons.sh` (needs `rsvg-convert`: `brew install librsvg`). It remakes the icons of the app
-(macOS, Windows), of the hospital server's and the analysis engine's programs, and of TALA Central, and commit what it changed.
+After a change, run `scripts/make_icons.sh` (needs `rsvg-convert`: `apt install librsvg2-bin`). It remakes the icons of the app,
+of the hospital server's and the analysis engine's programs, and of TALA Central, and commit what it changed.

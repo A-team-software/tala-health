@@ -36,8 +36,6 @@ def data_dir() -> Path:
     """For the computer, not a user. On Windows, the installer lets only administrators and the server read it."""
     if sys.platform == "win32":
         return Path(os.environ["PROGRAMDATA"]) / "TALA Health Server"
-    if sys.platform == "darwin":
-        return Path.home() / "Library" / "Application Support" / "TALA Health Server"
     return Path("/var/lib/tala-hospital-server")
 
 

@@ -1,7 +1,7 @@
 # Setup
 
-Tested on an Apple M4 (macOS) with [uv](https://docs.astral.sh/uv/). The detector uses the Apple GPU (MPS) when
-present, otherwise the CPU.
+The server runs on Linux or Windows, with [uv](https://docs.astral.sh/uv/). The desktop app starts on Windows only; its tests also
+run on Linux. The models run on the processor, unless `TALA_DEVICE` names something else that PyTorch can use.
 
 ## 1. Code and environment
 
@@ -39,7 +39,7 @@ make demo-cases   # build artifacts/demo_cases from the evaluation
 ```bash
 make account      # create an account: asks for a name, a role and a 4-digit PIN
 make run          # the server, http://127.0.0.1:8000 (without the queue: docs/development/architecture.md)
-make client-run   # the desktop app, in another terminal
+make client-run   # the desktop app, on Windows, in another terminal
 make test         # fast tests
 make test-model   # the real models: on demo cases A and C, and on Sybil's example scan
 ```
@@ -48,7 +48,7 @@ For Sybil's test, put the `.dcm` files of its example scan in `artifacts/chest_e
 `tests/regression_test.py` of [its repository](https://github.com/reginabarzilaygroup/Sybil).
 
 Settings can be overridden with environment variables: `TALA_ARTIFACTS_DIR`, `TALA_THIRD_PARTY_DIR`,
-`TALA_MODEL_CARD`, `TALA_CANCER_HEAD`, `TALA_DATABASE`, `TALA_TIME_ZONE`, `TALA_DEVICE=cpu`, `TALA_DEBUG=1`.
+`TALA_MODEL_CARD`, `TALA_CANCER_HEAD`, `TALA_DATABASE`, `TALA_TIME_ZONE`, `TALA_DEVICE`, `TALA_DEBUG=1`.
 
 To let other computers use this one for their analyses, name the address they will use. Any other address is refused:
 

@@ -25,8 +25,7 @@ READY_FILE = "postgres.json"  # its port, once it can be used
 def program(name: str) -> str:
     """From the package; otherwise (development) PostgreSQL as installed on this computer."""
     folders = [*filter(None, [postgres_bin()]), REPO_ROOT / "artifacts" / "postgres" / "bin"]
-    for pattern in ("/opt/homebrew/opt/postgresql@*/bin", "/usr/lib/postgresql/*/bin"):
-        folders += sorted(Path("/").glob(pattern[1:]), reverse=True)
+    folders += sorted(Path("/usr/lib/postgresql").glob("*/bin"), reverse=True)
     file = f"{name}.exe" if sys.platform == "win32" else name
     for folder in folders:
         if (folder / file).is_file():

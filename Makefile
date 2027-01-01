@@ -5,7 +5,7 @@ PORT ?= 8000
 # uv runs the project environment in backend/.venv; ignore any other virtualenv active in the shell.
 unexport VIRTUAL_ENV
 
-.PHONY: help setup hooks run account test research-test test-model lint format cmmd-data evaluate demo-cases client-run client-test server-bundle hospital-server-bundle client-dmg central-test audit sign-release sign-model
+.PHONY: help setup hooks run account test research-test test-model lint format cmmd-data evaluate demo-cases client-run client-test server-bundle hospital-server-bundle central-test audit sign-release sign-model
 
 help:  ## List tasks
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -60,8 +60,8 @@ evaluate:  ## Measure on all of CMMD and rewrite the model card (backend/config/
 demo-cases:  ## Rebuild artifacts/demo_cases from the evaluation
 	$(PY) research/cmmd/build_demo_cases.py
 
-client-run:  ## Start the desktop app (macOS) in development mode; the server must be running (make run)
-	cd client && flutter run -d macos
+client-run:  ## Start the desktop app on Windows in development mode; the server must be running (make run)
+	cd client && flutter run -d windows
 
 client-test:  ## Desktop app tests, with a fake server
 	cd client && flutter analyze && flutter test
@@ -93,8 +93,3 @@ hospital-server-bundle:  ## Package the hospital server (accounts for several co
 		--distpath ../packaging/dist --workpath ../packaging/build ../packaging/tala_hospital_server.spec
 	cd backend && uv run --frozen --no-sync python ../packaging/smoke_test_hospital_server.py \
 		../packaging/dist/tala-hospital-server/tala-hospital-server
-
-client-dmg: server-bundle  ## Build the macOS installers: client/build/TALA-Health.dmg, and TALA-Health-Update.dmg without the model
-	cd client && flutter build macos --release $(FLUTTER_BUILD_ARGS)
-	WITHOUT_MODEL=1 packaging/make_dmg.sh client/build/macos/Build/Products/Release/tala_health.app client/build/TALA-Health-Update.dmg
-	packaging/make_dmg.sh client/build/macos/Build/Products/Release/tala_health.app client/build/TALA-Health.dmg

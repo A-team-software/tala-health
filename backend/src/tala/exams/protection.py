@@ -1,8 +1,7 @@
 """The key that encrypts the history, kept next to its database: `<database>.key`.
 
 On Windows, Windows itself protects it for this Windows account (DPAPI): copied to another computer or account, the file
-is of no use. On macOS (and in development), it is a file for its owner only, inside the app's sandbox: FileVault must
-then be on. The keychain needs a signed app (#13).
+is of no use. On Linux, for development only, it is a file for its owner only, without other protection.
 """
 from __future__ import annotations
 

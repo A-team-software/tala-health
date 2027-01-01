@@ -38,10 +38,6 @@ def _load_efficientnet_class(mammo_clip_src: Path):
     return importlib.import_module(f"{_PKG}.efficientnet_custom").EfficientNet
 
 
-def _device(name: str | None) -> torch.device:
-    return torch.device(name or ("mps" if torch.backends.mps.is_available() else "cpu"))
-
-
 class _Classifier(torch.nn.Module):
     def __init__(self, efficientnet_cls, checkpoint: Path):
         super().__init__()
@@ -69,7 +65,7 @@ class MammoClipDetector:
     def __init__(self, weights_dir: Path, mammo_clip_src: Path, cancer_head: Path | None = None,
                  device: str | None = None):
         efficientnet = _load_efficientnet_class(mammo_clip_src)
-        self._device = _device(device)
+        self._device = torch.device(device or "cpu")
         self._models = {}
         for task in TASKS:
             checkpoint = next((weights_dir / task).glob("*.pth"))

@@ -21,8 +21,8 @@ class Kind:
     systems: tuple[str, ...]  # what there may be a file for
 
 
-# "windows" and "macos" contain a model, for a computer that has none; "windows-app" and "macos-app" do not.
-APP = Kind("app", "TALAU1", ("windows", "macos", "server", "windows-app", "macos-app"))
+# "windows" contains a model, for a computer that has none; "windows-app" does not.
+APP = Kind("app", "TALAU1", ("windows", "server", "windows-app"))
 MODEL = Kind("model", "TALAM1", ("model",))
 KINDS = (APP, MODEL)
 MAX_BYTES = 4 * 1024**3

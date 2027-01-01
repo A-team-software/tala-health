@@ -41,7 +41,7 @@ override-dependencies = ["pillow>=13,<14", "transformers ; python_version < '3'"
 [tool.uv.sources]
 mammofm = { path = "../third_party/Mammo-FM" }
 # On Linux (CI, Docker, servers without a GPU) use PyTorch's CPU-only build: it avoids ~2 GB of CUDA libraries.
-# macOS keeps the regular build, which includes Apple GPU (MPS) support.
+# Windows takes the regular build, which is already CPU-only there.
 torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
 
 [[tool.uv.index]]

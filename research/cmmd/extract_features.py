@@ -29,7 +29,8 @@ def main() -> None:
 def extract(dicom_root: Path, patients: list[str], out: Path) -> None:
     """Score every DICOM in dicom_root/<patient>/ once; cache per patient in out/<patient>.npz (resumable)."""
     settings = Settings.from_env()
-    decoder, detector = MammoFmDecoder(), MammoClipDetector(settings.mammo_clip_weights, settings.mammo_clip_src)
+    decoder = MammoFmDecoder()
+    detector = MammoClipDetector(settings.mammo_clip_weights, settings.mammo_clip_src, device=settings.device)
     out.mkdir(parents=True, exist_ok=True)
     started, done = time.time(), 0
     for i, pid in enumerate(patients, 1):

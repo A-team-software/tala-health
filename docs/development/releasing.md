@@ -5,16 +5,15 @@ version" (`/release`): it follows this page, asks before publishing, and updates
 
 ## What a release is
 
-A git tag `vX.Y.Z` and a GitHub release of the same name, holding five files that work without internet:
+A git tag `vX.Y.Z` and a GitHub release of the same name, holding three files, all for Windows, that work without internet:
 
 | File | For |
 |---|---|
 | `TALA-Health-Setup.exe` | Windows 10 or 11, 64-bit |
-| `TALA-Health.dmg` | macOS 14 or later, Apple Silicon |
-| `TALA-Health-Update.exe`, `TALA-Health-Update.dmg` | The same without the model, for computers that already have one: half the size. Hospitals' computers choose it by themselves |
+| `TALA-Health-Update.exe` | The same without the model, for computers that already have one: half the size. Hospitals' computers choose it by themselves |
 | `TALA-Health-Server-Setup.exe` | Optional [hospital server](../hospitals/hospital-server.md): Windows 10, 11 or Server 2019 and later, 64-bit |
 
-The first two contain the app, the server and the model. The model has its own versions, and its own releases named `model-vX.Y.Z`:
+The first contains the app, the server and the model. The model has its own versions, and its own releases named `model-vX.Y.Z`:
 [updates.md](../hospitals/updates.md#for-a-new-model). The repository is private, so only people with access to it see
 releases.
 
@@ -24,14 +23,14 @@ releases.
 
 | You | It builds and checks the installers, then |
 |---|---|
-| Start it by hand (Actions > Installers > Run workflow), for Windows, and macOS if asked | keeps them 30 days on the run's page. **"GitHub release" is skipped: this is normal** |
+| Start it by hand (Actions > Installers > Run workflow) | keeps them 30 days on the run's page. **"GitHub release" is skipped: this is normal** |
 | Push a tag `vX.Y.Z` | attaches them all to a GitHub release, kept until someone deletes it |
 
-**A merge to `master` builds nothing**, to save money: GitHub bills a Windows minute as 2 and a macOS minute as 10, so a full
-build costs about 100 minutes of the monthly allowance. So a problem that only exists on Windows is found later: start a Windows
-build by hand after a risky change, such as new libraries or a change to `packaging/`. On a Mac, `make client-dmg` is free.
+**A merge to `master` builds nothing**, to save money: GitHub bills a Windows minute as 2, so a full
+build costs about 50 minutes of the monthly allowance. So a problem that only exists on Windows is found later: start a Windows
+build by hand after a risky change, such as new libraries or a change to `packaging/`.
 
-The checks: the automated tests pass; the packaged server analyses a test image, on each system; the installed app starts its
+The checks: the automated tests pass; the packaged server analyses a test image; the installed app starts its
 server, which stops with it; the hospital server installs, restarts, updates and uninstalls (this check also runs in pull
 requests that change its package). The real model's accuracy is not measured there (`make test-model` and
 [research/README.md](../../research/README.md), on a computer that has the data).
@@ -50,8 +49,8 @@ requests that change its package). The real model's accuracy is not measured the
    ```bash
    git tag v1.2.3 && git push origin v1.2.3
    ```
-4. **Wait** 10 to 30 minutes: `gh run list --workflow installers.yml --limit 1`. macOS machines can take long to be free.
-5. **Check** that the release has its five files: `gh release view v1.2.3`.
+4. **Wait** 10 to 30 minutes: `gh run list --workflow installers.yml --limit 1`.
+5. **Check** that the release has its three files: `gh release view v1.2.3`.
 6. **Try the Windows installer on a real PC**: install, create an account, analyse a DICOM. GitHub's check uses a clean
    machine, without a hospital's antivirus or old hardware.
 7. **Sign it** with `make sign-release`, and announce it to hospitals if they should get it: [updates.md](../hospitals/updates.md).
@@ -64,7 +63,7 @@ requests that change its package). The real model's accuracy is not measured the
 
 | | Do |
 |---|---|
-| No machine available, network error | `gh run rerun <run id> --failed`. GitHub gives up after about 15 minutes without a free Mac ("not acquired by Runner"). Leave a waiting job alone: cancelling it loses its place in the queue |
+| No machine available, network error | `gh run rerun <run id> --failed`. Leave a waiting job alone: cancelling it loses its place in the queue |
 | The code or the workflow must change | Fix it through a pull request, and publish the next number. Do not move a pushed tag: two different versions would have the same name |
 | A release must be withdrawn | Publish a fixed version, and say so in the old one's notes. Deleting it does not remove it from computers where it is installed |
 
@@ -72,25 +71,24 @@ requests that change its package). The real model's accuracy is not measured the
 
 - **Licence.** The app's contain Mammo-CLIP (non-commercial). Not to a hospital or a client until BatmanLab agrees:
   [licences.md](../legal/licences.md).
-- **Not signed.** Windows SmartScreen shows a warning; macOS blocks the app on other Macs. Needed: a Windows code-signing
-  certificate, and an Apple Developer ID with notarisation. `packaging/add_server_to_macos_app.sh` already takes
-  `CODESIGN_IDENTITY`; notarisation and the Windows signature remain to be added to the workflow.
-- **No demo cases** in GitHub's installers: their images are not in git. `make client-dmg` builds a macOS one with them.
+- **Not signed.** Windows SmartScreen shows a warning. Needed: a Windows code-signing certificate; the signature remains to be
+  added to the workflow.
+- **No demo cases** in GitHub's installers: their images are not in git. A package built on a Windows computer that has
+  `artifacts/demo_cases` takes them (`packaging/tala_server.spec`): this was not tried.
 
 Installing it, where accounts and logs are, forgotten PINs: [client/README.md](../../client/README.md).
 
 ## Updating a hospital's computer
 
 Through TALA Central, the hospital server or a USB stick: [updates.md](../hospitals/updates.md). By hand, install the new version over the old
-one: the account and the settings are kept. On macOS,
-replace the app in Applications. When the new version must convert the computer's database, it first copies it to the `backups`
+one: the account and the settings are kept. When the new version must convert the computer's database, it first copies it to the `backups`
 folder next to it, and keeps the last 3 copies. The hospital server backs up before each update: [hospital-server.md](../hospitals/hospital-server.md).
 Going back to the previous version: [going-back.md](../hospitals/going-back.md).
 
 ## History
 
 Newest first. Added after each release is verified. Each says whether the previous version can read its data
-([going-back.md](../hospitals/going-back.md)).
+([going-back.md](../hospitals/going-back.md)). Versions up to v1.2.0 also had a Mac app, which receives no update.
 
 ### v1.2.0 (2026-12-17)
 

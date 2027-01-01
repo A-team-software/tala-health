@@ -1,5 +1,5 @@
 """The real model on Sybil's own example scan: a new version of a library must not move its results unnoticed. Run with
-`make test-model`; about 20 s with an Apple GPU, several minutes without."""
+`make test-model`; it can take several minutes."""
 import pytest
 
 from tala.api.container import build_chest, chest_is_installed

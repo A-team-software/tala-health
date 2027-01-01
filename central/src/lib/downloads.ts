@@ -71,7 +71,7 @@ export async function checkRelease({ kind, version, files }: Manifest) {
   }
 }
 
-const Query = z.object({ version: z.string().regex(/^\d+\.\d+\.\d+$/), system: z.enum(["windows", "macos", "server", "windows-app", "macos-app", "model"]) });
+const Query = z.object({ version: z.string().regex(/^\d+\.\d+\.\d+$/), system: z.enum(["windows", "server", "windows-app", "model"]) });
 
 /** A link for this hospital, for a version that was announced. It asks for another one to continue after a long cut. */
 export async function downloadLink(hospital: Hospital, query: unknown): Promise<{ url: string }> {

@@ -45,10 +45,21 @@ test("a hospital gets a private link to an announced version, and to nothing els
   await assert.rejects(downloadLink(hospital, { version: "1.2.0", system: "windows" }), status(404)); // not announced
   await announceRelease("1.2.0", "", signed(), "Chef");
   assert.deepEqual(await downloadLink(hospital, { version: "1.2.0", system: "windows" }), { url: "https://files.github/Setup.exe?temporary" });
-  await assert.rejects(downloadLink(hospital, { version: "1.2.0", system: "macos" }), status(404)); // not in this version
+  await assert.rejects(downloadLink(hospital, { version: "1.2.0", system: "server" }), status(404)); // not in this version
   for (const query of [{ version: "../../x", system: "windows" }, { version: "1.2.0", system: "linux" }, {}]) {
     await assert.rejects(downloadLink(hospital, query), status(400));
   }
+});
+
+test("a version signed when there was a Mac app is announced, and only its Windows file is given", async () => {
+  const file = (name: string) => ({ name, size: 466, sha256: "a".repeat(64), url: "" });
+  published = [asset, { ...asset, id: 8, name: "TALA-Health.dmg" }];
+  const both = `TALAU1.${Buffer.from(JSON.stringify({
+    version: "1.2.0", notes: "", files: { windows: file("Setup.exe"), macos: file("TALA-Health.dmg") },
+  })).toString("base64url")}.c2lnbg`;
+  await announceRelease("1.2.0", "", both, "Chef");
+  assert.deepEqual(await downloadLink(hospital, { version: "1.2.0", system: "windows" }), { url: "https://files.github/Setup.exe?temporary" });
+  await assert.rejects(downloadLink(hospital, { version: "1.2.0", system: "macos" }), status(400));
 });
 
 test("a version is announced only if GitHub has the files that were signed", async () => {
