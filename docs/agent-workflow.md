@@ -22,9 +22,14 @@ flowchart TD
     SA --> TC[Technical challenges, in the backlog]
     TC --> PM{Product manager chooses the task}
     PM --> TP[Task planner: full plan and subtasks]
-    TP --> OK{Product manager approves the plan}
-    OK --> NEXT[Coding, Code review, UML, Design patterns, Deployment]
+    TP -->|the plan changes how parts work together| SK[UML sketches it, Design patterns judges it]
+    TP -->|other plans| OK{Product manager approves the plan}
+    SK -->|must change| TP
+    SK -->|sound| OK
+    OK --> NEXT[Coding, Code review, Deployment]
+    NEXT -->|after a merge| UP[UML updates the diagrams, Design patterns reviews them]
     NEXT -->|reports, blockers and questions| SCRUM
+    UP -->|weak design, wishes, questions| SCRUM
 ```
 
 | Layer | What it does | Agent |
@@ -34,8 +39,8 @@ flowchart TD
 | Task planner | Plans the chosen task and cuts it into subtasks | [`planner`](../.claude/agents/planner.md) |
 | Coding | Changes the code, tests it and builds it, for one approved subtask | [`coder`](../.claude/agents/coder.md) |
 | Code review | Judges each commit of `coder` before its pull request, with the eight questions | [`reviewer`](../.claude/agents/reviewer.md) |
-| UML | Makes the diagrams match the code | Not yet: #74 |
-| Design patterns | Checks the structure of the code | Not yet: #75 |
+| UML | Keeps the diagrams true to the code, and the words shared with the product manager | [`uml`](../.claude/agents/uml.md) |
+| Design patterns | Judges how the parts work together, from the diagrams and the code | [`design-patterns`](../.claude/agents/design-patterns.md) |
 | Deployment | Prepares the version | Not yet: #76 |
 
 ## Use it
@@ -46,7 +51,11 @@ In Claude Code, in a session started after the agents were last changed:
 - "Ask the scrum agent what is waiting for me."
 - "Ask the scrum agent to prepare the next sprint", or "... to review this sprint".
 
-Start with `scrum`: it calls `agile` and the others.
+Start with `scrum`: it calls `agile` and the others. Two can also be asked directly:
+
+- "Ask the uml agent how an analysis goes from the app to the result."
+- "I changed this diagram: ask the uml agent what it means for the code."
+- "Ask the design-patterns agent whether the queue is the right answer."
 
 ## How Scrum and Agile work together
 
@@ -99,9 +108,10 @@ What a change must respect, whoever writes it. The one who codes reads them befo
 | Python code, TALA Central's API, libraries | [`backend-api.md`](../.claude/rules/backend-api.md) (API) |
 | A screen or a text, in the app or TALA Central | [`ui-ux.md`](../.claude/rules/ui-ux.md) (UI) |
 | Workflows, `Makefile`, `scripts/` | [`ci-cd.md`](../.claude/rules/ci-cd.md) (CI) |
+| A diagram | [`UML_DESIGN_RULES.md`](../.claude/rules/UML_DESIGN_RULES.md), named by its section, as its rules have no number |
 | Anything, before its pull request; installers and versions | [`deployment.md`](../.claude/rules/deployment.md) (DEP) |
 
-- **Each rule has a number**, such as DB-4. A remark names it, with the file and the line, and what goes wrong. A number is never given to another rule.
+- **Each rule has a number**, such as DB-4, except those for diagrams. A remark names it, with the file and the line, and what goes wrong. A number is never given to another rule.
 - **A rule is not optional.** Only the product manager accepts an exception, for one pull request, which says why.
 - **They apply to what a change adds or modifies.** Older code that breaks one is mentioned under "Outside this task", and not fixed on the way.
 - **A rule that is unclear, wrong or often broken is changed**, in its own pull request: Scrum proposes it to the product manager.
@@ -175,7 +185,7 @@ When the product manager chooses the challenge, and not before, Scrum adds `**Ch
 | Step | Who |
 |---|---|
 | 1. Writes the plan and proposes the subtasks, on the ticket of the challenge | Planner |
-| 2. Checks it, and sends it back or removes its "Draft" line | Scrum |
+| 2. Checks it, has it drawn and judged if it changes how parts work together, and sends it back or removes its "Draft" line | Scrum, with UML and Design patterns |
 | 3. Approves it, asks for a change, or refuses it | Product manager |
 | 4. Writes the decision on the ticket | Scrum |
 | 5. Creates the tickets of the subtasks, or writes the next plan | Planner |
@@ -206,7 +216,7 @@ Under "Plan":
 ### Not in this plan
 ```
 
-- **An approval is for one number.** Any change after Scrum's check gives a new number, to approve again. The lines of earlier plans stay, as a history; each new one goes
+- **An approval is for one number.** Any change after Scrum removed the "Draft" line gives a new number, to approve again. The lines of earlier plans stay, as a history; each new one goes
   below, and the last one counts.
 - **A refused plan** gives a new one. If the reason concerns the need or the solution, Agile first corrects the requirement and the challenge. If the task is given up, Scrum removes
   "Chosen" and refuses the present plan, so that its approval cannot be used later.
@@ -276,6 +286,21 @@ The report of `reviewer` has the heading `### Report from reviewer to Scrum`, an
 "Verdict" is there only after a judgement. The other questions have their line too.
 
 These are instructions, not a lock: the agents use the product manager's GitHub account, so GitHub cannot stop one that does not follow them. Comparing the commits shows it.
+
+## The diagrams and the design
+
+The diagrams are in `docs/diagrams/`, in the form of the [`uml-diagrams`](../.claude/skills/uml-diagrams/SKILL.md) skill. They show the code of `master` as it is, never what is wanted. Only `uml` changes them, in its own pull
+request: another change that makes one untrue leaves it, and says so.
+
+| When | UML | Design patterns | Then |
+|---|---|---|---|
+| **A plan changes how parts work together**, before its approval | Sketches it on the challenge: as it is, and as it would be | Judges the sketch: `sound` or `to change` | A "must change" goes back to the planner, while the plan is still a draft |
+| **A change was merged** | Corrects only the diagrams that became wrong, and says so when none did | Reviews that pull request: are the diagrams true? | The product manager decides the merge. A weak design in the code is a ticket to propose |
+| **The product manager wants something else**, in words or on a diagram | Says what differs from the code | Says what it gives and costs | Agile studies it as a requirement |
+
+A plan changes how parts work together when it adds, removes or moves a class, an interface, a package, a program, a stored state or a message between them. Otherwise Scrum skips this step, and says so.
+
+Both think from the eight questions. One that they cannot answer goes to Scrum, who asks Agile.
 
 ## Add a layer
 

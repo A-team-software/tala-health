@@ -46,11 +46,11 @@ branch, commit, push it and open a pull request. Do all of it without asking aga
 
 ## Rules of each part
 
-`.claude/rules/` has the rules for the database, Redis, the backend API, UI/UX, CI/CD and deployment. They load by themselves when a file they concern is read, **but not for a file in another
+`.claude/rules/` has the rules for the database, Redis, the backend API, UI/UX, UML diagrams, CI/CD and deployment. They load by themselves when a file they concern is read, **but not for a file in another
 worktree**: read them there yourself, from the table in `docs/agent-workflow.md`. A change that breaks one is not ready.
 
 ## Agents
 
 The agents in `.claude/agents/` work in layers, described in `docs/agent-workflow.md`. In the first one, Agile turns a business requirement into technical
 challenges and Scrum manages the project; the product manager chooses which challenge is planned. `coder` carries out the approved subtasks, and `reviewer` judges its commits before
-their pull request. Only Scrum tags the product manager on GitHub; the others report to it.
+their pull request. `uml` keeps the diagrams of `docs/diagrams/` true to the code, and only it changes them; `design-patterns` judges how the parts work together. Only Scrum tags the product manager on GitHub; the others report to it.

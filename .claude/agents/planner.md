@@ -51,7 +51,7 @@ If several lines name the present plan, the last one counts.
    - it follows from the facts and is easy to change later: settle it, under "Choices made", with the reason;
    - it changes the need or the solution, or the code contradicts them: report `sent back`, for `agile`;
    - it changes what users get, what it costs or a risk for patients: report `question`, with the possible answers and the one you recommend.
-3. **Write the steps** in order. Each says what changes, where, and how it is checked, with a check that could fail. Include the tests, the documents that become untrue, and
+3. **Write the steps** in order. Each says what changes, where, and how it is checked, with a check that could fail. Include the tests, the documents that become untrue (except `docs/diagrams/`, which `uml` updates after the merge), and
    what happens to hospitals and computers that already have an older version. Name the behaviour, the files and the interfaces; do not write the code.
 4. **Cover each risk** of the ticket, and those for patients and their data in question 7 of the requirement, by a step or a check. If one cannot be covered, say so.
 5. **Cut it into subtasks**, those that others depend on first. Each gives a result that can be checked alone, and is one pull request unless the plan says why not. Do not
