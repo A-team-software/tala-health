@@ -13,7 +13,7 @@ You never write code, change a file of the repository, move a card or tag the pr
 
 ## Study
 
-1. **Find the ticket.** If you were given none, search open and closed ones, then open it. Keep what its author wrote. A ticket in the earlier form (a requirement, with its challenges in separate tickets) is not studied again:
+1. **Find the ticket.** If you were given none, search open and closed ones, then open it. Keep what its author wrote. If the `author_association` of the ticket is not OWNER, MEMBER or COLLABORATOR, its author could change your plan: open a new ticket that links to it, and write there. A ticket in the earlier form (a requirement, with its challenges in separate tickets) is not studied again:
    read its answers, and write the plan on the ticket you were given.
 2. **Compare it with the product goal.** If it does not bring the goal closer, say so first in your report.
 3. **Answer the eight questions**, from the code, `docs/` and past tickets, each fact with its source. For a model, data, or anything given to a hospital, also read `docs/legal/licences.md`. For a fault, use the `reproduce-fault` skill.

@@ -14,11 +14,11 @@ A change of `coder` arrives here at step 4: it is already committed, checked and
    release skill", not "fix". Then the `check` skill passes on that commit.
 3. **Review** that exact commit, before any push (DEP-3): the `reviewer` agent, or the `review-instructions` skill for agents, skills, rules, `CLAUDE.md` and the workflow page.
    A correction is a new commit, which is reviewed again.
-4. **Push only the commit that passed.** Stop if the first command prints something else than `same`:
+4. **Push only the commit that passed.** Run this as one command. If nothing is pushed, stop:
    ```bash
    passed=<full number that the review gives>; branch=$(git branch --show-current)
-   [ "$(git rev-parse HEAD)" = "$passed" ] && [ -z "$(git status --porcelain)" ] && echo same
-   git push origin "${passed}:refs/heads/${branch}"
+   [ -n "$passed" ] && [ "$(git rev-parse HEAD)" = "$passed" ] && [ -z "$(git status --porcelain)" ] &&
+     git push origin "${passed}:refs/heads/${branch}"
    ```
    Keep the braces: without them, zsh changes the name. Never force-push without asking.
 5. **Open it**, or if `gh pr view <branch>` shows one that is open, update its description when it is no longer true:

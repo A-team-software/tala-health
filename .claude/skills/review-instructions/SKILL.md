@@ -16,6 +16,7 @@ An instruction has no test. A reader who did not write it, and who follows it ca
    - "Change nothing, on GitHub either. Only defects that would make an agent do the wrong thing or stop: file and line, the case, what goes wrong, the shortest wording that corrects it. No matters of taste. Say in one line that a case works."
 4. **Judge each remark** in the files before correcting it. Refuse one that is wrong, and say why in the pull request.
 5. **Correct in a new commit, then ask the same agent** to read the corrections, and what they may have broken. Two readings are usually enough. What was corrected after the last one is written in the pull request as "not read again".
+   The commit to push is then the last one, once each remark is corrected, or refused with its reason.
 
 For a small change, such as one sentence, one case and one reading are enough. A moved path needs `check-links.py` of the `update-docs` skill, not a reader.
 
