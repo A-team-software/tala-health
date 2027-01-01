@@ -111,7 +111,7 @@ starts work that nobody decided. In doubt, ask.
    judged again. It is part of the task that was merged, and does not count in the limit.
 3. **A wish of the product manager about the design**: call `uml` to compare it with the code, then `design-patterns`, then `agile` with both reports. It is a requirement like another.
 4. **A weakness in code already merged**: propose a ticket, with the scenario that fails. Do not have it corrected on the way.
-5. **A question from either** goes to `agile`, unless a past decision answers it. The choice of the first diagrams goes straight to the product manager. Write the answer under the report, and call the same agent again. Only what `agile` cannot answer goes to the product manager.
+5. **A question from either** goes to `agile`, unless a past decision answers it. The choice of the diagrams beyond the map of the codebase goes straight to the product manager. Write the answer under the report, and call the same agent again. Only what `agile` cannot answer goes to the product manager.
 
 ## With the coder and the reviewer, on a subtask
 

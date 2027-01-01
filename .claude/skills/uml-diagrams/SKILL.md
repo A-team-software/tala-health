@@ -37,7 +37,9 @@ What was left out and could surprise the reader.
 ```
 
 - "Sources" holds every file that could make the diagram wrong: it is how a later change is noticed.
-- About ten boxes at most. Beyond that, make two diagrams.
+- **The map of the codebase** comes first in the list: `overview.md` for the packages, then one file for each package, with its class diagrams. A module made of functions is a box marked `<<module>>`. Every class is drawn, or named under "Not
+  shown". A package without an interaction worth following says so in place of the scenario.
+- About ten boxes at most. Beyond that, split by layer or by subject.
 - No patient, hospital, secret or security weakness: the repository can be public.
 
 ## UML in Mermaid
